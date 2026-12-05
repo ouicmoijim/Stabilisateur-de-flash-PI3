@@ -1,0 +1,45 @@
+% !TeX root = ../main.tex
+% =====================================================================
+%  0 — INTRODUCTION
+% =====================================================================
+\sectionNonNumerotee{Introduction}
+
+%\guide{Présenter brièvement le contexte (photographie d'événements où le
+%flash est souvent masqué par un obstacle et où il est préférable que le
+%flash pointe vers le plafond) et le projet (monture motorisée qui garde le
+%flash à un angle voulu, peu importe l'orientation de la caméra). Annoncer
+%l'objectif du rapport et résumer sa structure.}
+
+En photographie d'événements, la qualité de l'éclairage détermine souvent la réussite d'une photo. Pour obtenir une lumière douce et uniforme, les photographes dirigent généralement leur flash vers le plafond, qui diffuse facilement la lumière sur toute la scène. Cette technique fonctionne bien tant que la caméra est tenue à l'horizontale. Dès que le photographe la tourne à la
+verticale pour une photo portrait, la tête du flash se retrouve sur le côté et
+pointe vers un mur, ou se fait masquer par une épaule ou des cheveux. La
+photo est alors sous-exposée et, lors d'un événement, il n'y a souvent
+aucune seconde chance.
+
+Les flashs à tête rotative permettent de corriger cet angle, mais
+seulement à la main, ce qui est trop lent quand le photographe change
+d'orientation plusieurs fois par minute. L'autre solution courante est une
+rallonge TTL qui permet de tenir le flash séparément, mais elle mobilise une main
+complète ce qui la rend inutilisable pour changer le zoom optique. 
+
+Ce projet propose donc un stabilisateur de flash motorisé\,: une monture
+installée entre la caméra et le flash qui garde automatiquement le flash à
+l'angle voulu, peu importe l'orientation de la caméra. Un accéléromètre
+GY-521 mesure l'inclinaison de la caméra, un
+microcontrôleur ESP32 calcule la correction nécessaire et un
+servomoteur DS3218 fait pivoter le flash. L'utilisateur
+choisit l'angle désiré et le mode de fonctionnement à l'aide de trois
+boutons, et un petit écran OLED affiche l'état du système.
+
+Ce rapport présente la démarche de conception de ce prototype, de
+l'analyse du besoin jusqu'à la validation expérimentale, et évalue dans
+quelle mesure il répond aux attentes d'un photographe en situation réelle.
+
+La \cref{sec:probleme} définit le problème et présente la revue de
+littérature. La \cref{sec:specifications} établit les spécifications
+fonctionnelles. Les \cref{sec:design-preliminaire,sec:design-detaille}
+décrivent respectivement le design préliminaire et le design détaillé.
+La \cref{sec:validation} présente les tests de validation, suivie de
+l'analyse de développement durable (\cref{sec:durable}), de la conclusion
+(\cref{sec:conclusion}) et d'une réflexion sur l'apprentissage continu
+(\cref{sec:apprentissage}).

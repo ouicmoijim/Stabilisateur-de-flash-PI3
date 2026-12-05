@@ -1,0 +1,120 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="dfd" name="DFD">
+    <mxGraphModel dx="1400" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- En-tête -->
+        <mxCell id="title" value="Diagramme de Flux de Données (DFD)" style="text;html=1;fontSize=28;fontStyle=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="560" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="titleLine" value="" style="endArrow=none;html=1;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="80" as="sourcePoint" />
+            <mxPoint x="600" y="80" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="info" value="&lt;b style=&quot;font-size:20px&quot;&gt;Monture pour flash équilibré&lt;/b&gt;&lt;br&gt;Jim Trépanier Martel&lt;br&gt;2384853" style="text;html=1;fontSize=16;align=right;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="25" width="340" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Entités externes (gauche) -->
+        <mxCell id="gyro" value="gyroscope" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DDDDDD;strokeColor=#000000;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="btnAngle" value="bouton pesé&lt;br&gt;(angle)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DDDDDD;strokeColor=#000000;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="380" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="btnMode" value="bouton pesé&lt;br&gt;(mode)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DDDDDD;strokeColor=#000000;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="cnx" value="connexion entre&lt;br&gt;flash et caméra" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DDDDDD;strokeColor=#000000;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="660" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Processus -->
+        <mxCell id="pConv" value="convertir en données compréhensibles" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=1.5;fontSize=13;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="150" width="130" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="pConversion" value="conversion" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="560" y="150" width="130" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="pAff" value="affichage" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="930" y="150" width="130" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="pSys" value="Système d'asservissement&lt;br&gt;avec servomoteur &lt;font color=&quot;#1E7BE6&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=2;fontSize=15;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="770" y="320" width="200" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="pTrans" value="transport par câble synchronisation et TTL" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EEEEEE;strokeColor=#000000;strokeWidth=1.5;fontSize=13;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="622" width="130" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Réservoirs de données -->
+        <mxCell id="sAngle" value="angle cible" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;top=1;bottom=1;fillColor=none;strokeColor=#000000;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="350" y="387" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sMode" value="mode de fonctionnement" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;top=1;bottom=1;fillColor=none;strokeColor=#000000;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="350" y="527" width="190" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Entités externes (droite) -->
+        <mxCell id="eAff" value="affichage pour&lt;br&gt;l'utilisateur" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DDDDDD;strokeColor=#000000;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="187" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="eStab" value="flash stabilisé" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DDDDDD;strokeColor=#000000;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="392" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="eActif" value="flash actif" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DDDDDD;strokeColor=#000000;strokeWidth=1.5;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="660" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Flux -->
+        <mxCell id="f1" value="signaux décrivant&lt;br&gt;le mouvement&lt;br&gt;de la caméra" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="gyro" target="pConv">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-32" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f2" value="angle de&lt;br&gt;la caméra" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pConv" target="pConversion">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-22" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f3" value="angle du flash présent" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pConversion" target="pAff">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-14" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f4" value="angle du flash présent" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pConversion" target="pSys">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="-45" y="0" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f5" value="angle du&lt;br&gt;flash affiché" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pAff" target="eAff">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-22" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f6" value="angle désiré&lt;br&gt;à sauvegarder" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="btnAngle" target="sAngle">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-22" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f7" value="angle désiré sauvegardé" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="sAngle" target="pSys">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-14" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f8" value="mode désiré&lt;br&gt;à sauvegarder" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="btnMode" target="sMode">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-22" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f9" value="mode désiré sauvegardé" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="sMode" target="pSys">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="14" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f10" value="angle du flash stabilisé&lt;br&gt;à l'angle désiré" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pSys" target="eStab">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-22" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f11" value="signaux pour flash à la caméra &lt;font color=&quot;#E6007E&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt;" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cnx" target="pTrans">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-14" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f12" value="signaux au flash" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pTrans" target="eActif">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-14" /></mxGeometry>
+        </mxCell>
+
+        <!-- Notes -->
+        <mxCell id="note1" value="&lt;font color=&quot;#E6007E&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt; Les signaux en question sont :&lt;br&gt;&lt;table style=&quot;font-size:13px;margin-left:16px&quot;&gt;&lt;tr&gt;&lt;td&gt;–&amp;nbsp;DATA&lt;/td&gt;&lt;td&gt;→ pour le contrôle TTL&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;–&amp;nbsp;SYNC&lt;/td&gt;&lt;td&gt;→ pour le déclenchement du flash&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;–&amp;nbsp;READY&lt;/td&gt;&lt;td&gt;→ informer que le flash est chargé&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;vertical-align:top&quot;&gt;–&amp;nbsp;COMM&lt;/td&gt;&lt;td&gt;→ informer les réglages de la caméra et du flash&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="text;html=1;fontSize=14;align=left;verticalAlign=top;whiteSpace=wrap;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="780" width="560" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" value="&lt;font color=&quot;#1E7BE6&quot;&gt;&lt;b&gt;*&lt;/b&gt;&lt;/font&gt; Système d'asservissement avec contrôleur PID qui contrôlera la tension du servomoteur." style="text;html=1;fontSize=14;align=left;verticalAlign=top;whiteSpace=wrap;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="760" y="780" width="580" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

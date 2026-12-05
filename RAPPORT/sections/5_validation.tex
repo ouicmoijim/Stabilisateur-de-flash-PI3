@@ -1,0 +1,80 @@
+% !TeX root = ../main.tex
+% =====================================================================
+%  5 — VALIDATION
+% =====================================================================
+\section{Validation}\label{sec:validation}
+
+% ---------------------------------------------------------------------
+\subsection{Procédures de test et résultats des tests}\label{sec:tests}
+
+\guide{Décrire la procédure des deux tests ainsi que leur but\,: précision
+de l'angle, suivi pendant une rotation de la caméra, délai de réaction,
+fonctionnement du signal TTL, autonomie. Pour chaque test\,: résultats en
+tableaux.}
+
+\subsubsection{Test 1}
+\paragraph{But} \dots
+\paragraph{Procédure} \dots
+
+\begin{table}[htbp]
+  \centering
+  \caption{Résultats du test 1}
+  \label{tab:test1}
+  \begin{tabularx}{\linewidth}{@{}CCCC@{}}
+    \toprule
+    \ent{Essai} & \ent{Consigne} & \ent{Mesure} & \ent{Écart} \\
+    \midrule
+    1 & \dots & \dots & \dots \\
+    2 & \dots & \dots & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Test 2}
+\paragraph{But} \dots
+\paragraph{Procédure} \dots
+
+\begin{table}[htbp]
+  \centering
+  \caption{Résultats du test 2}
+  \label{tab:test2}
+  \begin{tabularx}{\linewidth}{@{}CCCC@{}}
+    \toprule
+    \ent{Essai} & \ent{Consigne} & \ent{Mesure} & \ent{Écart} \\
+    \midrule
+    1 & \dots & \dots & \dots \\
+    2 & \dots & \dots & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\noteGraphique{Au besoin, angle du flash et angle de la caméra en fonction
+du temps pendant une rotation de la caméra.}
+
+% ---------------------------------------------------------------------
+\subsection{Analyse des résultats en fonction des spécifications fonctionnelles}\label{sec:analyse}
+
+\guide{Comparer chaque résultat à la cible (conforme ou non conforme).
+Expliquer les écarts, leurs causes probables et leur effet sur l'utilisation
+réelle.}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Conformité des résultats aux spécifications}
+  \label{tab:conformite}
+  \begin{tabularx}{\linewidth}{@{}clccC@{}}
+    \toprule
+    \ent{N\textsuperscript{o}} & \ent{Spécification} & \ent{Cible} & \ent{Résultat} & \ent{Conformité} \\
+    \midrule
+    S1 & Précision sur l'angle & \(\pm\)\ang{5}                         & \aMesurer & -- \\
+    S2 & Vitesse de rotation   & \(\geq\)\qty{90}{\degree\per\second}   & \aMesurer & -- \\
+    S3 & Délai de réaction     & \(\leq\)\qty{200}{\milli\second}       & \aMesurer & -- \\
+    S4 & Angles prédéfinis     & 5 angles                               & \aMesurer & -- \\
+    S5 & Modes de fonctionnement & Automatique et manuel                & \aMesurer & -- \\
+    -- & Signal TTL            & Fonctionnel                            & \aMesurer & -- \\
+    -- & Autonomie             & \aCompleter                            & \aMesurer & -- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Analyse des écarts} \dots

@@ -1,0 +1,173 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{ds3218}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=fd8bf80f1fba8482500ec1071210fb00}{%
+           family={{DSSERVO}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {DSSERVO}%
+      }
+      \strng{namehash}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{fullhash}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{fullhashraw}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{bibnamehash}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{authorbibnamehash}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{authornamehash}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{authorfullhash}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{authorfullhashraw}{fd8bf80f1fba8482500ec1071210fb00}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Fiche technique du fabricant}
+      \field{title}{{DS3218 Digital Servo -- Specifications}}
+    \endentry
+    \entry{mpu6050}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=caeafad43f6537996beee940a7e1fac2}{%
+           family={{InvenSense}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {InvenSense Inc.}%
+      }
+      \strng{namehash}{caeafad43f6537996beee940a7e1fac2}
+      \strng{fullhash}{caeafad43f6537996beee940a7e1fac2}
+      \strng{fullhashraw}{caeafad43f6537996beee940a7e1fac2}
+      \strng{bibnamehash}{caeafad43f6537996beee940a7e1fac2}
+      \strng{authorbibnamehash}{caeafad43f6537996beee940a7e1fac2}
+      \strng{authornamehash}{caeafad43f6537996beee940a7e1fac2}
+      \strng{authorfullhash}{caeafad43f6537996beee940a7e1fac2}
+      \strng{authorfullhashraw}{caeafad43f6537996beee940a7e1fac2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{MPU-6000 and MPU-6050 Product Specification}}
+      \field{version}{3.4}
+      \field{year}{2013}
+    \endentry
+    \entry{esp32}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=66589871a3c3f27bcbf3891133af42b1}{%
+           family={{Espressif Systems}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Espressif Systems}%
+      }
+      \strng{namehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{bibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorbibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authornamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ESP32 Series Datasheet}}
+      \field{urlday}{15}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+      \endverb
+    \endentry
+    \entry{simulinkesp32}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=2d2b0d998977e6379aad61f1b56ac3c1}{%
+           family={{MathWorks}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {The MathWorks, Inc.}%
+      }
+      \strng{namehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{fullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{fullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{bibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authorbibnamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authornamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authorfullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \strng{authorfullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{Simulink Support Package for Arduino Hardware}}
+      \field{urlday}{15}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.mathworks.com/help/simulink/supportpkg/arduino_ug/
+      \endverb
+      \verb{url}
+      \verb https://www.mathworks.com/help/simulink/supportpkg/arduino_ug/
+      \endverb
+    \endentry
+    \entry{ssd1306}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=947e51767658a63dc42d08a42deaa23b}{%
+           family={{Solomon Systech}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Solomon Systech Limited}%
+      }
+      \strng{namehash}{947e51767658a63dc42d08a42deaa23b}
+      \strng{fullhash}{947e51767658a63dc42d08a42deaa23b}
+      \strng{fullhashraw}{947e51767658a63dc42d08a42deaa23b}
+      \strng{bibnamehash}{947e51767658a63dc42d08a42deaa23b}
+      \strng{authorbibnamehash}{947e51767658a63dc42d08a42deaa23b}
+      \strng{authornamehash}{947e51767658a63dc42d08a42deaa23b}
+      \strng{authorfullhash}{947e51767658a63dc42d08a42deaa23b}
+      \strng{authorfullhashraw}{947e51767658a63dc42d08a42deaa23b}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{SSD1306 -- 128 x 64 Dot Matrix OLED/PLED Segment/Common Driver with Controller}}
+      \field{urlday}{15}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf
+      \endverb
+      \verb{url}
+      \verb https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

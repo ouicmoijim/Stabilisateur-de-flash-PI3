@@ -1,0 +1,62 @@
+% =====================================================================
+%  1 — IDENTIFICATION DU PROBLÈME
+% =====================================================================
+\section{Identification du problème}\label{sec:probleme}
+
+% ---------------------------------------------------------------------
+\subsection{Définition du problème}\label{sec:definition}
+
+\guide{Contexte de la photographie d'événements en gros plan. Le flash placé
+sur le côté lorsque la caméra est à la verticale est souvent masqué par une
+épaule ou des cheveux, ce qui sous-expose la photo sans seconde chance. Dans
+certaines situations, il est aussi préférable d'éclairer le plafond pour bien
+diffuser la lumière. Énoncer le problème (l'angle du flash dépend de
+l'orientation de la caméra) et l'objectif général\,: garder le flash à
+l'angle voulu.}
+
+\dots
+
+\figurePoly[0.75\linewidth]{probleme_orientation}
+  {Position du flash selon l'orientation de la caméra}
+  {fig:probleme}
+
+% ---------------------------------------------------------------------
+\subsection{Revue de littérature}\label{sec:revue}
+
+\guide{Solutions existantes\,: flashs à tête rotative (seulement manuels),
+extension par fil TTL (occupe une main qui doit tenir le flash). Théorie
+utilisée\,: contrôle d'un servomoteur, mesure d'inclinaison avec un
+accéléromètre (MPU-6050), contrôle d'un microcontrôleur de type ESP32.}
+
+\subsubsection{Solutions existantes}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparaison des solutions existantes}
+  \label{tab:solutions-existantes}
+  \begin{tabularx}{\linewidth}{@{}lLL@{}}
+    \toprule
+    \ent{Solution} & \ent{Avantages} & \ent{Inconvénients} \\
+    \midrule
+    Flash à tête rotative & \dots & Orientation manuelle seulement \\
+    Extension par fil TTL & \dots & Occupe une main qui doit tenir le flash \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Théorie utilisée}
+
+\paragraph{Contrôle d'un servomoteur} \dots\ \cite{ds3218}
+
+\paragraph{Mesure d'inclinaison avec un accéléromètre}
+Au repos, un accéléromètre ne mesure que la gravité\,; l'inclinaison
+s'obtient à partir de deux composantes de l'accélération mesurée
+\cite{mpu6050}\,:
+\begin{equation}
+  \theta_c = \operatorname{atan2}\!\left(a_1,\; a_2\right),
+  \label{eq:angle-accelero}
+\end{equation}
+où \(a_1\) et \(a_2\) sont les composantes perpendiculaires à l'axe de
+rotation. \dots
+
+\paragraph{Microcontrôleur ESP32} \dots\ \cite{esp32}

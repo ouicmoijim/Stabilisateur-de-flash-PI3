@@ -1,0 +1,339 @@
+% =====================================================================
+%  STYLE DU RAPPORT — Polytechnique Montréal
+%  Compilation : pdfLaTeX  +  Biber  (voir LISEZMOI.md)
+%
+%  Principe : présentation sobre en noir et gris. Les couleurs de l'école
+%  n'apparaissent qu'à l'annonce des sections (numéro et filet) et sur le
+%  numéro de page, en alternance : 1 rouge, 2 orange, 3 vert, 4 bleu, ...
+%  (la couverture et la quatrième de couverture gardent leurs couleurs).
+% =====================================================================
+
+% ---------------------------------------------------------------------
+%  Langue, encodage, polices
+% ---------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true,       % laisse enumitem gérer les puces
+             AutoSpacePunctuation=false, % espace fine seulement si tapée
+             SmallCapsFigTabCaptions=false}
+\AtBeginDocument{\shorthandoff{:}}      % « : » utilisable dans les \label
+\def\frenchtablename{Tableau}
+\usepackage{amsmath,amssymb}
+\usepackage[sups]{XCharter}           % texte courant : Charter
+\usepackage[xcharter,vvarbb]{newtxmath}
+\usepackage[semibold]{sourcesanspro}  % titres
+\usepackage[varqu,scaled=0.92]{zi4}   % code (Inconsolata)
+\usepackage{microtype}
+\usepackage{csquotes}
+
+% ---------------------------------------------------------------------
+%  Page (espacements resserrés)
+% ---------------------------------------------------------------------
+\usepackage[letterpaper,top=2.7cm,bottom=2.4cm,left=2.5cm,right=2.5cm,
+            headheight=1.2cm,headsep=0.55cm,footskip=1.0cm]{geometry}
+\usepackage[skip=0.5\baselineskip]{parskip}
+\setlength{\emergencystretch}{2em}
+
+% ---------------------------------------------------------------------
+%  Couleurs
+% ---------------------------------------------------------------------
+\usepackage[table,dvipsnames]{xcolor}
+% Couleurs officielles de Polytechnique Montréal
+\definecolor{polyRouge}{HTML}{ED1C24}
+\definecolor{polyOrange}{HTML}{F15A22}
+\definecolor{polyVert}{HTML}{25B34B}
+\definecolor{polyBleu}{HTML}{00BDF2}
+\definecolor{polyNoir}{HTML}{1D1D1F}
+% Gris de travail
+\definecolor{polyGris}{HTML}{6B6B70}      % texte secondaire
+\definecolor{polyGrisFilet}{HTML}{B4B4B8} % filets
+\definecolor{polyGrisPale}{HTML}{F2F2F3}  % fonds des encadrés
+\colorlet{seccol}{polyRouge}              % couleur de la section courante
+\color{polyNoir}
+
+% Couleur de section en alternance : 1 rouge, 2 orange, 3 vert, 4 bleu, ...
+\newcommand{\choisirCouleur}[2]{% #1 = numéro, #2 = nom de couleur à définir
+  \pgfmathtruncatemacro{\polyidx}{mod(#1-1,4)}%
+  \ifcase\polyidx\relax
+    \xglobal\colorlet{#2}{polyRouge}\or
+    \xglobal\colorlet{#2}{polyOrange}\or
+    \xglobal\colorlet{#2}{polyVert}\or
+    \xglobal\colorlet{#2}{polyBleu}\fi}
+\newcommand{\majCouleurSection}{\choisirCouleur{\value{section}}{seccol}}
+
+% ---------------------------------------------------------------------
+%  Figures, tableaux, équations : numérotation par section (ex. 4.3)
+% ---------------------------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}{figures/logos/}}
+\usepackage{tikz}
+\usetikzlibrary{babel,calc,positioning,fit,backgrounds,arrows.meta}
+\usepackage[american]{circuitikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{float}
+\usepackage{subcaption}
+
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\counterwithin{equation}{section}
+
+% Légendes : « Tableau 4.3 – Titre » au-dessus des tableaux,
+%            « Figure 4.3 – Titre » sous les figures.
+\usepackage[font=small,labelfont=bf,labelsep=endash,
+            justification=centering,skip=6pt]{caption}
+\captionsetup[table]{position=top}
+\captionsetup[sub]{font=small,labelfont=normalfont}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\floatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{12pt plus 3pt minus 3pt}
+
+% Style sobre pour les futurs graphiques pgfplots
+\pgfplotsset{
+  poly/.style={
+    width=\linewidth, height=6cm, grid=major,
+    grid style={polyGrisFilet!60}, axis line style={polyGris},
+    tick label style={font=\small}, legend style={font=\small, draw=none},
+    legend cell align=left,
+    cycle list={{black,thick},{black,thick,dashed},{polyGris,thick},{polyGris,thick,dotted}},
+  }}
+
+% ---------------------------------------------------------------------
+%  Tableaux (style « booktabs » : filets horizontaux seulement)
+% ---------------------------------------------------------------------
+\usepackage{booktabs,tabularx,array,multirow,makecell,longtable}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\aboverulesep}{0.3ex}
+\setlength{\belowrulesep}{0.5ex}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+% En-tête :  \toprule  \ent{Col 1} & \ent{Col 2} \\ \midrule
+\newcommand{\ent}[1]{\textbf{#1}}
+% Mentions à remplacer dans les tableaux
+\newcommand{\aCompleter}{\textcolor{polyGris}{\itshape à compléter}}
+\newcommand{\aMesurer}{\textcolor{polyGris}{\itshape à mesurer}}
+% État de conformité (texte simple)
+\newcommand{\conforme}{Conforme}
+\newcommand{\nonconforme}{Non conforme}
+\newcommand{\partiel}{Partiel}
+
+% ---------------------------------------------------------------------
+%  Unités (siunitx, conventions françaises)
+% ---------------------------------------------------------------------
+\usepackage{siunitx}
+\sisetup{locale=FR, per-mode=symbol, separate-uncertainty=true,
+         group-minimum-digits=4}
+
+% ---------------------------------------------------------------------
+%  Listes
+% ---------------------------------------------------------------------
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlist[itemize,1]{label=\textbullet}
+\setlist[itemize,2]{label=\textendash}
+
+% ---------------------------------------------------------------------
+%  Encadrés (gris uniquement)
+% ---------------------------------------------------------------------
+\usepackage[most]{tcolorbox}
+
+% Encadré gris générique : \begin{encadre}{Titre} ... \end{encadre}
+\newtcolorbox{encadre}[1]{enhanced, breakable,
+  colback=polyGrisPale, colframe=polyGris!70, boxrule=0pt, leftrule=2.5pt,
+  arc=0pt, outer arc=0pt, left=8pt, right=8pt, top=4pt, bottom=4pt,
+  before skip=8pt, after skip=8pt,
+  fonttitle=\sffamily\bfseries\small, coltitle=polyNoir,
+  colbacktitle=polyGrisPale, title={#1}, titlerule=0pt,
+  toptitle=3pt, bottomtitle=-2pt}
+\newenvironment{note}[1][Note]{\begin{encadre}{#1}}{\end{encadre}}
+\newenvironment{objectif}[1][Objectif]{\begin{encadre}{#1}}{\end{encadre}}
+\newenvironment{attention}[1][Attention]{\begin{encadre}{#1}}{\end{encadre}}
+\newenvironment{retenir}[1][À retenir]{\begin{encadre}{#1}}{\end{encadre}}
+
+% Rappel « À rédiger » tiré du plan (masqué si \guidefalse)
+\newtcolorbox{boiteGuide}{enhanced, breakable, colback=white,
+  colframe=polyGrisFilet, boxrule=0.5pt, arc=0pt, frame style={dashed},
+  fontupper=\small\color{polyGris}, left=6pt, right=6pt, top=3pt, bottom=3pt,
+  before skip=4pt, after skip=8pt}
+\newcommand{\guide}[1]{\ifguide\begin{boiteGuide}\textbf{À rédiger\,:}~#1\end{boiteGuide}\fi}
+
+% Rappel d'un graphique à insérer (masqué si \guidefalse)
+\newcommand{\noteGraphique}[1]{\ifguide
+  \begin{encadre}{Graphique à insérer}#1\end{encadre}\fi}
+
+% ---------------------------------------------------------------------
+%  Figures à insérer : inclut l'image si elle existe dans figures/,
+%  sinon affiche un cadre gris de remplacement.
+%  \figurePoly[largeur]{fichier}{légende}{étiquette}
+% ---------------------------------------------------------------------
+\newcommand{\cadreVide}[2]{% largeur, texte
+  \begin{tikzpicture}
+    \node[draw=polyGrisFilet, dashed, fill=polyGrisPale,
+          minimum width=#1, minimum height=0.32*#1, text width=0.8*#1,
+          align=center, font=\small\color{polyGris}] {#2};
+  \end{tikzpicture}}
+\newcommand{\figurePoly}[4][0.8\linewidth]{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{figures/#2}{\includegraphics[width=#1]{#2}}
+      {\IfFileExists{figures/#2.pdf}{\includegraphics[width=#1]{#2}}
+      {\IfFileExists{figures/#2.png}{\includegraphics[width=#1]{#2}}
+      {\IfFileExists{figures/#2.jpg}{\includegraphics[width=#1]{#2}}
+      {\cadreVide{#1}{Figure à insérer\,: \texttt{figures/\detokenize{#2}}}}}}}
+    \caption{#3}\label{#4}
+  \end{figure}}
+
+% Bande aux quatre couleurs de l'école (couverture et titres non numérotés)
+\newcommand{\bandeCouleurs}[2][\linewidth]{%
+  \begin{tikzpicture}[baseline=0pt]
+    \fill[polyRouge]  (0,0)                 rectangle ({0.25*#1},#2);
+    \fill[polyOrange] ({0.25*#1},0)         rectangle ({0.50*#1},#2);
+    \fill[polyVert]   ({0.50*#1},0)         rectangle ({0.75*#1},#2);
+    \fill[polyBleu]   ({0.75*#1},0)         rectangle ({#1},#2);
+  \end{tikzpicture}}
+
+% ---------------------------------------------------------------------
+%  Code et pseudocode (noir et gris)
+% ---------------------------------------------------------------------
+\usepackage{listings}
+\lstdefinestyle{poly}{
+  basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  keywordstyle=\bfseries, commentstyle=\color{polyGris}\itshape,
+  stringstyle=\color{polyNoir},
+  numberstyle=\tiny\color{polyGris}, numbers=left, numbersep=8pt,
+  breaklines=true, showstringspaces=false, tabsize=4,
+  frame=tb, framerule=0.4pt, rulecolor=\color{polyGrisFilet},
+  aboveskip=6pt, belowskip=6pt,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {â}{{\^a}}1
+           {ç}{{\c c}}1 {ù}{{\`u}}1 {ô}{{\^o}}1 {î}{{\^i}}1 {É}{{\'E}}1
+           {°}{{\textdegree}}1 {±}{{$\pm$}}1 {ë}{{\"e}}1 {ï}{{\"i}}1
+           {û}{{\^u}}1 {À}{{\`A}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {Ç}{{\c C}}1
+           {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {µ}{{$\mu$}}1}
+\lstset{style=poly}
+\renewcommand{\lstlistingname}{Code}
+\AtBeginDocument{\counterwithin{lstlisting}{section}}
+
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\floatname{algorithm}{Algorithme}
+\counterwithin{algorithm}{section}
+\algrenewcommand\algorithmicrequire{\textbf{Entrées :}}
+\algrenewcommand\algorithmicensure{\textbf{Sorties :}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{alors}}
+\algrenewcommand\algorithmicelse{\textbf{sinon}}
+\algrenewcommand\algorithmicwhile{\textbf{tant que}}
+\algrenewcommand\algorithmicdo{\textbf{faire}}
+\algrenewcommand\algorithmicfor{\textbf{pour}}
+\algrenewcommand\algorithmicreturn{\textbf{retourner}}
+\algrenewcommand\algorithmicprocedure{\textbf{procédure}}
+\algrenewcommand\algorithmicfunction{\textbf{fonction}}
+\algrenewcommand{\algorithmiccomment}[1]{\hfill\textcolor{polyGris}{\(\triangleright\) #1}}
+\algrenewtext{ElsIf}[1]{\textbf{sinon si} #1 \textbf{alors}}
+
+% ---------------------------------------------------------------------
+%  Titres des sections
+%  Seul endroit (avec le numéro de page) où la couleur de section paraît.
+% ---------------------------------------------------------------------
+\usepackage{titlesec}
+\newcommand{\numeroSection}[1]{%
+  \tikz[baseline=(n.base)]\node[fill=seccol,text=white,
+    minimum width=1.05cm,minimum height=1.05cm,inner sep=0pt,
+    font=\sffamily\bfseries\LARGE](n){#1};}
+
+\titleformat{\section}[hang]
+  {\majCouleurSection\sffamily\bfseries\LARGE\color{polyNoir}}
+  {\numeroSection{\thesection}}{0.5em}
+  {\raisebox{0.12em}}
+  [\vspace{-0.35em}{\color{seccol}\titlerule[1.2pt]}]
+\titleformat{name=\section,numberless}[block]
+  {\xglobal\colorlet{seccol}{polyRouge}\sffamily\bfseries\LARGE\color{polyNoir}}
+  {}{0pt}{}
+  [\vspace{0.1em}\bandeCouleurs{1.5pt}]
+\titlespacing*{\section}{0pt}{0pt}{1.1em}
+
+\titleformat{\subsection}[hang]
+  {\sffamily\bfseries\large}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.35em}
+
+\titleformat{\subsubsection}[hang]
+  {\sffamily\bfseries\normalsize}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{0.8em}{0.2em}
+
+\titleformat{\paragraph}[runin]
+  {\bfseries}{}{0pt}{}[\,:]
+\titlespacing*{\paragraph}{0pt}{0.4em}{0.4em}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% Nouvelle page avant chaque section (option \nouvellepagetrue)
+\AddToHook{cmd/section/before}{\ifnouvellepage\clearpage\fi}
+
+% Section non numérotée qui apparaît dans la table des matières
+\newcommand{\sectionNonNumerotee}[1]{%
+  \section*{#1}\addcontentsline{toc}{section}{#1}\markboth{#1}{#1}}
+
+% ---------------------------------------------------------------------
+%  Table des matières (sobre)
+% ---------------------------------------------------------------------
+\usepackage{titletoc}
+\titlecontents{section}[1.8em]
+  {\addvspace{2pt}\sffamily\bfseries}
+  {\contentslabel{1.8em}}{}
+  {\hfill\contentspage}
+\titlecontents{subsection}[4.2em]
+  {}
+  {\contentslabel{2.4em}}{}
+  {\titlerule*[0.7pc]{.}\contentspage}
+\titlecontents{subsubsection}[7.0em]
+  {\small}
+  {\contentslabel{2.8em}}{}
+  {\titlerule*[0.7pc]{.}\contentspage}
+% Séparateur « Annexes » dans la table des matières
+\newcommand{\tocSeparateur}[1]{%
+  \addvspace{6pt}{\sffamily\bfseries\small\color{polyGris}\MakeUppercase{#1}}\par
+  \vspace{-2pt}{\color{polyGrisFilet}\rule{\linewidth}{0.4pt}}\par}
+
+% ---------------------------------------------------------------------
+%  En-têtes et pieds de page
+% ---------------------------------------------------------------------
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\raisebox{-0.15cm}{\includegraphics[height=0.95cm]{logo_poly}}}
+\fancyhead[R]{\sffamily\small\color{polyGris}%
+  \begin{tabular}[b]{@{}r@{}}
+    \rapportTitreCourt\\[-1pt]
+    \nouppercase{\leftmark}
+  \end{tabular}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{polyGrisFilet}%
+  \hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}}
+\fancyfoot[L]{\sffamily\footnotesize\color{polyGris}%
+  \rapportSigle\ \textendash\ \rapportAuteur\ (\rapportMatricule)}
+\fancyfoot[R]{\sffamily\small\bfseries\textcolor{seccol}{\thepage}}
+\fancypagestyle{plain}{}   % mêmes en-têtes sur les premières pages
+
+% ---------------------------------------------------------------------
+%  Bibliographie
+% ---------------------------------------------------------------------
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\renewcommand*{\bibfont}{\small}
+
+% ---------------------------------------------------------------------
+%  Liens et références croisées (toujours en dernier)
+% ---------------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks, bookmarksnumbered=true,
+  pdftitle={\rapportTitre}, pdfauthor={\rapportAuteur},
+  pdfsubject={\rapportSigle\ -- \rapportCours}, pdflang={fr-CA}}
+\usepackage[french,noabbrev]{cleveref}
+\crefname{algorithm}{algorithme}{algorithmes}
+\Crefname{algorithm}{Algorithme}{Algorithmes}
+\crefname{lstlisting}{code}{codes}
+\Crefname{lstlisting}{Code}{Codes}

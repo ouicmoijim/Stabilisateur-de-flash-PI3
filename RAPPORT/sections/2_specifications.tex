@@ -1,0 +1,150 @@
+% !TeX root = ../main.tex
+% =====================================================================
+%  2 — SPÉCIFICATIONS FONCTIONNELLES
+% =====================================================================
+\section{Spécifications fonctionnelles}\label{sec:specifications}
+
+% ---------------------------------------------------------------------
+\subsection{Description des besoins}\label{sec:besoins}
+
+\guide{Besoins du photographe\,: réaction rapide, résultat rapide, faible
+poids, autonomie suffisante, compatibilité avec le signal de déclenchement
+TTL du flash.}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Besoins du photographe}
+  \label{tab:besoins}
+  \begin{tabularx}{\linewidth}{@{}clL@{}}
+    \toprule
+    \ent{N\textsuperscript{o}} & \ent{Besoin} & \ent{Justification} \\
+    \midrule
+    B1 & Réaction rapide       & \dots \\
+    B2 & Résultat rapide       & \dots \\
+    B3 & Faible poids          & \dots \\
+    B4 & Autonomie suffisante  & \dots \\
+    B5 & Compatibilité TTL     & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Entrées et sorties du système}\label{sec:entrees-sorties}
+
+\guide{Entrées\,: angle de la caméra (GY-521), angle désiré et mode
+(3 boutons), signal de synchronisation de la caméra (TTL). Sorties\,:
+commande du servomoteur, affichage OLED (mode, angle désiré et erreur),
+transmission du signal TTL au flash.}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      sys/.style={draw=polyNoir, line width=0.8pt, minimum width=3.6cm,
+                  minimum height=3.4cm, align=center, font=\sffamily\bfseries},
+      es/.style={draw=polyGris, minimum width=4.2cm, minimum height=0.8cm,
+                 align=center, font=\sffamily\small},
+      fl/.style={-{Stealth[length=5pt]}, thick}]
+    \node[sys] (S) {Stabilisateur\\de flash};
+    \node[es, left=1.3cm of S.north west, anchor=north east, yshift=-0.1cm] (E1) {Angle de la caméra (GY-521)};
+    \node[es, below=0.4cm of E1] (E2) {Angle désiré et mode (3 boutons)};
+    \node[es, below=0.4cm of E2] (E3) {Synchronisation caméra (TTL)};
+    \node[es, right=1.3cm of S.north east, anchor=north west, yshift=-0.1cm] (O1) {Commande du servomoteur};
+    \node[es, below=0.4cm of O1] (O2) {Affichage OLED};
+    \node[es, below=0.4cm of O2] (O3) {Signal TTL vers le flash};
+    \foreach \e in {E1,E2,E3} \draw[fl] (\e.east) -- (\e.east -| S.west);
+    \foreach \o in {O1,O2,O3} \draw[fl] (\o.west -| S.east) -- (\o.west);
+    \node[font=\sffamily\bfseries\small] at ($(E1.north)+(0,0.35)$) {Entrées};
+    \node[font=\sffamily\bfseries\small] at ($(O1.north)+(0,0.35)$) {Sorties};
+  \end{tikzpicture}
+  \caption{Entrées et sorties du système}
+  \label{fig:entrees-sorties}
+\end{figure}
+
+\dots
+
+% ---------------------------------------------------------------------
+\subsection{Description quantitative des fonctions et des performances}\label{sec:performances}
+
+\guide{Décrire les deux modes\,: automatique (angle par rapport à
+l'horizontale, mode principal) et manuel (angle par rapport à la caméra).}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Spécifications quantitatives}
+  \label{tab:specifications}
+  \begin{tabularx}{\linewidth}{@{}clL@{}}
+    \toprule
+    \ent{N\textsuperscript{o}} & \ent{Spécification} & \ent{Cible} \\
+    \midrule
+    S1 & Précision sur l'angle      & \(\pm\)\ang{5} \\
+    S2 & Vitesse de rotation        & \(\geq\)\qty{90}{\degree\per\second} \\
+    S3 & Délai de réaction          & \(\leq\)\qty{200}{\milli\second} \\
+    S4 & Angles prédéfinis          & \ang{-90}, \ang{-45}, \ang{0}, \ang{45}, \ang{90} \\
+    S5 & Modes de fonctionnement    & Automatique et manuel \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Mode automatique (mode principal)} L'angle désiré est défini
+par rapport à l'horizontale. \dots
+
+\paragraph{Mode manuel} L'angle désiré est défini par rapport à la
+caméra. \dots
+
+% ---------------------------------------------------------------------
+\subsection{Restrictions et limites}\label{sec:restrictions}
+
+\guide{Facteurs humains\,: ergonomie, lisibilité de l'écran, poids et
+encombrement sur la caméra, démarrage avec la caméra tenue droite (doit être
+su). Prototype non protégé contre les chocs. Limites\,: couple du
+servomoteur, plage de rotation, mesure d'angle par accéléromètre seulement.}
+
+\paragraph{Facteurs humains} \dots
+
+\paragraph{Réactions aux erreurs} Le \cref{tab:erreurs} résume le
+comportement du système dans les situations d'erreur prévues.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Réactions du système aux erreurs}
+  \label{tab:erreurs}
+  \begin{tabularx}{\linewidth}{@{}LL@{}}
+    \toprule
+    \ent{Situation} & \ent{Réaction du système} \\
+    \midrule
+    Angle au-delà de \(\pm\)\ang{90} & Remise à l'extrême le plus proche \\
+    Vitesse mesurée trop grande      & Considérée comme un bogue du capteur \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Limites} \dots
+
+% ---------------------------------------------------------------------
+\subsection{Diagramme de flux de données}\label{sec:dfd}
+
+\guide{Insérer le DFD et expliquer chaque processus\,: lire les paramètres
+utilisateur, lire l'angle, convertir l'angle en données exploitables,
+afficher, transporter les signaux, asservissement du flash.}
+
+\figurePoly[0.9\linewidth]{2_specifications/dfd}
+  {Diagramme de flux de données du système}
+  {fig:dfd}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Description des processus du diagramme de flux de données}
+  \label{tab:processus-dfd}
+  \begin{tabularx}{\linewidth}{@{}clL@{}}
+    \toprule
+    \ent{N\textsuperscript{o}} & \ent{Processus} & \ent{Description} \\
+    \midrule
+    P1 & Lire les paramètres utilisateur & \dots \\
+    P2 & Lire l'angle                    & \dots \\
+    P3 & Convertir l'angle               & \dots \\
+    P4 & Afficher                        & \dots \\
+    P5 & Transporter les signaux         & \dots \\
+    P6 & Asservir le flash               & \dots \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

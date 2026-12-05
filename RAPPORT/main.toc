@@ -1,0 +1,78 @@
+\babel@toc {french}{}\relax 
+\contentsline {section}{Sommaire}{i}{Doc-Start}%
+\contentsline {section}{Liste des sigles et des symboles}{iii}{Doc-Start}%
+\contentsline {section}{Introduction}{1}{Doc-Start}%
+\contentsline {section}{\numberline {1}Identification du problème}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Définition du problème}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Revue de littérature}{2}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Solutions existantes}{2}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}Théorie utilisée}{3}{subsubsection.1.2.2}%
+\contentsline {paragraph}{Contrôle d'un servomoteur}{3}{paragraph*.3}%
+\contentsline {paragraph}{Mesure d'inclinaison avec un accéléromètre}{3}{paragraph*.4}%
+\contentsline {paragraph}{Microcontrôleur ESP32}{3}{paragraph*.5}%
+\contentsline {section}{\numberline {2}Spécifications fonctionnelles}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Description des besoins}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Entrées et sorties du système}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Description quantitative des fonctions et des performances}{4}{subsection.2.3}%
+\contentsline {paragraph}{Mode automatique (mode principal)}{4}{paragraph*.9}%
+\contentsline {paragraph}{Mode manuel}{4}{paragraph*.10}%
+\contentsline {subsection}{\numberline {2.4}Restrictions et limites}{5}{subsection.2.4}%
+\contentsline {paragraph}{Facteurs humains}{5}{paragraph*.11}%
+\contentsline {paragraph}{Réactions aux erreurs}{5}{paragraph*.12}%
+\contentsline {paragraph}{Limites}{5}{paragraph*.14}%
+\contentsline {subsection}{\numberline {2.5}Diagramme de flux de données}{5}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Design préliminaire}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Exploration des approches de résolution de problèmes}{7}{subsection.3.1}%
+\contentsline {paragraph}{Déplacement du flash}{7}{paragraph*.17}%
+\contentsline {paragraph}{Mesure de l'angle}{7}{paragraph*.18}%
+\contentsline {paragraph}{Commande}{7}{paragraph*.19}%
+\contentsline {paragraph}{Alimentation}{7}{paragraph*.20}%
+\contentsline {subsection}{\numberline {3.2}Étude des alternatives et justification de la solution retenue}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Description des modules et architecture générale}{8}{subsection.3.3}%
+\contentsline {paragraph}{Lecture des paramètres}{8}{paragraph*.24}%
+\contentsline {paragraph}{Lecture de l'angle}{8}{paragraph*.25}%
+\contentsline {paragraph}{Affichage}{8}{paragraph*.26}%
+\contentsline {paragraph}{Transport des signaux}{8}{paragraph*.27}%
+\contentsline {paragraph}{Asservissement}{8}{paragraph*.28}%
+\contentsline {section}{\numberline {4}Design détaillé}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Conceptualisation et modélisation des modules}{9}{subsection.4.1}%
+\contentsline {paragraph}{Calibration commande/angle du servomoteur}{9}{paragraph*.30}%
+\contentsline {paragraph}{Conversion de l'angle désiré en commande}{9}{paragraph*.31}%
+\contentsline {subsection}{\numberline {4.2}Plans de circuit et pseudocodes}{9}{subsection.4.2}%
+\contentsline {paragraph}{Schémas des modules}{9}{paragraph*.32}%
+\contentsline {paragraph}{Brochage de l'ESP32}{9}{paragraph*.34}%
+\contentsline {paragraph}{Pseudocodes}{10}{paragraph*.36}%
+\contentsline {paragraph}{Couple requis}{10}{paragraph*.37}%
+\contentsline {paragraph}{Tension requise}{10}{paragraph*.38}%
+\contentsline {subsection}{\numberline {4.3}Réalisation du prototype}{10}{subsection.4.3}%
+\contentsline {paragraph}{Tests sur platine d'essai}{10}{paragraph*.39}%
+\contentsline {paragraph}{Assemblage sur plaque de prototypage}{10}{paragraph*.40}%
+\contentsline {paragraph}{Modèle 3D et intégration mécanique}{10}{paragraph*.41}%
+\contentsline {paragraph}{Déploiement du modèle Simulink sur l'ESP32}{10}{paragraph*.43}%
+\contentsline {subsection}{\numberline {4.4}Résultats préliminaires et itérations du design}{10}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Validation}{12}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Procédures de test et résultats des tests}{12}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}Test 1}{12}{subsubsection.5.1.1}%
+\contentsline {paragraph}{But}{12}{paragraph*.45}%
+\contentsline {paragraph}{Procédure}{12}{paragraph*.46}%
+\contentsline {subsubsection}{\numberline {5.1.2}Test 2}{12}{subsubsection.5.1.2}%
+\contentsline {paragraph}{But}{12}{paragraph*.48}%
+\contentsline {paragraph}{Procédure}{12}{paragraph*.49}%
+\contentsline {subsection}{\numberline {5.2}Analyse des résultats en fonction des spécifications fonctionnelles}{12}{subsection.5.2}%
+\contentsline {paragraph}{Analyse des écarts}{12}{paragraph*.52}%
+\contentsline {section}{\numberline {6}Développement durable}{14}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Analyse de l'impact du projet sur la société et l'environnement}{14}{subsection.6.1}%
+\contentsline {paragraph}{Impact environnemental}{14}{paragraph*.53}%
+\contentsline {paragraph}{Impact social}{14}{paragraph*.54}%
+\contentsline {section}{\numberline {7}Conclusion}{15}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Évaluation des limites et des incertitudes}{15}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Proposition de travaux subséquents}{15}{subsection.7.2}%
+\contentsline {section}{\numberline {8}Apprentissage continu}{16}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Identification des connaissances manquantes en début de projet}{16}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Matériel utilisé pour combler les connaissances manquantes}{16}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Utilité de l'apprentissage continu dans la carrière d'un ingénieur}{16}{subsection.8.3}%
+\contentsline {section}{Références}{17}{subsection.8.3}%
+\tocSeparateur {Annexes}
+\contentsline {section}{\numberline {A}Matériel et caractéristiques des composants}{18}{appendix.A}%
+\contentsline {section}{\numberline {B}Modèle Simulink et code}{19}{appendix.B}%
+\contentsfinish 
