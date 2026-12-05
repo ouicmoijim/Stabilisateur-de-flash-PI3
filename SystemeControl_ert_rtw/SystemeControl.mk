@@ -2,7 +2,7 @@
 ## Makefile generated for component 'SystemeControl'. 
 ## 
 ## Makefile     : SystemeControl.mk
-## Generated on : Tue Nov 10 09:28:49 2026
+## Generated on : Sat Dec 05 15:15:03 2026
 ## Final product: $(RELATIVE_PATH_TO_ANCHOR)/SystemeControl.elf
 ## Product type : executable
 ## 
@@ -21,7 +21,7 @@ MAKEFILE                  = SystemeControl.mk
 MATLAB_ROOT               = C:/PROGRA~1/MATLAB/R2026b
 MATLAB_BIN                = C:/PROGRA~1/MATLAB/R2026b/bin
 MATLAB_ARCH_BIN           = $(MATLAB_BIN)/win64
-START_DIR                 = C:/Ecole/ELE3000
+START_DIR                 = C:/0Ecole0/ELE3000
 SOLVER                    = 
 SOLVER_OBJ                = 
 CLASSIC_INTERFACE         = 0
@@ -270,7 +270,7 @@ BUILD_TYPE = "Top-Level Standalone Executable"
 ## INCLUDE PATHS
 ###########################################################################
 
-INCLUDES_BUILDINFO = -I$(START_DIR) -I$(START_DIR)/moduleLecteur/LecteurV1 -I$(START_DIR)/moduleAfficheur/ModuleAfficheurV3 -I$(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies -IC:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/include -I$(START_DIR)/SystemeControl_ert_rtw -I$(MATLAB_ROOT)/extern/include -I$(MATLAB_ROOT)/simulink/include -I$(MATLAB_ROOT)/rtw/c/src -I$(MATLAB_ROOT)/rtw/c/src/ext_mode/common -I$(MATLAB_ROOT)/rtw/c/ert -I$(ARDUINO_ESP32_SDK)/include/freertos/FreeRTOS-Kernel/include/freertos -I$(ARDUINO_ESP32_SDK)/include/freertos/FreeRTOS-Kernel/include -I$(ARDUINO_ESP32_ROOT)/hardware/esp32/$(ESP32_LIB_VERSION)/cores/esp32 -I$(ARDUINO_ESP32_ROOT)/hardware/esp32/$(ESP32_LIB_VERSION)/variants/esp32 -I$(ARDUINO_ESP32_ROOT)/tools/esptool_py -I$(ARDUINO_ESP32_ROOT)/tools/mkspiffs -IC:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/include -IC:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/scheduler/include -I$(MATLAB_ROOT)/toolbox/target/shared/freertos/include -I$(START_DIR)/include -IC:/ProgramData/MATLAB/SupportPackages/R2026b/aCLI/data/packages/esp32/hardware/esp32/3.2.1/libraries/Wire/src -IC:/ProgramData/MATLAB/SupportPackages/R2026b/aCLI/data/packages/esp32/hardware/esp32/3.2.1/libraries/SPI/src -IC:/ProgramData/MATLAB/SupportPackages/R2026b/aCLI/user/libraries/ESP32Servo/src
+INCLUDES_BUILDINFO = -I$(START_DIR) -IC:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/include -I$(START_DIR)/moduleLecteur/LecteurV1 -I$(START_DIR)/moduleAfficheur/ModuleAfficheurV3 -I$(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies -I$(START_DIR)/SystemeControl_ert_rtw -I$(MATLAB_ROOT)/extern/include -I$(MATLAB_ROOT)/simulink/include -I$(MATLAB_ROOT)/rtw/c/src -I$(MATLAB_ROOT)/rtw/c/src/ext_mode/common -I$(MATLAB_ROOT)/rtw/c/ert -I$(ARDUINO_ESP32_SDK)/include/freertos/FreeRTOS-Kernel/include/freertos -I$(ARDUINO_ESP32_SDK)/include/freertos/FreeRTOS-Kernel/include -I$(ARDUINO_ESP32_ROOT)/hardware/esp32/$(ESP32_LIB_VERSION)/cores/esp32 -I$(ARDUINO_ESP32_ROOT)/hardware/esp32/$(ESP32_LIB_VERSION)/variants/esp32 -I$(ARDUINO_ESP32_ROOT)/tools/esptool_py -I$(ARDUINO_ESP32_ROOT)/tools/mkspiffs -IC:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/include -IC:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/scheduler/include -I$(MATLAB_ROOT)/toolbox/target/shared/freertos/include -I$(START_DIR)/include -IC:/ProgramData/MATLAB/SupportPackages/R2026b/aCLI/data/packages/esp32/hardware/esp32/3.2.1/libraries/Wire/src -IC:/ProgramData/MATLAB/SupportPackages/R2026b/aCLI/data/packages/esp32/hardware/esp32/3.2.1/libraries/SPI/src -IC:/ProgramData/MATLAB/SupportPackages/R2026b/aCLI/user/libraries/ESP32Servo/src
 
 INCLUDES = $(INCLUDES_BUILDINFO)
 
@@ -278,12 +278,12 @@ INCLUDES = $(INCLUDES_BUILDINFO)
 ## DEFINES
 ###########################################################################
 
-DEFINES_ = -D__MW_TARGET_USE_HARDWARE_RESOURCES_H__ -DMW_TIMERID=3 -DMW_PRESCALAR=256 -DMW_TIMERCOUNT=59286 -DMW_SCHEDULERCOUNTER=1 -DARDUINO_NUM_SERIAL_PORTS=3 -DARDUINO_SERIAL_RECEIVE_BUFFER_SIZE=256 -D_RTT_BAUDRATE_SERIAL0_=9600 -D_RTT_BAUDRATE_SERIAL1_=9600 -D_RTT_BAUDRATE_SERIAL2_=9600 -D_RTT_CONFIG_SERIAL0_=SERIAL_8N1 -D_RTT_CONFIG_SERIAL1_=SERIAL_8N1 -D_RTT_CONFIG_SERIAL2_=SERIAL_8N1 -D_RTT_TX_PIN_SERIAL0_=1 -D_RTT_RX_PIN_SERIAL0_=3 -D_RTT_TX_PIN_SERIAL1_=33 -D_RTT_RX_PIN_SERIAL1_=32 -D_RTT_TX_PIN_SERIAL2_=17 -D_RTT_RX_PIN_SERIAL2_=16 -DSERIAL_MULTIPURPOSE_0 -DSERIAL_MULTIPURPOSE_1 -DSERIAL_MULTIPURPOSE_2 -D_RTT_ANALOG_REF_=0 -DMW_NUM_PINS=26 -D_RTT_EXTMODE_BAUDRATE_=921600 -D_ONBOARD_EEPROM_SIZE_=0
-DEFINES_BUILD_ARGS = -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DONESTEPFCN=1 -DTERMFCN=1 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=0
+DEFINES_ = -D__MW_TARGET_USE_HARDWARE_RESOURCES_H__ -DMW_TIMERID=3 -DMW_PRESCALAR=256 -DMW_TIMERCOUNT=64286 -DMW_SCHEDULERCOUNTER=1 -DARDUINO_NUM_SERIAL_PORTS=3 -DARDUINO_SERIAL_RECEIVE_BUFFER_SIZE=256 -D_RTT_BAUDRATE_SERIAL0_=9600 -D_RTT_BAUDRATE_SERIAL1_=9600 -D_RTT_BAUDRATE_SERIAL2_=9600 -D_RTT_CONFIG_SERIAL0_=SERIAL_8N1 -D_RTT_CONFIG_SERIAL1_=SERIAL_8N1 -D_RTT_CONFIG_SERIAL2_=SERIAL_8N1 -D_RTT_TX_PIN_SERIAL0_=1 -D_RTT_RX_PIN_SERIAL0_=3 -D_RTT_TX_PIN_SERIAL1_=33 -D_RTT_RX_PIN_SERIAL1_=32 -D_RTT_TX_PIN_SERIAL2_=17 -D_RTT_RX_PIN_SERIAL2_=16 -DSERIAL_MULTIPURPOSE_0 -DSERIAL_MULTIPURPOSE_1 -DSERIAL_MULTIPURPOSE_2 -D_RTT_ANALOG_REF_=0 -DMW_NUM_PINS=26 -D_RTT_NUMSERVOS_=1 -D_RTT_EXTMODE_BAUDRATE_=921600 -D_ONBOARD_EEPROM_SIZE_=0
+DEFINES_BUILD_ARGS = -DCLASSIC_INTERFACE=0 -DALLOCATIONFCN=0 -DONESTEPFCN=1 -DTERMFCN=1 -DMULTI_INSTANCE_CODE=0 -DINTEGER_CODE=0 -DMT=1
 DEFINES_CUSTOM = 
 DEFINES_OPTS = -DTID01EQ=0
 DEFINES_SKIPFORSIL = -DXCP_CUSTOM_PLATFORM -DEXIT_FAILURE=1 -DEXTMODE_DISABLEPRINTF -DEXTMODE_DISABLETESTING -DEXTMODE_DISABLE_ARGS_PROCESSING=1 -DINCLUDE_xTaskGetCurrentTaskHandle=1 -DOS_STKSIZE=8192 -DINCLUDE_vTaskDelete -DINCLUDE_vTaskDelay=1 -DMW_FREERTOS -DUSE_FREERTOS -DSTACK_SIZE=64 -DRT
-DEFINES_STANDARD = -DMODEL=SystemeControl -DNUMST=1 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0
+DEFINES_STANDARD = -DMODEL=SystemeControl -DNUMST=3 -DNCSTATES=0 -DHAVESTDIO -DMODEL_HAS_DYNAMICALLY_LOADED_SFCNS=0
 
 DEFINES = $(DEFINES_) $(DEFINES_BUILD_ARGS) $(DEFINES_CUSTOM) $(DEFINES_OPTS) $(DEFINES_SKIPFORSIL) $(DEFINES_STANDARD)
 
@@ -291,7 +291,7 @@ DEFINES = $(DEFINES_) $(DEFINES_BUILD_ARGS) $(DEFINES_CUSTOM) $(DEFINES_OPTS) $(
 ## SOURCE FILES
 ###########################################################################
 
-SRCS = $(START_DIR)/moduleLecteur/LecteurV1/LecteurV1.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/ModuleAfficheurV3.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies/Adafruit_GFX.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies/Adafruit_SSD1306.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies/Adafruit_I2CDevice.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies/Adafruit_SPIDevice.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies/Adafruit_GenericDevice.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies/Adafruit_BusIO_Register.cpp C:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/MW_arduino_digitalio.cpp $(START_DIR)/SystemeControl_ert_rtw/SystemeControl.c $(START_DIR)/SystemeControl_ert_rtw/SystemeControl_data.c C:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/src/MW_ArduinoHWInit.cpp C:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/io_wrappers.cpp "$(ARDUINO_ESP32_ROOT)/hardware/esp32/$(ESP32_LIB_VERSION)/cores/esp32/IPAddress.cpp" "$(ARDUINO_ESP32_ROOT)/hardware/esp32/$(ESP32_LIB_VERSION)/cores/esp32/Print.cpp" $(MATLAB_ROOT)/toolbox/target/shared/freertos/src/mw_freertos_init.c $(MATLAB_ROOT)/toolbox/target/shared/freertos/src/mw_thread.c $(MATLAB_ROOT)/toolbox/target/shared/freertos/src/mw_timer.c $(MATLAB_ROOT)/toolbox/target/shared/freertos/src/mw_semaphore.c
+SRCS = C:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/MW_arduino_digitalio.cpp $(START_DIR)/moduleLecteur/LecteurV1/LecteurV1.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/ModuleAfficheurV3.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies/Adafruit_GFX.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies/Adafruit_SSD1306.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies/Adafruit_I2CDevice.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies/Adafruit_SPIDevice.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies/Adafruit_GenericDevice.cpp $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Dependencies/Adafruit_BusIO_Register.cpp C:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/MW_ServoWriteRead.cpp $(START_DIR)/SystemeControl_ert_rtw/SystemeControl.c $(START_DIR)/SystemeControl_ert_rtw/SystemeControl_data.c $(START_DIR)/SystemeControl_ert_rtw/rtGetInf.c $(START_DIR)/SystemeControl_ert_rtw/rtGetNaN.c $(START_DIR)/SystemeControl_ert_rtw/rt_nonfinite.c C:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinotarget/src/MW_ArduinoHWInit.cpp C:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/io_wrappers.cpp "$(ARDUINO_ESP32_ROOT)/hardware/esp32/$(ESP32_LIB_VERSION)/cores/esp32/IPAddress.cpp" "$(ARDUINO_ESP32_ROOT)/hardware/esp32/$(ESP32_LIB_VERSION)/cores/esp32/Print.cpp" $(MATLAB_ROOT)/toolbox/target/shared/freertos/src/mw_freertos_init.c $(MATLAB_ROOT)/toolbox/target/shared/freertos/src/mw_thread.c $(MATLAB_ROOT)/toolbox/target/shared/freertos/src/mw_timer.c $(MATLAB_ROOT)/toolbox/target/shared/freertos/src/mw_semaphore.c
 
 MAIN_SRC = $(START_DIR)/SystemeControl_ert_rtw/ert_main.c
 
@@ -301,7 +301,7 @@ ALL_SRCS = $(SRCS) $(MAIN_SRC)
 ## OBJECTS
 ###########################################################################
 
-OBJS = LecteurV1.o ModuleAfficheurV3.o Adafruit_GFX.o Adafruit_SSD1306.o Adafruit_I2CDevice.o Adafruit_SPIDevice.o Adafruit_GenericDevice.o Adafruit_BusIO_Register.o MW_arduino_digitalio.o SystemeControl.o SystemeControl_data.o MW_ArduinoHWInit.o io_wrappers.o IPAddress.o Print.o mw_freertos_init.o mw_thread.o mw_timer.o mw_semaphore.o
+OBJS = MW_arduino_digitalio.o LecteurV1.o ModuleAfficheurV3.o Adafruit_GFX.o Adafruit_SSD1306.o Adafruit_I2CDevice.o Adafruit_SPIDevice.o Adafruit_GenericDevice.o Adafruit_BusIO_Register.o MW_ServoWriteRead.o SystemeControl.o SystemeControl_data.o rtGetInf.o rtGetNaN.o rt_nonfinite.o MW_ArduinoHWInit.o io_wrappers.o IPAddress.o Print.o mw_freertos_init.o mw_thread.o mw_timer.o mw_semaphore.o
 
 MAIN_OBJ = ert_main.o
 
@@ -596,6 +596,10 @@ $(PRODUCT) : $(OBJS) $(PREBUILT_OBJS) $(LIBS) $(MAIN_OBJ)
 	$(AS) $(ASFLAGS) -o "$@" "$<"
 
 
+MW_arduino_digitalio.o : C:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/MW_arduino_digitalio.cpp
+	$(CPP) $(CPPFLAGS) -o "$@" "$<"
+
+
 LecteurV1.o : $(START_DIR)/moduleLecteur/LecteurV1/LecteurV1.cpp
 	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
@@ -628,7 +632,7 @@ Adafruit_BusIO_Register.o : $(START_DIR)/moduleAfficheur/ModuleAfficheurV3/Depen
 	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
 
-MW_arduino_digitalio.o : C:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/MW_arduino_digitalio.cpp
+MW_ServoWriteRead.o : C:/ProgramData/MATLAB/SupportPackages/R2026b/toolbox/target/supportpackages/arduinobase/src/MW_ServoWriteRead.cpp
 	$(CPP) $(CPPFLAGS) -o "$@" "$<"
 
 
@@ -641,6 +645,18 @@ SystemeControl.o : $(START_DIR)/SystemeControl_ert_rtw/SystemeControl.c
 
 
 SystemeControl_data.o : $(START_DIR)/SystemeControl_ert_rtw/SystemeControl_data.c
+	$(CC) $(CFLAGS) -o "$@" "$<"
+
+
+rtGetInf.o : $(START_DIR)/SystemeControl_ert_rtw/rtGetInf.c
+	$(CC) $(CFLAGS) -o "$@" "$<"
+
+
+rtGetNaN.o : $(START_DIR)/SystemeControl_ert_rtw/rtGetNaN.c
+	$(CC) $(CFLAGS) -o "$@" "$<"
+
+
+rt_nonfinite.o : $(START_DIR)/SystemeControl_ert_rtw/rt_nonfinite.c
 	$(CC) $(CFLAGS) -o "$@" "$<"
 
 

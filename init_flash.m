@@ -8,10 +8,8 @@ clear; clc; close all;
 
 %% ajout de path
 
-oldpath = path;
-path(oldpath,'C:\Ecole\ELE3000\moduleAfficheur\ModuleAfficheurV3')
-oldpath = path;
-path(oldpath,'C:\Ecole\ELE3000\moduleLecteur\LecteurV1')
+addpath('C:\0Ecole0\ELE3000\moduleAfficheur\ModuleAfficheurV3');
+addpath('C:\0Ecole0\ELE3000\moduleLecteur\LecteurV1');
 
 %% 1. Initialisation de l'ESP32
 modele = 'SystemeControl';
@@ -29,11 +27,13 @@ angles = [-90 -45 0 45 90];     % angles possibles (degrée)
 idx_a0 = 3;                     % indice de départ : angle 0 (MATLAB compte à partir de 1)
 idx_m0 = 0;                     % mode de départ : 0 = manuel, 1 = automatique
 
-Ts_boutons = 0.1;              % période de lecture des boutons (s)
+Ts_boutons = 0.04;              % période de lecture des boutons (s)
+Ts_data = 0.02;
+
 
 
 
 %% 3. MODULE : afficher
-Ts_affichage = 0.2;             % rafraîchissement de l'écran (s) : 5 Hz
+Ts_affichage = 0.1;             % rafraîchissement de l'écran (s) : 10 Hz
 % I2C : SDA = GPIO23, SCL = GPIO18
 % le texte fice a été fait sur Arduino IDE

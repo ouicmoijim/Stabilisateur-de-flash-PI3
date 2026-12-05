@@ -102,10 +102,10 @@ Dans notre contexe, l'angle donné en commande est\,:
   \theta_k = \theta_d - \theta_c + 90\si{\degree},
   \label{eq:servo}
 \end{equation}
-Le servomoteur utilisé dans le prototype, le DS3218, est commandé par MLI (modulation de largeur d'impulsion, ou \textit{PWM} en anglais) et offre une course de \ang{270}. Pour plus d'information, voir sa fiche technique~\cite{ds3218} et l'\cref{ann:materiel}.
+Le servomoteur utilisé dans le prototype, le DS3218, est commandé par MLI (modulation de largeur d'impulsion, ou \textit{PWM} en anglais) et offre une course de \ang{270}. Pour plus d'information sur les caractéristiques de ce composant, voir l'\cref{ann:materiel}.
 
 \paragraph{Mesure d'inclinaison avec un accéléromètre}
-Au repos, un accéléromètre ne mesure que la gravité\,; l'inclinaison
+Au repos, un accéléromètre qui a été placé sur le bas de la caméra ne mesure que la gravité. L'inclinaison
 s'obtient à partir de deux composantes de l'accélération mesurée
 \cite{mpu6050}\,:
 \begin{equation}
@@ -119,7 +119,7 @@ composantes est nulle. Le MPU-6050, monté sur le module GY-521, combine un
 accéléromètre et un gyroscope à trois axes et communique par bus I²C. Cette
 méthode a toutefois une limite\,: lorsque la caméra bouge, l'accéléromètre
 mesure aussi l'accélération du mouvement, ce qui fausse momentanément
-l'angle calculé. Un filtrage du signal, ou l'ajout du gyroscope, permet de
+l'angle calculé. L'ajout du gyroscope, permet de
 réduire cet effet.
 
 \paragraph{Microcontrôleur ESP32}
