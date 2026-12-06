@@ -7,25 +7,98 @@
 % ---------------------------------------------------------------------
 \subsection{Exploration des approches de résolution de problèmes}\label{sec:approches}
 
-\guide{Façons de déplacer le flash (servomoteur à entraînement direct, rail
-motorisé ou autre mécanisme), de mesurer l'angle (accéléromètre, gyroscope,
-IMU), de commander (blocs Simulink qui produisent directement l'angle) et
-d'alimenter le système.}
+%\guide{Façons de déplacer le flash (servomoteur à entraînement direct, rail
+%motorisé ou autre mécanisme), de mesurer l'angle (accéléromètre, gyroscope,
+%IMU), de commander (blocs Simulink qui produisent directement l'angle) et
+%d'alimenter le système.}
 
-\paragraph{Déplacement du flash} \dots
+Avant de choisir une solution, plusieurs approches ont été envisagées pour
+chacune des fonctions du système. Le problème a été divisé en quatre
+sous-problèmes, soit déplacer le flash, mesurer l'angle de la caméra,
+commander le mouvement et alimenter le système. Cette section présente les
+approches explorées pour chacun d'eux. Leur comparaison et les choix finaux sont présentés à la \cref{sec:alternatives}.
 
-\paragraph{Mesure de l'angle} \dots
+\paragraph{Déplacement du flash} Le flash doit pivoter autour d'un axe
+parallèle à l'axe optique de l'objectif. Deux approches ont été
+envisagées.
+\begin{itemize}
+  \item \textbf{Servomoteur à entraînement direct.} Le flash est fixé
+    directement sur l'axe d'un servomoteur placé entre la caméra et le
+    flash. Le mécanisme est simple et le servomoteur intègre déjà son propre
+    asservissement de position. En contrepartie, tout le poids du flash
+    repose sur l'axe du moteur, qui doit offrir un couple suffisant. Il faut aussi modéliser et imprimer des adaptateurs qui vont bien relier le flash au servomoteur. 
+  \item \textbf{Rail ou arc motorisé.} Le flash glisse le long d'un rail en
+    arc de cercle autour de l'objectif, entraîné par un moteur et  un engrenage. Le flash reste ainsi bien équilibré, mais le
+    mécanisme est très encombrant et beaucoup plus complexe à fabriquer au niveau mécanique, ce qui est moins mon expertise.
+\end{itemize}
 
-\paragraph{Commande} \dots
+\paragraph{Mesure de l'angle} Le système doit connaître l'inclinaison de la
+caméra par rapport à l'horizontale.
+\begin{itemize}
+  \item \textbf{Module accéléromètre, gyroscope} Le même type de module utilisé à été pris en main dans le contexte du cours ELE3312 pour mesurer l'angle d'inclinaison du PCB. Ce moyen semblais être le plus accessible à simple à réaliser.
+  \item \textbf{Gyroscope inclus dans le microcontrôleur} Cette option à été considéré avec le Arduino Nano 33 BLE Sense Rev2 qui a un module semblable au GY-521 intégré dans la plaque.
+\end{itemize}
 
-\paragraph{Alimentation} \dots
+\paragraph{Commande} Le microcontrôleur doit lire le capteur et les
+boutons, calculer la commande et piloter le servomoteur et l'écran.
+\begin{itemize}
+  \item \textbf{Programmation dans Simulink.} Le contrôleur est construit à
+    l'aide de blocs, simulé, puis déployé directement sur la carte. Les blocs
+    du servomoteur reçoivent directement un angle, ce qui simplifie la
+    commande.
+    % ----------- JE SUIS RENDU LÀ ------ 
+  \item \textbf{Programmation en C++ (Arduino IDE).} Le code est écrit à la
+    main avec des bibliothèques existantes pour le capteur, l'écran et le
+    servomoteur. Cette approche offre plus de contrôle, mais ne permet pas de
+    simuler le système avant de le tester.
+  \item \textbf{Asservissement en boucle ouverte ou en boucle fermée.} Le
+    servomoteur peut recevoir directement l'angle calculé et se fier à son
+    asservissement interne. Une boucle externe, par exemple un correcteur
+    PID~\cite{ogata}, pourrait aussi corriger l'angle du flash à partir
+    d'une mesure supplémentaire.
+\end{itemize}
+
+\aRemplir{Microcontrôleurs comparés (ex.\ Arduino Uno, Nano, ESP32) et
+environnements de programmation essayés.}
+
+\paragraph{Alimentation} Le système doit être autonome et ne pas être relié
+à une prise.
+\begin{itemize}
+  \item \textbf{Piles alcalines AA ou de \qty{9}{\volt}.} Elles sont faciles
+    à trouver et à remplacer, mais elles sont lourdes pour l'énergie
+    fournie.
+  \item \textbf{Batterie au lithium rechargeable.} Une batterie Li-ion ou
+    LiPo offre plus d'énergie pour un poids plus faible. Elle exige
+    toutefois un circuit de recharge, un régulateur de tension et des
+    précautions de sécurité.
+  \item \textbf{Source unique ou sources séparées.} Une seule source est plus
+    simple et plus légère. Des sources séparées pour le servomoteur et le
+    microcontrôleur évitent que les pointes de courant du moteur perturbent
+    l'électronique.
+\end{itemize}
+
+\aRemplir{Source d'alimentation prévue au départ, problèmes rencontrés et
+idées d'alimentation non retenues.}
+
+\aRemplir{(Facultatif) Croquis ou premiers schémas des concepts, à mettre
+dans \texttt{figures/3\_design\_preliminaire/}.}
 
 % ---------------------------------------------------------------------
 \subsection{Étude des alternatives et justification de la solution retenue}\label{sec:alternatives}
 
-\guide{Comparer les composants et méthodes selon les critères (poids,
-complexité mécanique, précision, coût, délai de réalisation), puis justifier
-chaque choix.}
+%\guide{Comparer les composants et méthodes selon les critères (poids,
+%complexité mécanique, précision, coût, délai de réalisation), puis justifier
+%chaque choix.}
+
+\paragraph{Déplacement du flash}
+\dots
+
+\paragraph{Mesure de l'angle} Le facteur qui a eu le plus d'influence dans la solution choisie est le prix. Le coût du Arduino Nano 33 BLE Sense Rev2 est beaucoup plus élevé que la somme des coûts du ESP32-WROOM-32 et le GY-521. Alors, la solution du module à été choisie.
+
+\paragraph{Commande}
+\dots
+
+
 
 \begin{table}[htbp]
   \centering

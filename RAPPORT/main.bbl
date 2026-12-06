@@ -19,29 +19,38 @@
 
 \refsection{0}
   \datalist[entry]{none/global//global/global/global}
-    \entry{ds3218}{manual}{}{}
+    \entry{jjcfcn3a}{online}{}{}
       \name{author}{1}{}{%
-        {{hash=fd8bf80f1fba8482500ec1071210fb00}{%
-           family={{DSSERVO}},
-           familyi={D\bibinitperiod}}}%
+        {{hash=0a8df70815a702a2bf98334ad65d75c9}{%
+           family={{JJC}},
+           familyi={J\bibinitperiod}}}%
       }
       \list{organization}{1}{%
-        {DSSERVO}%
+        {JJC}%
       }
-      \strng{namehash}{fd8bf80f1fba8482500ec1071210fb00}
-      \strng{fullhash}{fd8bf80f1fba8482500ec1071210fb00}
-      \strng{fullhashraw}{fd8bf80f1fba8482500ec1071210fb00}
-      \strng{bibnamehash}{fd8bf80f1fba8482500ec1071210fb00}
-      \strng{authorbibnamehash}{fd8bf80f1fba8482500ec1071210fb00}
-      \strng{authornamehash}{fd8bf80f1fba8482500ec1071210fb00}
-      \strng{authorfullhash}{fd8bf80f1fba8482500ec1071210fb00}
-      \strng{authorfullhashraw}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{namehash}{0a8df70815a702a2bf98334ad65d75c9}
+      \strng{fullhash}{0a8df70815a702a2bf98334ad65d75c9}
+      \strng{fullhashraw}{0a8df70815a702a2bf98334ad65d75c9}
+      \strng{bibnamehash}{0a8df70815a702a2bf98334ad65d75c9}
+      \strng{authorbibnamehash}{0a8df70815a702a2bf98334ad65d75c9}
+      \strng{authornamehash}{0a8df70815a702a2bf98334ad65d75c9}
+      \strng{authorfullhash}{0a8df70815a702a2bf98334ad65d75c9}
+      \strng{authorfullhashraw}{0a8df70815a702a2bf98334ad65d75c9}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{note}{Fiche technique du fabricant}
-      \field{title}{{DS3218 Digital Servo -- Specifications}}
+      \field{title}{{FC-N3A -- Câble TTL pour flash hors appareil photo Nikon}}
+      \field{urlday}{5}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.amazon.ca/dp/B00OLL936Q
+      \endverb
+      \verb{url}
+      \verb https://www.amazon.ca/dp/B00OLL936Q
+      \endverb
     \endentry
     \entry{mpu6050}{manual}{}{}
       \name{author}{1}{}{%
@@ -118,8 +127,8 @@
       \strng{authornamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
       \strng{authorfullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
       \strng{authorfullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{Simulink Support Package for Arduino Hardware}}
@@ -133,6 +142,60 @@
       \verb{url}
       \verb https://www.mathworks.com/help/simulink/supportpkg/arduino_ug/
       \endverb
+    \endentry
+    \entry{ogata}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=72cb1e667ce543119df1b777c0db24de}{%
+           family={Ogata},
+           familyi={O\bibinitperiod},
+           given={Katsuhiko},
+           giveni={K\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Upper Saddle River, NJ}%
+      }
+      \list{publisher}{1}{%
+        {Pearson}%
+      }
+      \strng{namehash}{72cb1e667ce543119df1b777c0db24de}
+      \strng{fullhash}{72cb1e667ce543119df1b777c0db24de}
+      \strng{fullhashraw}{72cb1e667ce543119df1b777c0db24de}
+      \strng{bibnamehash}{72cb1e667ce543119df1b777c0db24de}
+      \strng{authorbibnamehash}{72cb1e667ce543119df1b777c0db24de}
+      \strng{authornamehash}{72cb1e667ce543119df1b777c0db24de}
+      \strng{authorfullhash}{72cb1e667ce543119df1b777c0db24de}
+      \strng{authorfullhashraw}{72cb1e667ce543119df1b777c0db24de}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{5}
+      \field{title}{Modern Control Engineering}
+      \field{year}{2010}
+    \endentry
+    \entry{ds3218}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=fd8bf80f1fba8482500ec1071210fb00}{%
+           family={{DSSERVO}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {DSSERVO}%
+      }
+      \strng{namehash}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{fullhash}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{fullhashraw}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{bibnamehash}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{authorbibnamehash}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{authornamehash}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{authorfullhash}{fd8bf80f1fba8482500ec1071210fb00}
+      \strng{authorfullhashraw}{fd8bf80f1fba8482500ec1071210fb00}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Fiche technique du fabricant}
+      \field{title}{{DS3218 Digital Servo -- Specifications}}
     \endentry
     \entry{ssd1306}{manual}{}{}
       \name{author}{1}{}{%
@@ -151,8 +214,8 @@
       \strng{authornamehash}{947e51767658a63dc42d08a42deaa23b}
       \strng{authorfullhash}{947e51767658a63dc42d08a42deaa23b}
       \strng{authorfullhashraw}{947e51767658a63dc42d08a42deaa23b}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{SSD1306 -- 128 x 64 Dot Matrix OLED/PLED Segment/Common Driver with Controller}}

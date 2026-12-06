@@ -7,9 +7,16 @@
 % ---------------------------------------------------------------------
 \subsection{Description des besoins}\label{sec:besoins}
 
-\guide{Besoins du photographe\,: réaction rapide, résultat rapide, faible
-poids, autonomie suffisante, compatibilité avec le signal de déclenchement
-TTL du flash.}
+%\guide{Besoins du photographe\,: réaction rapide, résultat rapide, faible
+%poids, autonomie suffisante, compatibilité avec le signal de déclenchement
+%TTL du flash.}
+
+Pour être utilisable, le dispositif ne doit pas nuire au travail du
+photographe. La photographie exige souvent des réactions très rapides. L'utilisateur doit rester alerte et libre de ses mouvements. Un stabilisateur
+de flash idéal doit donc réagir rapidement aux commandes, offrir une vitesse
+de rotation élevée, être léger et avoir un format compact et minimaliste.
+Pour le présent prototype, ce dernier critère a représenté la plus grande
+difficulté. Celle-ci est expliquée à la \cref{sec:defauts}. Le \cref{tab:besoins} résume les besoins du photographe ainsi que les raisons derrière ceux-ci.
 
 \begin{table}[htbp]
   \centering
@@ -19,11 +26,10 @@ TTL du flash.}
     \toprule
     \ent{N\textsuperscript{o}} & \ent{Besoin} & \ent{Justification} \\
     \midrule
-    B1 & Réaction rapide       & \dots \\
-    B2 & Résultat rapide       & \dots \\
-    B3 & Faible poids          & \dots \\
-    B4 & Autonomie suffisante  & \dots \\
-    B5 & Compatibilité TTL     & \dots \\
+    B1 & Réaction rapide   & Ne pas manquer de bonnes occasions de prise de vue et éviter que le retard déstabilise l'utilisateur. \\
+    B2 & Rotation rapide   & Suivre les mouvements du photographe sans retard. \\
+    B3 & Faible poids      & Rester confortable pour l'utilisateur et ne pas limiter ses mouvements. \\
+    B4 & Compatibilité TTL & Conserver toutes les fonctionnalités du flash installé, dont le réglage automatique de la puissance. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -31,25 +37,49 @@ TTL du flash.}
 % ---------------------------------------------------------------------
 \subsection{Entrées et sorties du système}\label{sec:entrees-sorties}
 
-\guide{Entrées\,: angle de la caméra (GY-521), angle désiré et mode
-(3 boutons), signal de synchronisation de la caméra (TTL). Sorties\,:
-commande du servomoteur, affichage OLED (mode, angle désiré et erreur),
-transmission du signal TTL au flash.}
+%\guide{Entrées\,: angle de la caméra (GY-521), angle désiré et mode
+%(3 boutons), signal de synchronisation de la caméra (TTL). Sorties\,:
+%commande du servomoteur, affichage OLED (mode, angle désiré et erreur),
+%transmission du signal TTL au flash.}
 
-\begin{figure}[htbp]
+Il est important de bien identifier les entrées et les sorties du système.
+Les entrées sont les informations que le stabilisateur de flash recueille
+dans son environnement. Le système les traite, puis renvoie les sorties vers
+l'environnement. Les sorties attendues du prototype sont un flash
+fonctionnel et stabilisé ainsi qu'un moyen de consulter les données
+pertinentes, soit l'angle désiré et l'erreur. Pour produire ces sorties, le
+système a besoin de l'angle actuel de la caméra, de l'angle désiré par
+l'utilisateur et d'une connexion TTL complète avec la caméra. Cette connexion
+permet de conserver le signal de déclenchement que la caméra envoie au flash.
+
+Le système recueille ces entrées à l'aide de composants électroniques. Pour
+mesurer l'angle de la caméra, le module GY-521, qui combine un accéléromètre
+et un gyroscope, a été choisi. Pour l'angle désiré, trois boutons
+associés à un peu de programmation suffisent. Finalement, la synchronisation
+avec la caméra passe entièrement par un câble TTL, de l'entrée jusqu'à la
+sortie. Le câble utilisé est le JJC FC-N3A, un cordon spiralé de
+\qty{1,3}{\metre} conçu pour les caméras Nikon~\cite{jjcfcn3a}. Il remplace
+le câble Nikon SC-28 et conserve la mesure i-TTL complète. Une extrémité
+s'insère dans la griffe de la caméra, alors que le flash se fixe sur
+l'autre. La \cref{fig:entrees-sorties} présente les entrées et les sorties du
+système. Le rôle des composants et le traitement des données sont expliqués
+à la \cref{sec:dfd}.
+
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[
       sys/.style={draw=polyNoir, line width=0.8pt, minimum width=3.6cm,
-                  minimum height=3.4cm, align=center, font=\sffamily\bfseries},
+                  minimum height=4.0cm, align=center, font=\sffamily\bfseries},
       es/.style={draw=polyGris, minimum width=4.2cm, minimum height=0.8cm,
                  align=center, font=\sffamily\small},
+      entree/.style={es, minimum width=5.2cm},
       fl/.style={-{Stealth[length=5pt]}, thick}]
     \node[sys] (S) {Stabilisateur\\de flash};
-    \node[es, left=1.3cm of S.north west, anchor=north east, yshift=-0.1cm] (E1) {Angle de la caméra (GY-521)};
-    \node[es, below=0.4cm of E1] (E2) {Angle désiré et mode (3 boutons)};
-    \node[es, below=0.4cm of E2] (E3) {Synchronisation caméra (TTL)};
-    \node[es, right=1.3cm of S.north east, anchor=north west, yshift=-0.1cm] (O1) {Commande du servomoteur};
-    \node[es, below=0.4cm of O1] (O2) {Affichage OLED};
+    \node[entree, left=1.3cm of S.north west, anchor=north east, yshift=-0.1cm] (E1) {Angle de la caméra\\(GY-521)};
+    \node[entree, below=0.4cm of E1] (E2) {Angle désiré\\(boutons)};
+    \node[entree, below=0.4cm of E2] (E3) {Synchronisation avec la caméra\\(câble TTL JJC FC-N3A)};
+    \node[es, right=1.3cm of S.north east, anchor=north west, yshift=-0.1cm] (O1) {Flash stabilisé};
+    \node[es, below=0.4cm of O1] (O2) {Affichage des données};
     \node[es, below=0.4cm of O2] (O3) {Signal TTL vers le flash};
     \foreach \e in {E1,E2,E3} \draw[fl] (\e.east) -- (\e.east -| S.west);
     \foreach \o in {O1,O2,O3} \draw[fl] (\o.west -| S.east) -- (\o.west);
@@ -60,91 +90,200 @@ transmission du signal TTL au flash.}
   \label{fig:entrees-sorties}
 \end{figure}
 
-\dots
 
 % ---------------------------------------------------------------------
 \subsection{Description quantitative des fonctions et des performances}\label{sec:performances}
 
-\guide{Décrire les deux modes\,: automatique (angle par rapport à
-l'horizontale, mode principal) et manuel (angle par rapport à la caméra).}
+%\guide{Décrire les deux modes\,: automatique (angle par rapport à
+%l'horizontale, mode principal) et manuel (angle par rapport à la caméra).}
+
+Les besoins du \cref{tab:besoins} doivent être traduits en valeurs mesurables
+pour pouvoir vérifier le prototype. Le \cref{tab:specifications} présente
+ces spécifications, les cibles visées et le besoin auquel chacune répond.
+Ces cibles serviront de référence lors de la validation 
+(\cref{sec:validation}).
 
 \begin{table}[htbp]
   \centering
   \caption{Spécifications quantitatives}
   \label{tab:specifications}
-  \begin{tabularx}{\linewidth}{@{}clL@{}}
+  \begin{tabularx}{\linewidth}{@{}clLc@{}}
     \toprule
-    \ent{N\textsuperscript{o}} & \ent{Spécification} & \ent{Cible} \\
+    \ent{N\textsuperscript{o}} & \ent{Spécification} & \ent{Cible} & \ent{Besoin} \\
     \midrule
-    S1 & Précision sur l'angle      & \(\pm\)\ang{5} \\
-    S2 & Vitesse de rotation        & \(\geq\)\qty{90}{\degree\per\second} \\
-    S3 & Délai de réaction          & \(\leq\)\qty{200}{\milli\second} \\
-    S4 & Angles prédéfinis          & \ang{-90}, \ang{-45}, \ang{0}, \ang{45}, \ang{90} \\
-    S5 & Modes de fonctionnement    & Automatique et manuel \\
+    S1 & Précision sur l'angle      & \(\pm\)\ang{5}                          & -- \\
+    S2 & Vitesse de rotation        & \(\geq\)\qty{90}{\degree\per\second}    & B2 \\
+    S3 & Délai de réaction          & \(\leq\)\qty{200}{\milli\second}        & B1 \\
+    S4 & Angles prédéfinis          & \ang{-90}, \ang{-45}, \ang{0}, \ang{45}, \ang{90} & -- \\
+    S5 & Modes de fonctionnement    & Automatique et manuel                   & -- \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\paragraph{Mode automatique (mode principal)} L'angle désiré est défini
-par rapport à l'horizontale. \dots
+Pour valider B4, il ne faut seulement que le flash puisse fonctionner normalement. Ce besoin n'a pas besoin de test et sera clairement visible une fois le prototype fait.
 
-\paragraph{Mode manuel} L'angle désiré est défini par rapport à la
-caméra. \dots
+\paragraph{Précision sur l'angle (S1)} L'écart entre l'angle désiré et
+l'angle réel du flash doit rester sous \ang{5}. Lorsque le flash est dirigé
+vers le plafond, la lumière est diffusée sur une grande surface. Une petite
+erreur d'angle a donc peu d'effet sur l'éclairage de la photo. Une précision
+de \(\pm\)\ang{5} est alors plus que suffisante.
+
+\paragraph{Vitesse de rotation (S2)} Le passage du format paysage au format
+portrait correspond à une rotation de \ang{90} de la caméra. Une vitesse
+d'au moins \qty{90}{\degree\per\second} permet au flash de compenser ce
+mouvement en une seconde ou moins. Le flash est donc en place avant que le
+photographe ait cadré la photo qu'il a en tête.
+
+\paragraph{Délai de réaction (S3)} Le délai entre un changement
+d'orientation de la caméra, ou une commande de l'utilisateur, et le début du
+mouvement du flash doit être d'au plus \qty{200}{\milli\second}. Avec ce
+maximum, la réaction paraît presque immédiate pour l'utilisateur et ne nuit
+pas au rythme de la prise de vue.
+
+\paragraph{Angles prédéfinis (S4)} Plutôt que d'ajuster l'angle degré par
+degré, l'utilisateur choisit parmi cinq angles prédéfinis à l'aide de
+boutons qui augmentent ou baisse l'angle voulu de \ang{45}. 
+
+\paragraph{Modes de fonctionnement (S5)} Le système offre deux modes, qui se
+distinguent par la référence utilisée pour l'angle désiré. L'écran OLED
+affiche en tout temps le mode actif pour informer l'utilisateur du mode actuel. 
+
+\subparagraph{Mode automatique (mode principal)} L'angle désiré
+\(\theta_d\) est défini par rapport à l'horizontale. Le système mesure
+l'angle de la caméra \(\theta_c\) et corrige continuellement la position du
+servomoteur selon l'\cref{eq:servo}. Le flash garde ainsi la même
+orientation dans l'espace, peu importe comment la caméra est positionnée. C'est
+ce mode qui répond au problème principal du projet, puisqu'un flash dirigé
+vers le plafond y reste pointé vers le plafond en format portrait.
+
+\subparagraph{Mode manuel} L'angle désiré est défini par rapport à la
+caméra. La mesure de l'angle de la caméra n'est plus utilisée.
+Le flash suit alors les mouvements de la caméra, comme un flash
+conventionnel monté sur la griffe. Ce mode est utile lorsque le photographe
+veut garder le flash fixe par rapport à son cadrage.
 
 % ---------------------------------------------------------------------
 \subsection{Restrictions et limites}\label{sec:restrictions}
 
-\guide{Facteurs humains\,: ergonomie, lisibilité de l'écran, poids et
-encombrement sur la caméra, démarrage avec la caméra tenue droite (doit être
-su). Prototype non protégé contre les chocs. Limites\,: couple du
-servomoteur, plage de rotation, mesure d'angle par accéléromètre seulement.}
+%\guide{Facteurs humains\,: ergonomie, lisibilité de l'écran, poids et
+%encombrement sur la caméra, démarrage avec la caméra tenue droite (doit être
+%su). Prototype non protégé contre les chocs. Limites\,: couple du
+%servomoteur, plage de rotation, mesure d'angle par accéléromètre seulement.}
 
-\paragraph{Facteurs humains} \dots
+Le prototype doit répondre aux besoins du photographe, mais certaines
+contraintes limitent son utilisation. Cette section présente les facteurs
+humains à considérer, la réaction du système aux erreurs prévues et les
+limites techniques du prototype.
+
+\paragraph{Facteurs humains} Le dispositif s'installe sur la griffe de la
+caméra, qui est tenue à la main pendant toute la prise de vue. Son poids et
+son encombrement s'ajoutent donc directement à la charge du photographe et
+peuvent nuire à son confort lors d'un long événement. Les boutons doivent
+aussi être accessibles sans quitter la prise en main de la caméra. 
+Finalement, le prototype n'est pas protégé contre
+les chocs. Les composants et les soudures dans un boitier imprimé en PLA, mais ne sont pas fixé. Ceci permet de facilement modifier et réparer le prototype
+ durant sa fabrication, mais cela exige de la prudence lors de la manipulation.
+  Ces défauts sont repris à la \cref{sec:defauts}.
 
 \paragraph{Réactions aux erreurs} Le \cref{tab:erreurs} résume le
-comportement du système dans les situations d'erreur prévues.
+comportement du système dans les situations d'erreur prévues. Si l'angle
+demandé au flash dépasse \(\pm\)\ang{90} par rapport à la caméra, la
+commande est limitée à l'extrême le plus proche. Le flash reste ainsi dans
+la plage de rotation prévue. De plus, une variation d'angle trop rapide pour
+être physiquement possible est considérée comme une erreur de lecture du
+capteur. La mesure est alors rejetée afin d'éviter des mouvements brusques et aléatoires du flash.
 
-\begin{table}[htbp]
-  \centering
-  \caption{Réactions du système aux erreurs}
-  \label{tab:erreurs}
-  \begin{tabularx}{\linewidth}{@{}LL@{}}
-    \toprule
-    \ent{Situation} & \ent{Réaction du système} \\
-    \midrule
-    Angle au-delà de \(\pm\)\ang{90} & Remise à l'extrême le plus proche \\
-    Vitesse mesurée trop grande      & Considérée comme un bogue du capteur \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-\paragraph{Limites} \dots
+\paragraph{Limites} Plusieurs limites techniques encadrent l'utilisation
+du prototype.
+\begin{itemize}
+  \item \textbf{Plage de rotation.} Le flash ne peut être orienté qu'entre
+    \ang{-90} et \ang{90} par rapport à la caméra. Les orientations au delà de cette
+    plage seront donc bloqué. Ceci est pour une limitation pratique, pour ne pas
+     que le flash se cogne contre la main du photographe. 
+  \item \textbf{Mesure de l'angle.} L'angle de la caméra est calculé à partir
+    de l'accéléromètre seulement. Lorsque la caméra bouge rapidement,
+    l'accélération du mouvement s'ajoute à la gravité et fausse
+    momentanément l'angle mesuré. 
+  \item \textbf{Câble TTL.} Le câble JJC FC-N3A est conçu pour le système
+    i-TTL de Nikon. Le prototype n'est donc compatible qu'avec les caméras et
+    les flashs de ce système. Sa longueur de \qty{1,3}{\metre} ajoute aussi
+    un cordon spiralé à gérer autour de la caméra. Ceci sont des limitations qui
+     pourrons facilement être réglé dans le produit final.
+  \item \textbf{Alimentation.} Le prototype fonctionne avec deux sources
+    séparées, soit une pile de \qty{9}{\volt} et quatre piles AA. Son
+    autonomie dépend de ces piles, qui doivent être surveillées et remplacées
+    séparément. Ceci cause aussi un poid non négligeable et un encombrement.
+\end{itemize}
 
 % ---------------------------------------------------------------------
 \subsection{Diagramme de flux de données}\label{sec:dfd}
 
-\guide{Insérer le DFD et expliquer chaque processus\,: lire les paramètres
-utilisateur, lire l'angle, convertir l'angle en données exploitables,
-afficher, transporter les signaux, asservissement du flash.}
+%\guide{Insérer le DFD et expliquer chaque processus\,: lire les paramètres
+%utilisateur, lire l'angle, convertir l'angle en données exploitables,
+%afficher, transporter les signaux, asservissement du flash.}
 
-\figurePoly[0.9\linewidth]{2_specifications/dfd}
+Le diagramme de flux de données (DFD) de la \cref{fig:dfd} montre comment
+l'information circule dans le système, des entrées jusqu'aux sorties. Les
+ cercles représentent les processus qui transforment les données. Les éléments
+  encadrés de deux lignes horizontales sont des mémoires. Les flèches indiquent la donnée transmise d'un élément à l'autre.
+
+\figurePoly[\linewidth]{2_specifications/dfd}
   {Diagramme de flux de données du système}
   {fig:dfd}
+
+Le diagramme se divise en quatre tâches importantes. La première est de
+ mesurer l'orientation de la caméra et en déduire l'angle du flash. La
+  deuxième est d'enregistrer les choix de l'utilisateur. La troisième est de
+   controler le servomoteur qui bouge le flash. La dernière 
+   transmet le signal TTL de la caméra au flash, indépendamment du
+reste du système. Le \cref{tab:processus-dfd} décrit chacun des processus. 
 
 \begin{table}[htbp]
   \centering
   \caption{Description des processus du diagramme de flux de données}
   \label{tab:processus-dfd}
-  \begin{tabularx}{\linewidth}{@{}clL@{}}
+  \small
+  \begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}p{3.6cm}L@{}}
     \toprule
     \ent{N\textsuperscript{o}} & \ent{Processus} & \ent{Description} \\
     \midrule
-    P1 & Lire les paramètres utilisateur & \dots \\
-    P2 & Lire l'angle                    & \dots \\
-    P3 & Convertir l'angle               & \dots \\
-    P4 & Afficher                        & \dots \\
-    P5 & Transporter les signaux         & \dots \\
-    P6 & Asservir le flash               & \dots \\
+    P1 & Convertir en données compréhensibles
+       & Lit les signaux bruts du GY-521 par I\textsuperscript{2}C et calcule
+         l'angle de la caméra \(\theta_c\) . \\
+    P2 & Conversion
+       & Détermine l'angle actuel du flash à partir de l'angle de la caméra.
+         Cette donnée est envoyée à l'affichage et au système de contrôle. \\
+    P3 & Affichage
+       & Affiche l'erreur entre l'angle du flash et celui désiré ainsi, l'angle désiré
+        ainsi que le mode sur l'écran OLED.\\
+    P4 & Système de contrôle avec servomoteur
+       & Compare l'angle actuel du flash à l'angle désiré, selon le mode
+         sauvegardé. Il calcule la commande du servomoteur
+     	 et l'envoie pour stabiliser le flash. \\
+    P5 & Transport par câble de synchronisation TTL
+       & Transmet les signaux de la caméra au flash par le câble JJC FC-N3A.
+         Ce flux ne passe pas par l'ESP32, ce qui conserve toutes les
+         fonctions i-TTL du flash. Ce n'est en fait qu'un câble acheté et n'est donc pas une partie intéressante de ce prototype. Il sera à remplacer dans le produit finale.\\
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\paragraph{Chaîne de mesure} Le gyroscope (GY-521), envoie
+des signaux qui décrivent le mouvement de la caméra. Le processus P1 les
+transforme en un angle de la caméra exploitable par le reste du programme.
+Le processus P2 en déduit l'angle actuel du flash, qui alimente à la fois
+l'affichage (P3) et le système de contrôle (P4).
+
+\paragraph{Paramètres de l'utilisateur} Chaque appui sur un bouton modifie
+une mémoire. Les deux boutons d'angle mettent à jour l'angle cible et le bouton de
+mode met à jour le mode de fonctionnement.
+
+\paragraph{Asservissement} Le système de contrôle (P4) réunit l'angle
+actuel du flash, l'angle désiré et le mode. Il calcule la position que doit
+prendre le servomoteur pour que le flash atteigne l'angle désiré. Le flash
+reste ainsi stabilisé, même lorsque la caméra change d'orientation.
+
+\paragraph{Synchronisation TTL} La dernière chaîne est entièrement séparée
+des autres. Les signaux de déclenchement et de mesure de l'exposition
+passent directement de la caméra au flash par le câble TTL (P5).
+

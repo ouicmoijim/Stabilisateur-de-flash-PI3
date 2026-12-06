@@ -1,0 +1,133 @@
+% !TeX root = ../main.tex
+% =====================================================================
+%  1 — IDENTIFICATION DU PROBLÈME
+% =====================================================================
+\section{Identification du problème}\label{sec:probleme}
+
+% ---------------------------------------------------------------------
+\subsection{Définition du problème}\label{sec:definition}
+
+%\guide{Contexte de la photographie d'événements en gros plan. Le flash placé
+%sur le côté lorsque la caméra est à la verticale est souvent masqué par une
+%épaule ou des cheveux, ce qui sous-expose la photo sans seconde chance. Dans
+%certaines situations, il est aussi préférable d'éclairer le plafond pour bien
+%diffuser la lumière. Énoncer le problème (l'angle du flash dépend de
+%l'orientation de la caméra) et l'objectif général\,: garder le flash à
+%l'angle voulu.}
+
+Pendant des événements avec plusieurs personnes, il est souvent pratique de prendre des photos portrait et un flash est toujours pratique pour avoir une lumière constante. Cependant, qui dit un grand nombre de personnes dit un grand nombre d'osbtacle au sujet de la photo. Une épaule, des cheveux, une tête mal placé peut facilement cacher le flash de la caméra et sous-exposer la photo. 
+
+De plus, il est souvent préférable que le flash pointe le plafond, car il va bien diffuser la lumière. Ceci rend la photo propre et plus professionnel. Les \cref{fig:flash-direct,fig:flash-plafond} montrent la différence entre le flash qui pointe directement la personne (photo de gauche) et le flash qui diffuse sa lumière au plafond (photo de droite). Il est important de noter que les deux photos ont les même paramètres et sont pris au même moment dans les même conditions. 
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.45\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{1_probleme/flash_direct}
+    \caption{Flash dirigé vers la personne}
+    \label{fig:flash-direct}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.45\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{1_probleme/flash_plafond}
+    \caption{Flash dirigé vers le plafond}
+    \label{fig:flash-plafond}
+  \end{subfigure}
+  \caption{Comparaison entre un flash direct et un flash diffusé au plafond}
+  \label{fig:probleme}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Revue de littérature}\label{sec:revue}
+
+%\guide{Solutions existantes\,: flashs à tête rotative (seulement manuels),
+%extension par fil TTL (occupe une main qui doit tenir le flash). Théorie
+%utilisée\,: contrôle d'un servomoteur, mesure d'inclinaison avec un
+%accéléromètre (MPU-6050), contrôle d'un microcontrôleur de type ESP32.}
+
+Cette section présente d'abord les solutions qui existent déjà pour
+orienter le flash, puis les notions théoriques sur lesquelles repose le
+prototype.
+
+\subsubsection{Solutions existantes}
+
+La plupart des flashs cobra modernes possèdent une tête rotative\,: elle
+pivote verticalement pour pointer vers le plafond ou le sujet, mais pas horizontalement. Chaque fois que le photographe passe en mode portrait, il ne peut pas déplacer la tête du flash de façons à faire une rotation vers le bas ou le haut. Ceci est donc la source du problème à résoudre.
+
+La deuxième solution consiste à retirer le flash de la griffe de la caméra
+et à le relier par un câble TTL. Le photographe tient alors le flash dans
+une main et l'oriente librement, tout en conservant la mesure automatique
+de l'exposition (le mode TTL). En contrepartie, une main est entièrement occupée par le
+flash. Il devient alors impossible d'ajuster le zoom de l'objectif, de modifier des paramètres de la caméra avec sa main gauche ou de faire un focus manuel. Bref, c'est un grand handicape.
+
+Enfin, certains flashs haut de gamme offrent les deux axes de rotation
+recherchés. Leur orientation demeure toutefois manuelle. Le photographe
+doit repositionner la tête du flash chaque fois qu'il passe du format
+portrait au format paysage, ce qui ralentit considérablement la prise de vue. Ces flashs constituent donc la meilleure des solutions présentées,
+mais ce défaut demeure important.
+Le \cref{tab:solutions-existantes} résume ces solutions.
+Aucune d'entre elles ne corrige automatiquement l'angle du flash en fonction
+de l'orientation de la caméra, ce qui justifie le présent projet.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparaison des solutions existantes}
+  \label{tab:solutions-existantes}
+  \begin{tabularx}{\linewidth}{@{}lLL@{}}
+    \toprule
+    \ent{Solution} & \ent{Avantages} & \ent{Inconvénients} \\
+    \midrule
+    Flash cobra & Intégré au flash, léger, aucun coût
+      supplémentaire & Orientation manuelle et seulement à la verticale\\
+    Extension par fil TTL & Orientation libre, exposition automatique
+      conservée & Occupe une main qui doit tenir le flash, zoom
+      inutilisable \\
+    Flash à tête rotative deux axes & Orientation dans les deux axes
+      &  Manipulation manuelle \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Théorie utilisée}
+
+\paragraph{Contrôle d'un servomoteur}
+Un servomoteur regroupe dans un même boîtier un moteur à courant continu, un
+réducteur, un capteur de position et un circuit d'asservissement. On ne lui
+impose pas une tension, mais une position\,: il reçoit un signal de
+modulation pour l'angle à atteindre. Le circuit interne
+compare cette consigne à la position mesurée et corrige l'écart. 
+Dans notre contexe, l'angle donné en commande est\,:
+\begin{equation}
+  \theta_k = \theta_d - \theta_c + 90\si{\degree},
+  \label{eq:servo}
+\end{equation}
+Le servomoteur utilisé dans le prototype, le DS3218, est commandé par MLI (modulation de largeur d'impulsion, ou \textit{PWM} en anglais) et offre une course de \ang{270}. Pour plus d'information sur les caractéristiques de ce composant, voir l'\cref{ann:materiel}.
+
+\paragraph{Mesure d'inclinaison avec un accéléromètre}
+Au repos, un accéléromètre qui a été placé sur le bas de la caméra ne mesure que la gravité. L'inclinaison
+s'obtient à partir de deux composantes de l'accélération mesurée
+\cite{mpu6050}\,:
+\begin{equation}
+  \theta_c = \operatorname{atan2}\!\left(a_1,\; a_2\right),
+  \label{eq:angle-accelero}
+\end{equation}
+où \(a_1\) et \(a_2\) sont les composantes perpendiculaires à l'axe de
+rotation. La fonction \(\operatorname{atan2}\) donne un angle sur un tour
+complet, de \ang{-180} à \ang{180}, et reste définie lorsque l'une des
+composantes est nulle. Le MPU-6050, monté sur le module GY-521, combine un
+accéléromètre et un gyroscope à trois axes et communique par bus I²C. Cette
+méthode a toutefois une limite\,: lorsque la caméra bouge, l'accéléromètre
+mesure aussi l'accélération du mouvement, ce qui fausse momentanément
+l'angle calculé. L'ajout du gyroscope, permet de
+réduire cet effet.
+
+\paragraph{Microcontrôleur ESP32}
+L'ESP32 est un microcontrôleur à deux cœurs cadencé jusqu'à
+\qty{240}{\mega\hertz}, qui intègre notamment des interfaces I²C, des
+sorties MLI et des entrées-sorties numériques~\cite{esp32}. Il peut donc
+lire le capteur, gérer les boutons, commander le servomoteur et l'écran à
+partir d'une seule puce. Il est de plus compatible avec Simulink, qui
+génère automatiquement le code à partir d'un modèle\,; le contrôleur peut
+ainsi être conçu et simulé avant d'être téléversé sur la
+carte~\cite{simulinkesp32}.

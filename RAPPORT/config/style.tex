@@ -160,6 +160,14 @@
   before skip=4pt, after skip=8pt}
 \newcommand{\guide}[1]{\ifguide\begin{boiteGuide}\textbf{À rédiger\,:}~#1\end{boiteGuide}\fi}
 
+% Bloc « À remplir » pour l'auteur (TOUJOURS visible, même si \guidefalse,
+% pour ne rien oublier dans la version finale). Usage : \aRemplir{texte}
+\newtcolorbox{boiteRemplir}{enhanced, breakable, colback=polyOrange!6,
+  colframe=polyOrange, boxrule=0.6pt, arc=0pt, leftrule=2.5pt,
+  fontupper=\small\raggedright, left=6pt, right=6pt, top=3pt, bottom=3pt,
+  before skip=4pt, after skip=8pt}
+\newcommand{\aRemplir}[1]{\begin{boiteRemplir}\textcolor{polyOrange}{\textbf{À remplir\,:}}~#1\end{boiteRemplir}}
+
 % Rappel d'un graphique à insérer (masqué si \guidefalse)
 \newcommand{\noteGraphique}[1]{\ifguide
   \begin{encadre}{Graphique à insérer}#1\end{encadre}\fi}

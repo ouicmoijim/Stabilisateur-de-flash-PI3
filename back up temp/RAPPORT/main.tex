@@ -1,0 +1,53 @@
+% !TeX program = pdflatex
+% !BIB program = biber
+% !TeX encoding = UTF-8
+% !TeX spellcheck = fr_FR
+% =====================================================================
+%  ELE3000 — Projet personnel en génie électrique
+%  Rapport : Stabilisateur de flash motorisé
+%  Polytechnique Montréal — Automne 2026
+% =====================================================================
+\documentclass[11pt,letterpaper]{article}
+
+\input{config/parametres}   % <-- informations et options du rapport
+\input{config/style}        % <-- mise en page et présentation
+\addbibresource{references.bib}
+
+\begin{document}
+
+% ------------------------------ Pages liminaires --------------------
+\input{pages/couverture}
+\pagenumbering{roman}
+\input{pages/resume}
+
+\tableofcontents
+
+\input{pages/sigles}
+
+% ------------------------------ Corps du rapport --------------------
+\clearpage
+\pagenumbering{arabic}
+\input{sections/0_introduction}
+\input{sections/1_identification_probleme}
+\input{sections/2_specifications}
+\input{sections/3_design_preliminaire}
+\input{sections/4_design_detaille}
+\input{sections/5_validation}
+\input{sections/6_developpement_durable}
+\input{sections/7_conclusion}
+\input{sections/8_apprentissage_continu}
+
+% ------------------------------ Références --------------------------
+\clearpage
+\printbibliography[heading=bibintoc,title={Références}]
+
+% ------------------------------ Annexes -----------------------------
+\appendix
+\addtocontents{toc}{\protect\tocSeparateur{Annexes}}
+\input{annexes/A_materiel}
+\input{annexes/B_code}
+
+% ------------------------------ Quatrième de couverture -------------
+\ifquatrieme\input{pages/quatrieme}\fi
+
+\end{document}

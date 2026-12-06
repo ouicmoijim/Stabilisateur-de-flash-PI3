@@ -1,0 +1,19 @@
+% !TeX root = ../main.tex
+% =====================================================================
+%  QUATRIÈME DE COUVERTURE (décorative) — désactivable dans parametres.tex
+% =====================================================================
+\clearpage
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[polyNoir] (current page.south west) rectangle (current page.north east);
+  \node at ($(current page.center)+(0,1.5cm)$)
+    {\includegraphics[width=5.5cm]{symbole_poly_blanc}};
+  \node at ($(current page.center)+(0,-3.2cm)$)
+    {\includegraphics[width=7cm]{logo_poly_blanc}};
+  \foreach \c [count=\i from 0] in {polyRouge,polyOrange,polyVert,polyBleu}{
+    \fill[\c] ($(current page.south west)!{\i/4}!(current page.south east)$)
+      rectangle ($(current page.south west)!{(\i+1)/4}!(current page.south east)+(0,0.9cm)$);
+  }
+  \node[text=white!70, font=\sffamily\small] at ($(current page.south)+(0,2cm)$)
+    {\rapportSigle\ \textbullet\ \rapportCours\ \textbullet\ \rapportSession};
+\end{tikzpicture}
