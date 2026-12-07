@@ -43,28 +43,23 @@ caméra par rapport à l'horizontale.
 boutons, calculer la commande et piloter le servomoteur et l'écran.
 \begin{itemize}
   \item \textbf{Programmation dans Simulink.} Le contrôleur est construit à
-    l'aide de blocs, simulé, puis déployé directement sur la carte. Les blocs
+    l'aide de blocs, puis déployé directement sur la carte. Les blocs
     du servomoteur reçoivent directement un angle, ce qui simplifie la
     commande.
-    % ----------- JE SUIS RENDU LÀ ------ 
   \item \textbf{Programmation en C++ (Arduino IDE).} Le code est écrit à la
     main avec des bibliothèques existantes pour le capteur, l'écran et le
     servomoteur. Cette approche offre plus de contrôle, mais ne permet pas de
     simuler le système avant de le tester.
-  \item \textbf{Asservissement en boucle ouverte ou en boucle fermée.} Le
-    servomoteur peut recevoir directement l'angle calculé et se fier à son
+  \item \textbf{Asservissement en boucle ouverte ou en boucle fermée.} Le servomoteur peut recevoir directement l'angle calculé et se fier à son
     asservissement interne. Une boucle externe, par exemple un correcteur
-    PID~\cite{ogata}, pourrait aussi corriger l'angle du flash à partir
+    PID, pourrait aussi corriger l'angle du flash à partir
     d'une mesure supplémentaire.
 \end{itemize}
 
-\aRemplir{Microcontrôleurs comparés (ex.\ Arduino Uno, Nano, ESP32) et
-environnements de programmation essayés.}
-
 \paragraph{Alimentation} Le système doit être autonome et ne pas être relié
-à une prise.
+à une prise. Ceci à été la plus difficile, car le servomoteur demande des grands pics de courants ce qui a causé des problèmes avec le système comme des chutes de tensions ce qui coupait momentanément le courant sur l'aduino, donc qui coupait le système complet.
 \begin{itemize}
-  \item \textbf{Piles alcalines AA ou de \qty{9}{\volt}.} Elles sont faciles
+  \item \textbf{Piles alcalines AA.} Elles sont faciles
     à trouver et à remplacer, mais elles sont lourdes pour l'énergie
     fournie.
   \item \textbf{Batterie au lithium rechargeable.} Une batterie Li-ion ou
@@ -77,12 +72,6 @@ environnements de programmation essayés.}
     l'électronique.
 \end{itemize}
 
-\aRemplir{Source d'alimentation prévue au départ, problèmes rencontrés et
-idées d'alimentation non retenues.}
-
-\aRemplir{(Facultatif) Croquis ou premiers schémas des concepts, à mettre
-dans \texttt{figures/3\_design\_preliminaire/}.}
-
 % ---------------------------------------------------------------------
 \subsection{Étude des alternatives et justification de la solution retenue}\label{sec:alternatives}
 
@@ -90,51 +79,59 @@ dans \texttt{figures/3\_design\_preliminaire/}.}
 %complexité mécanique, précision, coût, délai de réalisation), puis justifier
 %chaque choix.}
 
-\paragraph{Déplacement du flash}
-\dots
+Les approches de la \cref{sec:approches} ont été comparées selon le poids,
+la complexité mécanique, la précision, le coût, le délai de réalisation ainsi que mon expertise dans le domaine lié.
+Le \cref{tab:composants-retenus} présente le choix retenu pour chaque
+fonction et la raison principale de ce choix.
 
-\paragraph{Mesure de l'angle} Le facteur qui a eu le plus d'influence dans la solution choisie est le prix. Le coût du Arduino Nano 33 BLE Sense Rev2 est beaucoup plus élevé que la somme des coûts du ESP32-WROOM-32 et le GY-521. Alors, la solution du module à été choisie.
-
-\paragraph{Commande}
-\dots
-
-
-
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
-  \caption{Comparaison des alternatives selon les critères de conception}
-  \label{tab:matrice-decision}
-  \begin{tabularx}{\linewidth}{@{}lCCC@{}}
-    \toprule
-    \ent{Critère} & \ent{Alternative 1} & \ent{Alternative 2} & \ent{Alternative 3} \\
-    \midrule
-    Poids                & -- & -- & -- \\
-    Complexité mécanique & -- & -- & -- \\
-    Précision            & -- & -- & -- \\
-    Coût                 & -- & -- & -- \\
-    Délai de réalisation & -- & -- & -- \\
-    \midrule
-    \textbf{Bilan}       & -- & -- & -- \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-\begin{table}[htbp]
-  \centering
-  \caption{Synthèse des choix retenus}
+  \caption{Les choix retenus}
   \label{tab:composants-retenus}
-  \begin{tabularx}{\linewidth}{@{}llL@{}}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.4cm}L@{}}
     \toprule
     \ent{Fonction} & \ent{Choix retenu} & \ent{Justification} \\
     \midrule
-    Mécanisme        & Servomoteur entre la caméra et le flash & \dots \\
-    Actionneur       & Servomoteur DS3218 (\qty{20}{\kilo\gram})  & \dots \\
-    Microcontrôleur  & ESP32                                   & \dots \\
-    Capteur d'angle  & GY-521 (MPU-6050)                       & \dots \\
-    Affichage        & Écran OLED 0,91"                        & \dots \\
-    Alimentation     & 4 piles AA et une pile 9 V              & \dots \\
-    Commande         & Bloc servomoteur Simulink               & \dots \\
-    Environnement    & MATLAB/Simulink                         & \dots \\
+    Mécanisme        & Servomoteur entre la caméra et le flash directement dessus
+      & Mécanisme le plus simple à fabriquer, avec peu de pièces à modéliser et à imprimer. Le servomoteur intègre déjà son asservissement de position. Le rail en arc a été écarté, car il est encombrant et
+        beaucoup plus complexe sur le plan mécanique. \\
+    Actionneur       & Servomoteur DS3218 (\qty{20}{\kilo\gram})
+      & Couple suffisant pour porter le flash directement sur son axe
+        (\cref{eq:couple}). Sa vitesse annoncée d'environ
+        \qty{0,16}{\second} par \ang{60} dépasse largement la cible. Sa plage de tension, de \qtyrange{4,8}{6,8}{\volt},
+        est compatible avec 4 piles AA. \\
+    Microcontrôleur  & ESP32
+      & Carte peu coûteuse et compatible avec le déploiement depuis Simulink.
+        Elle offre le bus I\textsuperscript{2}C pour le capteur et l'écran,
+        des sorties PWM pour le servomoteur et assez d'entrées pour les
+        boutons~\cite{esp32}. \\
+    Capteur d'angle  & GY-521 (MPU-6050)
+      & Le prix a été le facteur déterminant. Le coût de l'Arduino Nano 33 BLE
+        Sense Rev2 est beaucoup plus élevé que la somme des coûts de
+        l'ESP32-WROOM-32 et du GY-521. Un module semblable a aussi été utilisé
+        dans le cours ELE3312, donc cela a évité d'apprendre son fonctionnement. \\
+    Affichage        & Écran OLED 0,91"
+      & Écran petit et léger. Il consomme peu et suffit pour
+        afficher le mode, l'angle désiré et l'erreur. Il a remplacé un écran
+        plus grand (\cref{sec:iterations}). \\
+    Alimentation     & 4 piles AA et une pile 9 V
+      & Ceci reste le plus grand défaut du système (\cref{sec:defauts}). Les 4 piles AA en série donnent environ \qty{5,8}{\volt} mesurés, soit
+        dans la plage de fonctionnement du servomoteur. Une source unique
+        causait toutefois de fortes chutes de tension lors des mouvements du
+        servomoteur, ce qui redémarrait l'ESP32. Des diodes et des
+        condensateurs ont d'abord été ajoutés près de l'ESP32. Les sources ont
+        finalement été séparées, l'ESP32 est donc alimenté par la pile 9 V et un
+        convertisseur \qty{5}{\volt}, avec une masse commune
+        (\cref{sec:iterations}). Cette méthode est la plus sûre, mais elle reste très encombrante et lourde. \\
+    Commande         & Bloc servomoteur Simulink
+      & Le bloc reçoit directement un angle, ce qui simplifie la commande. Le
+        système fonctionne en boucle ouverte et se fie à l'asservissement
+        interne du servomoteur. Ceci est dû au fait que le servomoteur ne renvoie pas son angle au microcontrôleur. Pour faire un retour, il aurait fallu mettre un capteur supplémentaire sur le
+        flash et ensuite faire un correcteur PID. Cependant, pour réduire la sensibilité du système, un filtre qui coupe les petits changements rapides a été ajouté (\cref{sec:iterations}). \\
+    Environnement    & MATLAB/Simulink
+      & Permet de déployer le modèle directement sur la carte très facilement. Il évite aussi d'écrire à la
+        main le code de bas niveau. MATLAB et Simulink sont très utilisés dans le programme de génie électrique et donc, en apprendre plus sur eux était intéressant d'un point de vue d'agrandissement des connaissances personnelles. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -142,10 +139,22 @@ dans \texttt{figures/3\_design\_preliminaire/}.}
 % ---------------------------------------------------------------------
 \subsection{Description des modules et architecture générale}\label{sec:architecture}
 
-\guide{Décrire chaque module et ses interfaces\,: lire les paramètres, lire
-l'angle, afficher, transporter les signaux, asservissement.}
+%\guide{Décrire chaque module et ses interfaces\,: lire les paramètres, lire
+%l'angle, afficher, transporter les signaux, asservissement.}
+	
+Les choix de la \cref{sec:alternatives} mènent à une architecture divisée en
+deux parties. La première est un module fixé sur la caméra. Il regroupe
+l'ESP32, le capteur GY-521, les trois boutons, l'écran OLED et
+l'alimentation. L'ESP32 est au centre de ce module. Il lit l'angle de la
+caméra et les commandes de l'utilisateur, calcule l'angle à envoyer au
+servomoteur et met l'affichage à jour. La seconde partie est le servomoteur,
+placé entre la caméra et le flash, qui fait pivoter le flash. Le signal de
+déclenchement ne passe pas par l'ESP32. Il va directement de la caméra au
+flash par le câble TTL. La \cref{fig:schema-bloc} présente ces modules et les
+liens entre eux. Les paragraphes qui suivent décrivent le rôle et les
+interfaces de chacun.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[
       node distance=0.6cm and 1.0cm,

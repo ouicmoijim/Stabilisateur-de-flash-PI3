@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Répétition stabilisateur de flash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* VOICE everyday, a rehearsal tool, calm and confident
+   IDEA the poster itself, thick black frames on lilac, turned into a stage cue sheet
+   PICTURE the real poster with the zone to point at lit up live as the stopwatch runs
+   COLOUR poster lilac ground, black frames, magenta for blanks and the live cue
+   TYPE Anton (the poster's condensed titles) + Open Sans (the poster's text)
+   LAYOUT band with title, controls and poster, sticky stopwatch, then schedule beside script; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#fbf4fe,#170f1c);--band:light-dark(#ecc9f8,#2a1833);--panel:light-dark(#ffffff,#22152a);--ink:light-dark(#141014,#f3eaf7);--mute:light-dark(#5e4f66,#bfaecb);--line:light-dark(#141014,#e7d6ef);--acc:light-dark(#b0127f,#ff7fd0);--soft:light-dark(#f6e6fc,#2f1d38);--ok:light-dark(#11734b,#5fd6a0);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Anton,"Arial Narrow",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h2{font-size:32px;margin-bottom:14px}
+h3{font-size:22px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{background:var(--band);border-bottom:4px solid var(--line);padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.top{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);align-items:center}
+.lead{font-size:17px;max-width:46ch;margin:12px 0 20px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg button{min-height:44px;padding:8px 16px;border:3px solid var(--line);background:var(--panel);font-weight:700;border-radius:0}
+.seg button[aria-pressed=true]{background:var(--line);color:var(--bg)}
+.seg.sm button{font-weight:600;font-size:15px;border-width:2px}
+.hint{font-size:14px;color:var(--mute);margin:4px 0 0}
+.poster{position:relative;border:4px solid var(--line);background:#fff;box-shadow:8px 8px 0 var(--line)}
+.poster img{width:100%;height:auto}
+.zone{position:absolute;border:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);transition:all .45s ease;pointer-events:none}
+.zone[hidden]{display:none}
+.pcap{margin-top:14px;font-size:15px;font-weight:600}.ptag{background:var(--acc);color:#fff;font-weight:700;padding:3px 10px;white-space:nowrap}
+.chrono{position:sticky;top:0;z-index:5;background:var(--line);color:var(--bg);padding:10px max(4vw,16px)}
+.cin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 18px;align-items:center}
+.clock{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock small{font-size:20px;opacity:.65}
+.now-t{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-s{font-size:14px;opacity:.8}
+.bar{grid-column:1/-1;display:flex;height:12px;gap:2px}
+.bar i{display:block;height:100%;background:color-mix(in srgb,var(--bg) 30%,transparent);position:relative;overflow:hidden}
+.bar i b{position:absolute;inset:0;width:0;background:var(--acc)}
+.cbtn{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.cbtn button{min-width:44px;min-height:44px;padding:6px 12px;border:2px solid var(--bg);background:transparent;color:var(--bg);font-weight:700}
+.cbtn button.go{background:var(--acc);border-color:var(--acc);color:#fff}
+.over .clock{color:var(--bad)}
+main{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 60px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.side{position:sticky;top:130px;display:grid;gap:18px}
+.box{background:var(--panel);border:3px solid var(--line);padding:16px 18px}
+.plan{list-style:none;margin:0;padding:0}
+.plan li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--line) 20%,transparent);cursor:pointer}
+.plan li:first-child{border-top:0}
+.plan .tm{font-family:Anton,Impact,sans-serif;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.1em}
+.plan .nm{font-weight:600;line-height:1.3}
+.plan .mt{grid-column:2;font-size:13px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap}
+.plan .dur{grid-column:2;height:5px;background:var(--soft);margin-top:5px}
+.plan .dur b{display:block;height:100%;background:var(--ink)}
+.plan li.cur .dur b{background:var(--acc)}
+.plan li.cur .nm{color:var(--acc)}
+.plan li.demo .dur b{background:var(--acc)}
+.clk{white-space:nowrap}
+label.row{display:flex;align-items:center;gap:10px;font-size:15px;margin-top:10px;flex-wrap:wrap}
+input[type=time]{border:2px solid var(--line);background:var(--bg);padding:6px 8px;font-size:16px;min-height:40px}
+.res{display:grid;gap:8px}
+.res label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:15px}
+.res .crit{grid-column:1/-1;font-size:13px;color:var(--mute)}
+input.d{width:5.2em;border:0;border-bottom:3px solid var(--acc);background:var(--soft);font-size:16px;font-weight:700;text-align:center;padding:2px 4px}
+.verdict{font-weight:700;font-size:15px}
+.ok{color:var(--ok)}
+.bad{color:var(--bad)}
+.card{background:var(--panel);border:3px solid var(--line);margin-bottom:22px;scroll-margin-top:150px}
+.card.now{border-color:var(--acc);box-shadow:6px 6px 0 var(--acc)}
+.ch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:14px 18px;border-bottom:3px solid var(--line);background:var(--soft)}
+.ch .tm{font-family:Anton,Impact,sans-serif;font-size:30px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ch .du{font-size:14px;font-weight:700;white-space:nowrap}
+.ch .zt{grid-column:2/-1;font-size:14px;color:var(--mute)}
+.cb{padding:6px 18px 16px}
+.cb p{margin:12px 0;max-width:70ch}
+.geste{font-size:14px;font-style:italic;color:var(--mute);border-left:4px solid var(--acc);padding:2px 0 2px 10px;margin:12px 0}
+.note{font-size:14px;background:var(--soft);border:2px dashed var(--acc);padding:8px 12px;margin:12px 0;max-width:70ch}
+.st{display:inline-block;font-family:Anton,Impact,sans-serif;font-size:17px;color:var(--acc);min-width:2.6em}
+.k{border-radius:2px;cursor:pointer;transition:color .15s}
+.k1{font-weight:700}
+.m1 .k1:not(.on),.m2 .k1:not(.on),.m2 .k2:not(.on){color:transparent;background:var(--soft);border-bottom:2px dashed var(--acc);user-select:none}
+.m1 .k1.on,.m2 .k.on{color:var(--acc)}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.pics figure{margin:0}
+.pics figcaption,.fig figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.fig{margin:12px 0}
+.fig img{border:2px solid var(--line);background:#fff}
+ul.chk{list-style:none;padding:0;margin:0}
+ul.chk li{margin:6px 0}
+ul.chk label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+ul.chk input{width:20px;height:20px;margin-top:3px;accent-color:#b0127f;flex:none}
+.qa{border-top:1px solid color-mix(in srgb,var(--line) 25%,transparent);padding:10px 0}
+.qa summary{font-weight:700;cursor:pointer;min-height:32px}
+.qa p{margin:6px 0 0;font-size:15px;max-width:70ch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 25%,transparent);vertical-align:top}
+th{font-weight:700}
+.scroll{overflow-x:auto}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.poster{box-shadow:5px 5px 0 var(--line)}}
+@media(max-width:600px){.cin{grid-template-columns:auto minmax(0,1fr)}.cbtn{grid-column:1/-1;justify-content:flex-start}.clock{font-size:32px}.ch{grid-template-columns:auto minmax(0,1fr)}.ch .du{grid-column:2}.pics{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:190px}.card{scroll-margin-top:190px}}
+@media(prefers-reduced-motion:reduce){.zone,.k{transition:none}}
+@media print{.chrono,.seg,.hint,.cbtn{display:none}.side{position:static}main{display:block}.card{break-inside:avoid;box-shadow:none}.m1 .k1:not(.on),.m2 .k1:not(.on),.m2 .k2:not(.on){border-bottom:1px solid #000}}
+</style>
+</head>
+<body class="m0">
+<header class="band">
+  <div class="top">
+    <div>
+      <h1>Présenter mon stabilisateur de flash</h1>
+      <p class="lead">Deux présentations à répéter, avec l'horaire, le texte troué, la démonstration de 2&nbsp;minutes et la zone de la pancarte à montrer à chaque moment.</p>
+      <div class="seg" role="group" aria-label="Présentation">
+        <button id="b-prof" aria-pressed="true">Professeur, 15 min</button>
+        <button id="b-fr" aria-pressed="false">Français, 8 min</button>
+      </div>
+      <div class="seg sm" role="group" aria-label="Texte troué">
+        <button id="m0" aria-pressed="true">Texte complet</button>
+        <button id="m1" aria-pressed="false">Trous</button>
+        <button id="m2" aria-pressed="false">Trous difficiles</button>
+      </div>
+      <p class="hint">En mode trous, touche un trou pour vérifier le mot. Les cases magenta sont tes vrais résultats à inscrire.</p>
+    </div>
+    <div>
+    <figure class="poster" style="margin:0">
+      <img src="pancarte.jpg" alt="Pancarte du projet Stabilisateur de flash" width="2000" height="1500">
+      <div class="zone" id="zone"></div>
+    </figure>
+    <p class="pcap">Zone à montrer maintenant <span class="ptag" id="ptag">Introduction</span></p>
+    </div>
+  </div>
+</header>
+
+<div class="chrono" id="chrono">
+  <div class="cin">
+    <div class="clock" id="clock">0:00 <small>/ 15:00</small></div>
+    <div><div class="now-t" id="nowt">Ouverture et contexte</div><div class="now-s" id="nows">Prêt à commencer</div></div>
+    <div class="cbtn">
+      <button id="prev" aria-label="Partie précédente">‹</button>
+      <button id="go" class="go">Démarrer</button>
+      <button id="next" aria-label="Partie suivante">›</button>
+      <button id="reset">Remettre à zéro</button>
+    </div>
+    <div class="bar" id="bar"></div>
+  </div>
+</div>
+
+<main>
+  <aside class="side">
+    <div class="box">
+      <h2 id="ptitle">Horaire, 15 min</h2>
+      <ol class="plan" id="plan"></ol>
+      <label class="row">Heure de début <input type="time" id="debut"></label>
+      <label class="row"><input type="checkbox" id="suivre" checked> Faire défiler le texte avec le chrono</label>
+    </div>
+    <div class="box">
+      <h3 style="margin-bottom:10px">Mes résultats mesurés</h3>
+      <div class="res">
+        <label>Temps de réaction <span><input class="d" data-k="reac" inputmode="decimal" aria-label="Temps de réaction en ms"> ms</span><span class="crit">Critère 200 ms ou moins</span></label>
+        <label>Vitesse de rotation <span><input class="d" data-k="rot" inputmode="decimal" aria-label="Vitesse de rotation en degrés par seconde"> °/s</span><span class="crit">Critère 90 °/s ou plus</span></label>
+        <label>Erreur d'angle <span><input class="d" data-k="err" inputmode="decimal" aria-label="Erreur en degrés"> °</span><span class="crit">Critère 5° ou moins</span></label>
+        <div class="verdict" id="verdict"></div>
+      </div>
+    </div>
+    <div class="box">
+      <h3 style="margin-bottom:8px">Avant la démo</h3>
+      <ul class="chk" id="chk"></ul>
+    </div>
+  </aside>
+  <section id="script"></section>
+</main>
+
+<script>
+{
+const Z={
+  titre:{n:'Titre',x:.6,y:.8,w:98.6,h:19.2},
+  intro:{n:'Introduction',x:.6,y:21,w:32.7,h:43.2},
+  methodo:{n:'Méthodologie',x:34.4,y:21,w:64.9,h:37.6},
+  compo:{n:'Méthodologie, les trois composants',x:81,y:22,w:18.3,h:36.6},
+  dfd:{n:'Méthodologie, Simulink et DFD',x:34.6,y:24,w:46.4,h:34},
+  tests:{n:'Tests',x:.6,y:65,w:32.7,h:34.4},
+  res:{n:'Résultats',x:34.4,y:60,w:33,h:39.4},
+  prod:{n:'Résultats, mise en production',x:34.6,y:79,w:32.6,h:20},
+  concl:{n:'Conclusion',x:68.2,y:60,w:31.2,h:39.4},
+  demo:{n:'Prototype en main, pas la pancarte'}
+};
+
+const DEMO_PROF=[
+ ['0:00','Le prototype est installé sur la caméra. Voici l\'écran OLED, qui affiche le {mode}, l\'{angle désiré} et l\'{erreur}.'],
+ ['0:20','Je suis en mode automatique avec un angle désiré de 90 degrés, donc vers le {plafond}. Je passe lentement en portrait. Le flash reste pointé vers le plafond. Je refais la rotation [rapidement], pour montrer la réaction.'],
+ ['0:50','Avec les boutons plus et moins, je change l\'angle désiré par bonds de {45 degrés}. Le flash suit la nouvelle consigne.'],
+ ['1:10','J\'appuie sur le bouton de mode et je passe en mode {manuel}. Maintenant, le flash [suit la caméra], comme un flash ordinaire.'],
+ ['1:30','Je prends une photo. Le flash se déclenche normalement grâce au câble {TTL}, et la mesure automatique de l\'[exposition] est conservée.'],
+ ['1:50','Je reviens en mode automatique et je repose la caméra. Voilà pour la démonstration.']
+];
+const DEMO_FR=[
+ ['0:00','Voici mon prototype. Sur ce petit écran, on voit le {mode} et l\'{angle} que j\'ai choisi.'],
+ ['0:20','Je règle le flash vers le plafond. Regardez bien le flash pendant que je tourne l\'appareil. Il reste {pointé vers le plafond}. Je recommence, [plus vite] cette fois.'],
+ ['0:50','Avec ces boutons, je choisis un autre angle, par exemple {45 degrés}.'],
+ ['1:10','Si je change de mode, le flash se comporte comme un flash {ordinaire}. Il suit l\'appareil.'],
+ ['1:30','Et bien sûr, le flash fonctionne toujours. Je prends une photo de vous, si vous le permettez. L\'éclair s\'est déclenché {normalement}.'],
+ ['1:50','Je le remets en mode automatique. Voilà, c\'est aussi [simple] que ça.']
+];
+
+const P={
+prof:{titre:'Professeur, 15 min',tot:900,seg:[
+ {d:60,n:'Ouverture et contexte',z:'intro',g:'Pointer le titre, puis les deux photos de la zone Introduction.',p:[
+  'Bonjour. Je m\'appelle Jim Trépanier Martel et je vous présente mon projet intégrateur de ELE3000, un {stabilisateur de flash} motorisé, réalisé sous la direction de David Saussier.',
+  'En photographie d\'événements, pour obtenir une lumière douce et uniforme, on dirige le flash vers le {plafond}. Le plafond agit comme un grand [diffuseur]. Les deux photos ont été prises avec les {mêmes paramètres}, au même moment. La seule différence, c\'est la direction du flash.',
+  'Le problème arrive quand on tourne la caméra en {format portrait}. La tête du flash se retrouve sur le côté et pointe vers un [mur], ou elle se fait cacher par une épaule ou des cheveux. La photo est sous-exposée et, dans un événement, il n\'y a pas de deuxième chance.']},
+ {d:75,n:'Solutions existantes',z:'intro',g:'Compter les trois solutions sur les doigts.',p:[
+  'J\'ai d\'abord étudié ce qui existe déjà. Il y a trois solutions.',
+  'La première, c\'est le flash {cobra} à tête rotative. Il pivote vers le plafond, mais sur [un seul axe]. En portrait, il ne peut plus viser le plafond.',
+  'La deuxième, c\'est la {rallonge TTL}, comme le Nikon [SC-28] ou le JJC FC-N3A. On tient le flash dans une main et on garde la mesure automatique de l\'exposition. Par contre, cette main est {complètement occupée}. Impossible d\'ajuster le zoom ou de faire le focus manuel.',
+  'La troisième, ce sont les flashs haut de gamme à {deux axes}. Ils permettent le bon angle, mais toujours [à la main], à chaque changement d\'orientation.',
+  'Aucune de ces solutions ne corrige l\'angle {automatiquement}. C\'est exactement ce que mon projet vient faire.']},
+ {d:45,n:'Objectifs chiffrés',z:'intro',g:'Pointer « Le but » en bas de la zone Introduction.',p:[
+  'J\'ai traduit les besoins du photographe en trois spécifications mesurables.',
+  'Une vitesse de rotation d\'au moins {90 degrés par seconde}. Passer de paysage à portrait, c\'est une rotation de 90 degrés, donc le flash est en place en [une seconde] ou moins.',
+  'Un délai de réaction d\'au plus {200 millisecondes}, pour que la réaction paraisse [immédiate] au photographe.',
+  'Une précision de {plus ou moins 5 degrés}. Comme le plafond diffuse la lumière sur une grande surface, une petite erreur d\'angle change [très peu] l\'éclairage.',
+  'S\'ajoutent cinq [angles prédéfinis], de moins 90 à 90 degrés par bonds de 45, et deux modes, {automatique} et {manuel}.']},
+ {d:90,n:'Choix de conception',z:'compo',g:'Montrer les trois composants sur la pancarte, puis les vrais sur le prototype.',p:[
+  'J\'ai divisé le problème en quatre sous-problèmes. Déplacer le flash, mesurer l\'angle, commander le mouvement et alimenter le système.',
+  'Pour déplacer le flash, j\'ai comparé un {servomoteur à entraînement direct} et un rail motorisé en arc. Le rail garde le flash équilibré, mais il est encombrant et beaucoup plus complexe à fabriquer. J\'ai choisi l\'entraînement direct, parce que le servo intègre déjà son propre [asservissement de position]. En contrepartie, tout le poids du flash repose sur l\'axe. C\'est pourquoi j\'ai pris un {DS3218} de 20 kilogrammes-centimètre, avec une course de [270 degrés].',
+  'Pour mesurer l\'angle, j\'ai comparé le module {GY-521}, basé sur le MPU-6050, et un Arduino Nano 33 BLE Sense qui intègre une centrale inertielle. Le critère décisif a été le {prix}. L\'ESP32 avec le GY-521 coûte beaucoup moins cher. En plus, j\'avais déjà utilisé ce type de capteur dans le cours [ELE3312].',
+  'Pour la commande, j\'ai choisi {Simulink} plutôt que du C++ dans Arduino IDE. Simulink me permet de [simuler] le système avant de le téléverser, et l\'ESP32-WROOM-32 est compatible avec la génération automatique de code.']},
+ {d:120,n:'Architecture, DFD et Simulink',z:'dfd',g:'Suivre le DFD avec le doigt, de gauche à droite.',p:[
+  'Le diagramme de flux de données montre quatre chaînes. La {chaîne de mesure}, les paramètres de l\'utilisateur, l\'asservissement et la synchronisation TTL.',
+  'Le GY-521 communique en {I2C}. Au repos, l\'accéléromètre ne mesure que la gravité. L\'angle de la caméra se calcule donc avec {atan2} de deux composantes de l\'accélération, ce qui donne un angle sur un tour complet, de moins 180 à 180 degrés.',
+  'La commande envoyée au servo est {thêta k égale thêta d moins thêta c, plus 90 degrés}. Le 90 degrés centre la consigne dans la course du servo. Si la commande dépasse [plus ou moins 90 degrés] par rapport à la caméra, elle est saturée, pour que le flash ne frappe pas la main du photographe.',
+  'En mode automatique, l\'angle désiré est défini par rapport à l\'{horizontale}. Le flash garde la même orientation dans l\'espace. En mode manuel, on ignore le capteur et le flash suit la caméra.',
+  'Dans Simulink, j\'ai écrit deux blocs personnalisés en C++, un {lecteur} pour le capteur et un {afficheur} pour l\'écran OLED. Ils tournent à des cadences différentes. Le capteur est lu aux [20 millisecondes], les boutons aux [40 millisecondes] et l\'écran est rafraîchi aux [100 millisecondes].',
+  'Enfin, la synchronisation passe uniquement par le câble TTL, {sans passer par l\'ESP32}. Le flash garde donc toutes ses fonctions [i-TTL].']},
+ {d:120,n:'Essais et erreurs',z:'methodo',g:'Montrer le graphique du filtre ci-dessous sur ton ordinateur ou ta tablette.',img:'filtre',p:[
+  'Le prototype n\'a pas fonctionné du premier coup. Je vous présente les trois difficultés principales.',
+  'Premièrement, l\'ESP32 {redémarrait} dès que le servo bougeait. La cause, c\'est le [courant de pointe] du DS3218, qui faisait chuter la tension. J\'ai essayé des {condensateurs} et une diode, sans succès suffisant. La solution a été de {séparer les alimentations}. L\'ESP32 est alimenté par une pile 9 volts et un convertisseur 5 volts, et le servo par quatre piles AA, avec une [masse commune].',
+  'Deuxièmement, le flash était {nerveux}. L\'accéléromètre est bruité et produit des pics isolés, et le servo réagissait à tout. J\'ai ajouté un filtre anti-nervosité en quatre étages. Un {filtre médian} de 3 points qui rejette les chocs isolés, un passe-bas du premier ordre avec une constante de temps de [0,1 seconde], un {angle mort} de 2 degrés avec recentrage après une seconde, et un [limiteur de vitesse] à 300 degrés par seconde. Sur ce graphique, les pics à 6, 15 et 23 secondes sont complètement ignorés.',
+  'Troisièmement, l\'intégration. Mon premier essai du servo dans Simulink ne fonctionnait pas, alors j\'ai validé chaque composant séparément dans {Arduino IDE} avant de l\'intégrer. J\'ai aussi remplacé l\'écran par un plus petit, un OLED de [0,91 pouce], et j\'ai modélisé le boîtier dans {Fusion 360}, avec un couvercle et une porte à piles coulissants, [sans vis].'],
+  note:'Si tu manques de temps, résume le troisièmement en une phrase. Vérifie aussi que chaque détail correspond bien à ce que tu as vécu, j\'ai repris ce que contiennent tes fichiers.'},
+ {d:120,n:'Démonstration du prototype',z:'demo',demo:DEMO_PROF,g:'Tenir la caméra pour que le professeur voie le flash de face. Parler pendant que ça bouge.',
+  note:'Plan B si quelque chose ne répond pas. Dire calmement « Je vous montre la vidéo de test », puis ouvrir DSC_0006 ou DSC_0007 sur ton téléphone.'},
+ {d:90,n:'Méthode de test',z:'tests',g:'Pointer les trois formules de la zone Tests.',p:[
+  'Pour mesurer des temps de l\'ordre de 100 millisecondes sans instrument spécialisé, j\'ai utilisé la {vidéo}. J\'ai filmé des manipulations extrêmes à {30 images par seconde}, puis j\'ai compté les images dans un logiciel de montage.',
+  'À 30 images par seconde, il y a {33,3 millisecondes} entre deux images. C\'est la [résolution] de ma mesure. Pour un critère de 200 millisecondes, ça représente environ [6 images], ce qui suffit pour conclure.',
+  'Le temps de réaction, c\'est le nombre d\'images entre l\'{activation} et le début du mouvement, divisé par le nombre d\'images par seconde.',
+  'La vitesse de rotation, c\'est 180 degrés {divisés par} la durée du mouvement complet.',
+  'L\'erreur, c\'est la [valeur absolue] de l\'écart entre l\'angle mesuré et l\'angle désiré.'],
+  note:'La pancarte indique 3,33 ms entre deux images. La bonne valeur est 1/30 s, donc 33,3 ms. La formule de rotation montre aussi un « × » alors qu\'il faut diviser 180° par la durée. Corrige-le toi-même à l\'oral, avant qu\'on te le fasse remarquer. Ça montre de la rigueur.'},
+ {d:60,n:'Résultats',z:'res',g:'Pointer le tableau de la zone Résultats.',p:[
+  'Voici les résultats. Le temps de réaction mesuré est de @reac millisecondes, pour un critère de 200. La vitesse de rotation est de @rot degrés par seconde, pour un critère de 90. L\'erreur maximale est de @err degrés, pour un critère de 5.',
+  '#verdict',
+  'Le besoin de compatibilité TTL est validé directement par la {démonstration}, puisque le flash s\'est déclenché normalement.',
+  'La principale source d\'incertitude reste [l\'accéléromètre seul], qui est faussé quand la caméra accélère.']},
+ {d:75,n:'Limites et suite du projet',z:'prod',g:'Pointer Améliorations puis Mise en production.',p:[
+  'Le prototype a des défauts que je connais bien. Le premier, c\'est l\'{ergonomie}. Une pile 9 volts et quatre piles AA, c\'est lourd et encombrant. Je les remplacerais par une seule {batterie 6 volts} à fort débit de courant.',
+  'Ensuite, la {miniaturisation}. Le circuit est sur une plaque de prototypage. La prochaine étape serait un circuit imprimé dédié, un [PCB].',
+  'Puis, le câble TTL de [1,3 mètre] est encombrant et compatible seulement avec Nikon. Un {module TTL} plus petit réglerait les deux problèmes.',
+  'Côté contrôle, j\'ajouterais une {fusion} de l\'accéléromètre et du gyroscope, avec un filtre complémentaire, pour que l\'angle reste juste pendant les mouvements. Un [retour de position] du servo permettrait aussi une vraie boucle fermée avec un PID.']},
+ {d:45,n:'Conclusion',z:'concl',g:'Regarder le professeur, pas la pancarte.',p:[
+  'Pour conclure, le stabilisateur règle le problème de {compatibilité} entre les photos portrait et le flash dirigé vers le plafond.',
+  'Ce projet m\'a surtout appris à aller chercher ce que ma formation ne couvrait pas. On m\'avait appris à déployer du code C sur un [STM32], et j\'ai dû apprendre par moi-même le déploiement de {Simulink vers l\'ESP32}.',
+  'Avec un PCB et une batterie unique, je crois sincèrement que ce produit pourrait être {mis en marché}. Merci de votre attention, je suis prêt pour vos questions.']}
+]},
+fr:{titre:'Français, 8 min',tot:480,seg:[
+ {d:40,n:'Accroche',z:'intro',g:'Montrer les deux photos, d\'abord le flash direct, puis le flash au plafond.',pics:1,p:[
+  'Bonjour. Je m\'appelle Jim Trépanier Martel. Regardez ces deux photos. Elles ont été prises au même endroit, au même moment, avec le même appareil. Pourtant, la deuxième est beaucoup plus {belle}. Pourquoi ? Parce que le flash pointait vers le {plafond}.',
+  'Le plafond agit comme un immense [abat-jour]. La lumière rebondit et devient {douce}, sans ombres dures.']},
+ {d:50,n:'Le problème',z:'intro',g:'Tourner la caméra de paysage à portrait pour illustrer.',p:[
+  'Tous les photographes connaissent cette astuce. Il y a toutefois un hic. Quand on tourne l\'appareil pour une photo en hauteur, en format {portrait}, le flash tourne avec lui. Il ne pointe plus le plafond, mais le [mur]. Pire encore, il peut être caché par l\'épaule de quelqu\'un.',
+  'Aujourd\'hui, le photographe a deux choix. Tourner le flash {à la main} à chaque photo, ce qui est lent, ou tenir le flash dans sa main, ce qui lui enlève une [main]. Aucun des deux n\'est pratique pendant un mariage ou un spectacle.']},
+ {d:90,n:'Ma solution, comme un corps humain',z:'compo',g:'Pointer chaque composant au moment où tu le nommes.',p:[
+  'Ma solution, c\'est un petit appareil qui se place entre l\'appareil photo et le flash, et qui garde le flash {toujours pointé au bon endroit}, peu importe comment on tient l\'appareil.',
+  'Vous avez peut-être déjà vu ces vidéos de {poules} dont la tête reste immobile, même quand on bouge leur corps ? Mon appareil fait la même chose avec le flash.',
+  'Pour y arriver, il fonctionne un peu comme un {corps humain}. D\'abord, un petit capteur joue le rôle de l\'{oreille interne}. Il sent si l\'appareil penche. Ensuite, une carte électronique joue le rôle du {cerveau}. Elle calcule de combien il faut tourner. Enfin, un moteur joue le rôle du {muscle}. Il fait pivoter le flash.',
+  'Tout ça se fait en une fraction de seconde. Le photographe choisit l\'angle qu\'il veut avec [trois boutons], et un petit écran lui confirme le réglage.']},
+ {d:120,n:'Démonstration du prototype',z:'demo',demo:DEMO_FR,g:'Tenir la caméra pour que l\'évaluateur voie le flash de face. Sourire, parler lentement.',
+  note:'Plan B si quelque chose ne répond pas. Dire calmement « Je vais plutôt vous montrer la vidéo », puis ouvrir DSC_0006 ou DSC_0007 sur ton téléphone.'},
+ {d:60,n:'Comment j\'ai vérifié',z:'tests',g:'Pointer la zone Tests.',p:[
+  'Je voulais prouver que mon appareil est {rapide}. Mais comment mesurer une fraction de seconde sans instrument coûteux ? J\'ai utilisé une simple caméra {vidéo}.',
+  'Une vidéo, c\'est comme un {folioscope}, ces petits livres qu\'on feuillette pour animer un dessin. Ma caméra prend [30 images] par seconde. En comptant les images entre le moment où je bouge l\'appareil et celui où le flash réagit, je calcule le temps de réaction.',
+  'Résultat, le flash réagit en @reac millisecondes, à peu près le temps d\'un [clignement d\'œil]. Il tourne à @rot degrés par seconde et se trompe d\'au plus @err degrés, ce qui est {invisible} sur la photo.'],
+  note:'Un clignement d\'œil dure environ de 100 à 400 ms. Garde la comparaison seulement si ton temps de réaction tombe dans cet intervalle ou en dessous.'},
+ {d:60,n:'Les embûches',z:'concl',g:'Montrer le prototype, les piles et l\'écran.',p:[
+  'Évidemment, tout n\'a pas fonctionné du premier coup. Au début, chaque fois que le moteur bougeait, la carte électronique {s\'éteignait}. Le moteur demandait trop d\'énergie d\'un seul coup. J\'ai réglé le problème en lui donnant ses [propres piles].',
+  'Ensuite, le flash {tremblait} sans arrêt, parce que le capteur est très sensible. J\'ai donc programmé un filtre qui agit comme l\'{amortisseur} d\'une voiture. Il ignore les petites secousses et ne garde que les [vrais mouvements].']},
+ {d:40,n:'Et après ?',z:'prod',g:'Pointer Mise en production.',p:[
+  'Mon prototype fonctionne, mais il est encore {gros et lourd}. Pour en faire un vrai produit, je remplacerais les cinq piles par [une seule batterie], et je réduirais le circuit sur une petite carte électronique faite sur mesure. Il deviendrait alors {compact} et léger.']},
+ {d:20,n:'Conclusion',z:'concl',g:'Regarder l\'évaluateur.',p:[
+  'Bref, mon stabilisateur permet aux photographes de garder une belle lumière, {même en format portrait}, sans sacrifier une main. Merci de votre attention. Avez-vous des questions ?']}
+]}};
+
+const QA=[
+ ['Pourquoi pas un vrai PID autour du servo ?','Le DS3218 a déjà un asservissement de position interne. Je n\'ai pas de mesure de l\'angle réel du flash, donc une boucle externe n\'aurait rien à comparer. Pour ±5°, la boucle ouverte sur le servo suffit. Un retour de position est dans mes travaux futurs.'],
+ ['Pourquoi utiliser seulement l\'accéléromètre ?','C\'est la méthode la plus simple et je la maîtrisais. Sa limite est connue, l\'accélération du mouvement fausse l\'angle. Le filtre réduit l\'effet et la vraie solution serait un filtre complémentaire ou de Kalman avec le gyroscope.'],
+ ['Votre mesure vidéo est-elle assez précise ?','La résolution est d\'une image, soit 33,3 ms à 30 i/s. Pour 200 ms, c\'est environ 6 images, donc on peut conclure. On pourrait filmer à 120 ou 240 i/s pour réduire l\'incertitude à 8 ou 4 ms.'],
+ ['Que se passe-t-il quand la caméra pointe vers le plafond ou le sol ?','Les deux composantes utilisées par atan2 tendent vers zéro et l\'angle devient instable. Ce n\'est pas un usage normal en portrait ou en paysage, et l\'angle mort du filtre limite les mouvements parasites.'],
+ ['Le filtre ajoute-t-il du retard ?','Le passe-bas de τ = 0,1 s ajoute un retard de l\'ordre de τ. Le limiteur à 300 °/s reste bien au-dessus des 90 °/s demandés et l\'angle mort de 2° reste sous la tolérance de 5°. C\'est un compromis entre stabilité et rapidité.'],
+ ['Comment avez-vous choisi le couple du servo ?','Avec τ = m·g·d, où m est la masse du flash et d la distance entre son centre de masse et l\'axe. Le DS3218 offre environ 20 kg·cm, une grande marge pour un flash compact comme le Godox TT350.'],
+ ['Pourquoi deux sources d\'alimentation ?','Les pointes de courant du servo faisaient chuter la tension et redémarrer l\'ESP32. Les condensateurs n\'ont pas suffi. Des sources séparées avec masse commune isolent l\'électronique.'],
+ ['Quelle est l\'autonomie ?','Si tu ne l\'as pas mesurée, dis-le franchement. C\'est un test prévu, et la batterie unique de 6 V fait partie des améliorations.']
+];
+const FR=[
+ ['frame','image'],['PCB','circuit imprimé'],['checker, tester','vérifier'],['setup','montage'],['feature','fonction'],['le timing','le délai, le moment'],['ça fait du sens','c\'est logique'],['être supposé de','être censé'],['genre, comme, tsé','à éviter, faire une pause à la place'],['pile ou batterie ?','pile pour une AA jetable, batterie pour un bloc rechargeable']
+];
+const CHK=['Piles AA et pile 9 V neuves, piles du flash chargées','Allumer le système avec la caméra tenue droite, car l\'angle de référence est pris au démarrage','Câble TTL branché des deux côtés, flash allumé en mode TTL','Mode automatique et angle de 90° vérifiés avant d\'entrer','Carte mémoire dans la caméra, visionnement prêt','Plan B, vidéo de test ouverte sur le téléphone','Faire une répétition complète de la démo le matin même'];
+
+const $=s=>document.querySelector(s);
+const du=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+(s%60):'');
+const mm=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+let store={};try{store=JSON.parse(localStorage.getItem('stab-rep')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('stab-rep',JSON.stringify(store))}catch(e){}};
+store.res=store.res||{};store.chk=store.chk||{};
+let pres=store.pres||'prof',t=0,run=false,last=0,cur=-1;
+
+const fmt=s=>s.replace(/\{([^}]+)\}/g,'<span class="k k1" tabindex="0">$1</span>').replace(/\[([^\]]+)\]/g,'<span class="k k2" tabindex="0">$1</span>').replace(/@(\w+)/g,(m,k)=>`<input class="d" data-k="${k}" inputmode="decimal" aria-label="${k}">`);
+const starts=()=>{let a=0;return P[pres].seg.map(s=>{const v=a;a+=s.d;return v})};
+
+function verdictTxt(){
+  const r=store.res,n=k=>parseFloat(String(r[k]||'').replace(',','.'));
+  const c=[['réaction',n('reac'),v=>v<=200],['rotation',n('rot'),v=>v>=90],['erreur',n('err'),v=>v<=5]];
+  if(c.some(x=>isNaN(x[1])))return '<span>Inscris tes trois mesures pour obtenir la phrase de conclusion.</span>';
+  const bad=c.filter(x=>!x[2](x[1])).map(x=>x[0]);
+  return bad.length?`<span class="bad">À dire « Les critères respectés montrent que le concept fonctionne. Pour ${bad.join(' et ')}, l'écart vient de… et je le corrigerais en… »</span>`:'<span class="ok">À dire « Les trois critères sont respectés, le prototype répond aux spécifications. »</span>';
+}
+
+function render(){
+  const D=P[pres],st=starts();
+  $('#ptitle').textContent='Horaire, '+D.titre.split(', ')[1];
+  $('#b-prof').setAttribute('aria-pressed',pres==='prof');$('#b-fr').setAttribute('aria-pressed',pres==='fr');
+  const max=Math.max(...D.seg.map(s=>s.d));
+  $('#plan').innerHTML=D.seg.map((s,i)=>`<li data-i="${i}" class="${s.demo?'demo':''}"><span class="tm">${mm(st[i])}</span><span class="nm">${s.n}</span><span class="mt"><span class="clk">${du(s.d)}</span><span>${Z[s.z].n}</span><span class="clk real" data-s="${st[i]}"></span></span><span class="dur"><b style="width:${s.d/max*100}%"></b></span></li>`).join('')+`<li><span class="tm">${mm(D.tot)}</span><span class="nm">${pres==='prof'?'Fin, place aux questions':'Fin, questions'}</span></li>`;
+  $('#bar').innerHTML=D.seg.map(s=>`<i style="flex:${s.d}"><b></b></i>`).join('');
+  let h=D.seg.map((s,i)=>{
+    let b=`<p class="geste">${s.g}</p>`;
+    if(s.pics)b+=`<div class="pics"><figure><img src="flash_direct.jpg" alt="Photo avec flash direct" width="700" height="467"><figcaption>Flash pointé vers la personne</figcaption></figure><figure><img src="flash_plafond.jpg" alt="Photo avec flash au plafond" width="700" height="467"><figcaption>Flash pointé vers le plafond</figcaption></figure></div>`;
+    if(s.p)b+=s.p.map(x=>x==='#verdict'?`<p class="verdict vline">${verdictTxt()}</p>`:`<p>${fmt(x)}</p>`).join('');
+    if(s.demo)b+=s.demo.map(x=>`<p><span class="st">${x[0]}</span> ${fmt(x[1])}</p>`).join('');
+    if(s.img)b+=`<figure class="fig"><img src="filtre.png" alt="Graphique du filtre anti-nervosité, entrée bruitée et sortie filtrée" width="863" height="457"><figcaption>Essai du filtre anti-nervosité, réglages par défaut, Te = 0,1 s</figcaption></figure>`;
+    if(s.note)b+=`<p class="note">${s.note}</p>`;
+    return `<article class="card" id="c${i}"><div class="ch"><span class="tm">${mm(st[i])}</span><h3>${s.n}</h3><span class="du">${du(s.d)}</span><span class="zt">Pancarte, ${Z[s.z].n}</span></div><div class="cb">${b}</div></article>`;
+  }).join('');
+  if(pres==='prof')h+=`<article class="card"><div class="ch"><span class="tm">15:00</span><h3>Questions probables du professeur</h3></div><div class="cb">${QA.map(q=>`<details class="qa"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div></article>`;
+  else h+=`<article class="card"><div class="ch"><span class="tm">8:00</span><h3>Pièges de français à éviter</h3></div><div class="cb"><div class="scroll"><table><thead><tr><th>Au lieu de</th><th>Dire</th></tr></thead><tbody>${FR.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div><p>Vouvoie l'évaluateur du début à la fin. Varie tes liens logiques, d'abord, ensuite, de plus, cependant, en revanche, bref. Termine tes phrases au lieu de les relancer avec « pis » ou « fait que ». Une courte pause vaut mieux qu'un « euh ».</p></div></article>`;
+  $('#script').innerHTML=h;
+  syncInputs();clocks();cur=-1;tick(true);
+}
+
+function syncInputs(){document.querySelectorAll('input.d').forEach(el=>{el.value=store.res[el.dataset.k]||''});$('#verdict').innerHTML=verdictTxt();document.querySelectorAll('.vline').forEach(e=>e.innerHTML=verdictTxt())}
+function clocks(){const v=$('#debut').value;document.querySelectorAll('.real').forEach(e=>{if(!v){e.textContent='';return}const[h,m]=v.split(':').map(Number);const tot=h*60+m+Math.floor(e.dataset.s/60);e.textContent='à '+String(Math.floor(tot/60)%24).padStart(2,'0')+'h'+String(tot%60).padStart(2,'0')})}
+
+function setZone(z){
+  const q=Z[z],el=$('#zone');$('#ptag').textContent=q.n;
+  if(q.x===undefined){el.hidden=true;return}
+  el.hidden=false;Object.assign(el.style,{left:q.x+'%',top:q.y+'%',width:q.w+'%',height:q.h+'%'});
+}
+
+function tick(force){
+  const D=P[pres],st=starts();
+  let i=st.findIndex((s,k)=>t>=s&&t<s+D.seg[k].d);if(i<0)i=t>=D.tot?D.seg.length-1:0;
+  $('#clock').innerHTML=`${mm(t)} <small>/ ${mm(D.tot)}</small>`;
+  $('#chrono').classList.toggle('over',t>D.tot);
+  const s=D.seg[i];
+  $('#nowt').textContent=t>D.tot?'Temps dépassé, conclus maintenant':s.n;
+  $('#nows').textContent=t>D.tot?`+${mm(t-D.tot)} de trop`:run||t>0?`Il reste ${mm(st[i]+s.d-t)} dans cette partie`:'Prêt à commencer';
+  document.querySelectorAll('#bar b').forEach((b,k)=>{b.style.width=Math.min(100,Math.max(0,(t-st[k])/D.seg[k].d*100))+'%'});
+  if(i!==cur||force){
+    cur=i;setZone(s.z);
+    document.querySelectorAll('.card').forEach(c=>c.classList.toggle('now',c.id==='c'+i));
+    document.querySelectorAll('#plan li').forEach(l=>l.classList.toggle('cur',l.dataset.i==String(i)));
+    if(run&&$('#suivre').checked&&!force)$('#c'+i)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  }
+}
+function loop(){if(!run)return;const n=performance.now();t+=(n-last)/1000;last=n;tick();setTimeout(loop,200)}
+function jump(i){const st=starts(),D=P[pres];i=Math.max(0,Math.min(D.seg.length-1,i));t=st[i];cur=-1;tick();$('#c'+i)?.scrollIntoView({block:'start'})}
+
+$('#go').onclick=()=>{run=!run;$('#go').textContent=run?'Pause':'Reprendre';if(run){last=performance.now();loop()}else tick()};
+$('#reset').onclick=()=>{run=false;t=0;$('#go').textContent='Démarrer';cur=-1;tick()};
+$('#prev').onclick=()=>jump(cur-(t-starts()[cur]>3?0:1));
+$('#next').onclick=()=>jump(cur+1);
+['prof','fr'].forEach(p=>$('#b-'+p).onclick=()=>{pres=p;store.pres=p;save();run=false;t=0;$('#go').textContent='Démarrer';render()});
+[0,1,2].forEach(m=>$('#m'+m).onclick=()=>{document.body.className='m'+m;[0,1,2].forEach(k=>$('#m'+k).setAttribute('aria-pressed',k===m));document.querySelectorAll('.k.on').forEach(e=>e.classList.remove('on'));store.mode=m;save()});
+document.addEventListener('click',e=>{const k=e.target.closest('.k');if(k)k.classList.toggle('on');const li=e.target.closest('#plan li[data-i]');if(li)jump(+li.dataset.i)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('k')){e.preventDefault();e.target.classList.toggle('on')}});
+document.addEventListener('input',e=>{if(e.target.matches('input.d')){store.res[e.target.dataset.k]=e.target.value;save();document.querySelectorAll(`input.d[data-k="${e.target.dataset.k}"]`).forEach(x=>{if(x!==e.target)x.value=e.target.value});$('#verdict').innerHTML=verdictTxt();document.querySelectorAll('.vline').forEach(v=>v.innerHTML=verdictTxt())}});
+$('#debut').value=store.debut||'';$('#debut').oninput=()=>{store.debut=$('#debut').value;save();clocks()};
+$('#chk').innerHTML=CHK.map((c,i)=>`<li><label><input type="checkbox" data-c="${i}" ${store.chk[i]?'checked':''}> <span>${c}</span></label></li>`).join('');
+$('#chk').onchange=e=>{store.chk[e.target.dataset.c]=e.target.checked;save()};
+if(store.mode){$('#m'+store.mode).click()}
+render();
+}
+</script>
+</body>
+</html>

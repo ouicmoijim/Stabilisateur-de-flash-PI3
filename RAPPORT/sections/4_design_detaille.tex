@@ -39,7 +39,7 @@ couple requis pour le servomoteur, tension requise.}
 
 \paragraph{Brochage de l'ESP32} \dots
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Brochage de l'ESP32}
   \label{tab:brochage}
@@ -47,18 +47,22 @@ couple requis pour le servomoteur, tension requise.}
     \toprule
     \ent{Broche} & \ent{Fonction} & \ent{Raccordée à} \\
     \midrule
-    -- & SDA (I\textsuperscript{2}C) & GY-521 et écran OLED \\
-    -- & SCL (I\textsuperscript{2}C) & GY-521 et écran OLED \\
-    -- & Commande du servomoteur     & Servomoteur \\
-    -- & Entrées numériques          & Boutons (pull-up) \\
-    -- & Alimentation et masse       & \dots \\
+    GPIO21 & SDA (bus I\textsuperscript{2}C 1) & GY-521 \\
+    GPIO22 & SCL (bus I\textsuperscript{2}C 1) & GY-521 \\
+    GPIO23 & SDA (bus I\textsuperscript{2}C 2) & Écran OLED \\
+    GPIO18 & SCL (bus I\textsuperscript{2}C 2) & Écran OLED \\
+    GPIO13 & Sortie MLI                 & Commande du servomoteur \\
+    GPIO25 & Entrée numérique (pull-up) & Bouton « angle moins » \\
+    GPIO26 & Entrée numérique (pull-up) & Bouton « angle plus » \\
+    GPIO27 & Entrée numérique (pull-up) & Bouton « mode » \\
+    5V et GND & Alimentation et masse  & Convertisseur \qty{5}{\volt}, masse commune avec les piles AA \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \paragraph{Pseudocodes} \dots
 
-\begin{algorithm}[htbp]
+\begin{algorithm}[H]
   \caption{Initialisation et mesure de l'angle de la caméra}
   \label{alg:angle}
   \begin{algorithmic}[1]
@@ -66,7 +70,7 @@ couple requis pour le servomoteur, tension requise.}
       \State Mesurer l'angle de référence \(\theta_0\) \Comment{caméra tenue droite}
     \EndProcedure
     \Function{LireAngle}{}
-      \State Lire l'accéléromètre et calculer l'angle (\cref{eq:angle-accelero})
+      \State Lire les axes Y et Z de l'accéléromètre et calculer l'angle \(\theta\)
       \State \(\theta_c \gets \theta - \theta_0\)
       \If{la vitesse de variation de \(\theta_c\) est trop grande}
         \State Rejeter la mesure \Comment{bogue du capteur}
@@ -114,7 +118,7 @@ La liste du matériel est présentée à l'\cref{ann:materiel}.
 
 \guide{Pour chaque itération\,: problème, cause, solution, résultat.}
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Itérations du design}
   \label{tab:iterations}

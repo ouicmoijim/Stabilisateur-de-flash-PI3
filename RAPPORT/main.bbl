@@ -52,6 +52,105 @@
       \verb https://www.amazon.ca/dp/B00OLL936Q
       \endverb
     \endentry
+    \entry{sonyhvlf28rm}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=2da860f7216f34598e5cdc6fd7e3098c}{%
+           family={{Sony}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Sony du Canada}%
+      }
+      \strng{namehash}{2da860f7216f34598e5cdc6fd7e3098c}
+      \strng{fullhash}{2da860f7216f34598e5cdc6fd7e3098c}
+      \strng{fullhashraw}{2da860f7216f34598e5cdc6fd7e3098c}
+      \strng{bibnamehash}{2da860f7216f34598e5cdc6fd7e3098c}
+      \strng{authorbibnamehash}{2da860f7216f34598e5cdc6fd7e3098c}
+      \strng{authornamehash}{2da860f7216f34598e5cdc6fd7e3098c}
+      \strng{authorfullhash}{2da860f7216f34598e5cdc6fd7e3098c}
+      \strng{authorfullhashraw}{2da860f7216f34598e5cdc6fd7e3098c}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{HVL-F28RM -- Flash externe, caractéristiques}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.sony.ca/fr/camera-accessories/products/hvl-f28rm/spec
+      \endverb
+      \verb{url}
+      \verb https://www.sony.ca/fr/camera-accessories/products/hvl-f28rm/spec
+      \endverb
+    \endentry
+    \entry{canonoce4a}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=767ae4575f235465c0318145d85cd947}{%
+           family={{Canon}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Canon Europe}%
+      }
+      \strng{namehash}{767ae4575f235465c0318145d85cd947}
+      \strng{fullhash}{767ae4575f235465c0318145d85cd947}
+      \strng{fullhashraw}{767ae4575f235465c0318145d85cd947}
+      \strng{bibnamehash}{767ae4575f235465c0318145d85cd947}
+      \strng{authorbibnamehash}{767ae4575f235465c0318145d85cd947}
+      \strng{authornamehash}{767ae4575f235465c0318145d85cd947}
+      \strng{authorfullhash}{767ae4575f235465c0318145d85cd947}
+      \strng{authorfullhashraw}{767ae4575f235465c0318145d85cd947}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{Off-Camera Shoe Cord OC-E4A -- Specifications}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.canon-europe.com/cameras/off-camera-shoe-cord-oc-e4a/specifications/
+      \endverb
+      \verb{url}
+      \verb https://www.canon-europe.com/cameras/off-camera-shoe-cord-oc-e4a/specifications/
+      \endverb
+    \endentry
+    \entry{godoxv1}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=64af29aed3e0815927a258f87996eb18}{%
+           family={{Godox}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Godox Photo Equipment Co.}%
+      }
+      \strng{namehash}{64af29aed3e0815927a258f87996eb18}
+      \strng{fullhash}{64af29aed3e0815927a258f87996eb18}
+      \strng{fullhashraw}{64af29aed3e0815927a258f87996eb18}
+      \strng{bibnamehash}{64af29aed3e0815927a258f87996eb18}
+      \strng{authorbibnamehash}{64af29aed3e0815927a258f87996eb18}
+      \strng{authornamehash}{64af29aed3e0815927a258f87996eb18}
+      \strng{authorfullhash}{64af29aed3e0815927a258f87996eb18}
+      \strng{authorfullhashraw}{64af29aed3e0815927a258f87996eb18}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{V1 -- TTL Li-ion Round Head Camera Flash}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://godox.com/product-d/V1.html
+      \endverb
+      \verb{url}
+      \verb https://godox.com/product-d/V1.html
+      \endverb
+    \endentry
     \entry{mpu6050}{manual}{}{}
       \name{author}{1}{}{%
         {{hash=caeafad43f6537996beee940a7e1fac2}{%
@@ -69,8 +168,8 @@
       \strng{authornamehash}{caeafad43f6537996beee940a7e1fac2}
       \strng{authorfullhash}{caeafad43f6537996beee940a7e1fac2}
       \strng{authorfullhashraw}{caeafad43f6537996beee940a7e1fac2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{MPU-6000 and MPU-6050 Product Specification}}
@@ -94,8 +193,9 @@
       \strng{authornamehash}{66589871a3c3f27bcbf3891133af42b1}
       \strng{authorfullhash}{66589871a3c3f27bcbf3891133af42b1}
       \strng{authorfullhashraw}{66589871a3c3f27bcbf3891133af42b1}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{ESP32 Series Datasheet}}
@@ -108,6 +208,40 @@
       \endverb
       \verb{url}
       \verb https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+      \endverb
+    \endentry
+    \entry{esp32c3}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=66589871a3c3f27bcbf3891133af42b1}{%
+           family={{Espressif Systems}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Espressif Systems}%
+      }
+      \strng{namehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{fullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{bibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorbibnamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authornamehash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhash}{66589871a3c3f27bcbf3891133af42b1}
+      \strng{authorfullhashraw}{66589871a3c3f27bcbf3891133af42b1}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{{ESP32-C3 Series Datasheet}}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf
       \endverb
     \endentry
     \entry{simulinkesp32}{online}{}{}
@@ -127,8 +261,8 @@
       \strng{authornamehash}{2d2b0d998977e6379aad61f1b56ac3c1}
       \strng{authorfullhash}{2d2b0d998977e6379aad61f1b56ac3c1}
       \strng{authorfullhashraw}{2d2b0d998977e6379aad61f1b56ac3c1}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{Simulink Support Package for Arduino Hardware}}
@@ -142,36 +276,6 @@
       \verb{url}
       \verb https://www.mathworks.com/help/simulink/supportpkg/arduino_ug/
       \endverb
-    \endentry
-    \entry{ogata}{book}{}{}
-      \name{author}{1}{}{%
-        {{hash=72cb1e667ce543119df1b777c0db24de}{%
-           family={Ogata},
-           familyi={O\bibinitperiod},
-           given={Katsuhiko},
-           giveni={K\bibinitperiod}}}%
-      }
-      \list{location}{1}{%
-        {Upper Saddle River, NJ}%
-      }
-      \list{publisher}{1}{%
-        {Pearson}%
-      }
-      \strng{namehash}{72cb1e667ce543119df1b777c0db24de}
-      \strng{fullhash}{72cb1e667ce543119df1b777c0db24de}
-      \strng{fullhashraw}{72cb1e667ce543119df1b777c0db24de}
-      \strng{bibnamehash}{72cb1e667ce543119df1b777c0db24de}
-      \strng{authorbibnamehash}{72cb1e667ce543119df1b777c0db24de}
-      \strng{authornamehash}{72cb1e667ce543119df1b777c0db24de}
-      \strng{authorfullhash}{72cb1e667ce543119df1b777c0db24de}
-      \strng{authorfullhashraw}{72cb1e667ce543119df1b777c0db24de}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{edition}{5}
-      \field{title}{Modern Control Engineering}
-      \field{year}{2010}
     \endentry
     \entry{ds3218}{manual}{}{}
       \name{author}{1}{}{%
@@ -190,8 +294,8 @@
       \strng{authornamehash}{fd8bf80f1fba8482500ec1071210fb00}
       \strng{authorfullhash}{fd8bf80f1fba8482500ec1071210fb00}
       \strng{authorfullhashraw}{fd8bf80f1fba8482500ec1071210fb00}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{note}{Fiche technique du fabricant}
@@ -214,8 +318,8 @@
       \strng{authornamehash}{947e51767658a63dc42d08a42deaa23b}
       \strng{authorfullhash}{947e51767658a63dc42d08a42deaa23b}
       \strng{authorfullhashraw}{947e51767658a63dc42d08a42deaa23b}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{SSD1306 -- 128 x 64 Dot Matrix OLED/PLED Segment/Common Driver with Controller}}

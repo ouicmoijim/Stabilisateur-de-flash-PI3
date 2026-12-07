@@ -8,8 +8,8 @@ clear; clc; close all;
 
 %% ajout de path
 
-addpath('C:\0Ecole0\ELE3000\moduleAfficheur\ModuleAfficheurV3');
-addpath('C:\0Ecole0\ELE3000\moduleLecteur\LecteurV1');
+% addpath('C:\0Ecole0\ELE3000\moduleAfficheur\ModuleAfficheurV3');
+% addpath('C:\0Ecole0\ELE3000\moduleLecteur\LecteurV1');
 
 %% 1. Initialisation de l'ESP32
 modele = 'SystemeControl';

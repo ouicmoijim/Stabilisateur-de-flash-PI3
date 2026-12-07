@@ -19,7 +19,7 @@ Pendant des événements avec plusieurs personnes, il est souvent pratique de pr
 
 De plus, il est souvent préférable que le flash pointe le plafond, car il va bien diffuser la lumière. Ceci rend la photo propre et plus professionnel. Les \cref{fig:flash-direct,fig:flash-plafond} montrent la différence entre le flash qui pointe directement la personne (photo de gauche) et le flash qui diffuse sa lumière au plafond (photo de droite). Il est important de noter que les deux photos ont les même paramètres et sont pris au même moment dans les même conditions. 
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{subfigure}[b]{0.45\linewidth}
     \centering
@@ -52,42 +52,52 @@ prototype.
 
 \subsubsection{Solutions existantes}
 
-La plupart des flashs cobra modernes possèdent une tête rotative\,: elle
-pivote verticalement pour pointer vers le plafond ou le sujet, mais pas horizontalement. Chaque fois que le photographe passe en mode portrait, il ne peut pas déplacer la tête du flash de façons à faire une rotation vers le bas ou le haut. Ceci est donc la source du problème à résoudre.
+Les flashs cobra d'entrée de gamme possèdent souvent une tête qui pivote
+seulement verticalement, pour pointer vers le plafond ou vers le sujet. Elle
+ne tourne pas horizontalement. Avec un tel flash, chaque fois que le photographe passe en mode portrait, il ne peut pas déplacer la tête du flash de façons à faire une rotation vers le bas ou le haut. Ceci est donc la source du problème à résoudre.
 
-La deuxième solution consiste à retirer le flash de la griffe de la caméra
+La première solution déjà existante consiste à retirer le flash de la griffe de la caméra
 et à le relier par un câble TTL, comme le Nikon SC-28 ou son équivalent
-JJC FC-N3A~\cite{jjcfcn3a}. Le photographe tient alors le flash dans
+JJC FC-N3A~\cite{jjcfcn3a} qui a été utilisé dans ce projet comme composant. Le photographe tient alors le flash dans
 une main et l'oriente librement, tout en conservant la mesure automatique
 de l'exposition (le mode TTL). En contrepartie, une main est entièrement occupée par le
 flash. Il devient alors impossible d'ajuster le zoom de l'objectif, de modifier des paramètres de la caméra avec sa main gauche ou de faire un focus manuel. Bref, c'est un grand handicape.
 
-Enfin, certains flashs haut de gamme offrent les deux axes de rotation
-recherchés. Leur orientation demeure toutefois manuelle. Le photographe
+Enfin, la plupart des flashs de milieu et de haut de gamme ajoutent une
+rotation horizontale de la tête, tout en restant fixés sur la griffe. Ils
+offrent donc les deux axes de rotation recherchés. Leur orientation demeure toutefois manuelle. Le photographe
 doit repositionner la tête du flash chaque fois qu'il passe du format
 portrait au format paysage, ce qui ralentit considérablement la prise de vue. Ces flashs constituent donc la meilleure des solutions présentées,
-mais ce défaut demeure important.
+mais leur défaut demeure important.
 Le \cref{tab:solutions-existantes} résume ces solutions.
 Aucune d'entre elles ne corrige automatiquement l'angle du flash en fonction
 de l'orientation de la caméra, ce qui justifie le présent projet.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Comparaison des solutions existantes}
   \label{tab:solutions-existantes}
-  \begin{tabularx}{\linewidth}{@{}lLL@{}}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.2cm}LL@{}}
     \toprule
-    \ent{Solution} & \ent{Avantages} & \ent{Inconvénients} \\
+    \ent{Solution} & \ent{Exemple} & \ent{Avantages} & \ent{Inconvénients} \\
     \midrule
-    Flash cobra & Intégré au flash, léger, aucun coût
-      supplémentaire & Orientation manuelle et seulement à la verticale\\
-    Extension par fil TTL & Orientation libre, exposition automatique
-      conservée & Occupe une main qui doit tenir le flash, zoom
-      inutilisable \\
-    Flash à tête rotative deux axes & Orientation dans les deux axes
-      &  Manipulation manuelle \\
+    Flash cobra à tête inclinable
+      & Sony HVL-F28RM, sans rotation latérale~\cite{sonyhvlf28rm}
+        (environ 330\,\$\,CA)
+      & Intégré au flash, léger, aucun accessoire à acheter
+      & Orientation manuelle et seulement à la verticale \\
+    Extension par fil TTL
+      & Canon OC-E4A, cordon spiralé d'environ \qty{80}{\centi\metre}~\cite{canonoce4a} (environ 280\,\$\,CA)
+      & Orientation libre, exposition automatique conservée
+      & Occupe une main qui doit tenir le flash, zoom inutilisable \\
+    Flash à tête rotative deux axes
+      & Godox V1, rotation latérale de \ang{330}~\cite{godoxv1} (environ 330\,\$\,CA)
+      & Orientation dans les deux axes
+      & Manipulation manuelle à chaque changement de format \\
     \bottomrule
   \end{tabularx}
+  \par\smallskip\footnotesize Prix estimés en dollars canadiens, avant taxes, en décembre 2026.
 \end{table}
 
 \subsubsection{Théorie utilisée}
@@ -106,29 +116,61 @@ Dans notre contexe, l'angle donné en commande est\,:
 Le servomoteur utilisé dans le prototype, le DS3218, est commandé par MLI (modulation de largeur d'impulsion, ou \textit{PWM} en anglais) et offre une course de \ang{270}. Pour plus d'information sur les caractéristiques de ce composant, voir l'\cref{ann:materiel}.
 
 \paragraph{Mesure d'inclinaison avec un accéléromètre}
-Au repos, un accéléromètre qui a été placé sur le bas de la caméra ne mesure que la gravité. L'inclinaison
-s'obtient à partir de deux composantes de l'accélération mesurée
-\cite{mpu6050}\,:
-\begin{equation}
-  \theta_c = \operatorname{atan2}\!\left(a_1,\; a_2\right),
-  \label{eq:angle-accelero}
-\end{equation}
-où \(a_1\) et \(a_2\) sont les composantes perpendiculaires à l'axe de
-rotation. La fonction \(\operatorname{atan2}\) donne un angle sur un tour
-complet, de \ang{-180} à \ang{180}, et reste définie lorsque l'une des
-composantes est nulle. Le MPU-6050, monté sur le module GY-521, combine un
-accéléromètre et un gyroscope à trois axes et communique par bus I²C. Cette
-méthode a toutefois une limite\,: lorsque la caméra bouge, l'accéléromètre
-mesure aussi l'accélération du mouvement, ce qui fausse momentanément
-l'angle calculé. L'ajout du gyroscope, permet de
-réduire cet effet.
+L'accéléromètre du prototype est un microsystème électromécanique (MEMS).
+Pour chaque axe, il contient une très petite masse suspendue par des
+ressorts microscopiques. Lorsqu'une accélération s'applique au boîtier, la
+masse se déplace légèrement par rapport à celui-ci. Ce déplacement modifie
+la capacité entre des électrodes fixes et des électrodes reliées à la masse.
+Le circuit intégré convertit cette variation en une mesure numérique de
+l'accélération~\cite{mpu6050}.
+
+Au repos, la seule accélération mesurée est celle de la gravité. Elle se
+répartit entre les axes du capteur selon son orientation. Lorsque la caméra
+est tenue en format paysage, la gravité est mesurée presque entièrement sur
+un seul axe. Lorsque la caméra pivote vers le format portrait, cette mesure
+se transfère graduellement vers l'axe perpendiculaire. La part de la gravité
+mesurée par chacun des deux axes perpendiculaires à l'axe de rotation suffit
+donc à déterminer l'inclinaison de la caméra. Dans le prototype, ce sont les
+axes Y et Z du capteur qui sont lus.
+
+Le MPU-6050, monté sur le module GY-521, combine un accéléromètre et un
+gyroscope à trois axes et communique par bus I²C. Cette méthode a toutefois
+une limite. Lorsque la caméra bouge, l'accéléromètre mesure aussi
+l'accélération du mouvement, ce qui fausse momentanément l'angle calculé. Le
+gyroscope, qui mesure la vitesse de rotation, pourrait réduire cet effet. Il
+n'est cependant pas utilisé dans le prototype. Les variations d'angle trop
+rapides pour être physiquement possibles sont plutôt rejetées
+(\cref{sec:restrictions}).
 
 \paragraph{Microcontrôleur ESP32}
-L'ESP32 est un microcontrôleur à deux cœurs cadencé jusqu'à
-\qty{240}{\mega\hertz}, qui intègre notamment des interfaces I²C, des
-sorties MLI et des entrées-sorties numériques~\cite{esp32}. Il peut donc
-lire le capteur, gérer les boutons, commander le servomoteur et l'écran à
-partir d'une seule puce. Il est de plus compatible avec Simulink, qui
-génère automatiquement le code à partir d'un modèle\,; le contrôleur peut
-ainsi être conçu et simulé avant d'être téléversé sur la
-carte~\cite{simulinkesp32}.
+L'ESP32 est une famille de microcontrôleurs d'Espressif qui compte plusieurs
+modèles. Le prototype utilise le module ESP32-WROOM-32, qui possède deux
+cœurs et une unité de calcul en virgule flottante~\cite{esp32}. L'ESP32-C3,
+par exemple, est moins coûteux et plus compact, mais il n'a qu'un seul cœur
+et aucune unité de calcul en virgule flottante~\cite{esp32c3}. Il aurait
+donc probablement manqué de puissance pour exécuter le code généré par
+Simulink, surtout avec un correcteur PID.
+
+Les broches de l'ESP32 peuvent être assignées à plusieurs fonctions, ce qui
+permet de relier tous les modules du prototype à une seule carte. Trois types
+de broches ont été utilisés.
+\begin{itemize}
+  \item \textbf{Bus I²C.} L'ESP32 possède deux contrôleurs I²C matériels.
+    Le capteur GY-521 est relié au premier (SDA sur GPIO21, SCL sur GPIO22)
+    et l'écran OLED au second (SDA sur GPIO23, SCL sur GPIO18). Le bus I²C
+    n'utilise que deux fils, et chaque périphérique y est reconnu par son
+    adresse, soit 0x68 pour le capteur et 0x3C pour l'écran.
+  \item \textbf{Entrées numériques (GPIO).} Les trois boutons sont reliés aux
+    broches GPIO25 (diminuer l'angle), GPIO26 (augmenter l'angle) et GPIO27
+    (changer de mode). Ces broches sont configurées en entrée avec la
+    résistance de rappel interne (\textit{pull-up}). Un bouton relâché donne
+    donc un niveau haut et un bouton appuyé, un niveau bas.
+  \item \textbf{Sortie MLI.} La commande du servomoteur sort sur la broche
+    GPIO13. Le périphérique MLI de l'ESP32 produit une impulsion répétée
+    environ toutes les \qty{20}{\milli\second}, dont la largeur détermine
+    l'angle visé par le servomoteur.
+\end{itemize}
+
+L'ESP32-WROOM-32 est aussi compatible avec Simulink, qui génère
+automatiquement le code à partir d'un modèle. Le contrôleur peut ainsi être
+conçu et simulé avant d'être téléversé sur la carte~\cite{simulinkesp32}.
