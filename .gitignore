@@ -17,3 +17,7 @@ build/
 .DS_Store
 Thumbs.db
 secrets.h
+# Vidéos et sauvegardes Blender
+*.MOV
+*.mov
+*.blend1
