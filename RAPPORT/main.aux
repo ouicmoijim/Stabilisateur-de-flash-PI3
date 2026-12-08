@@ -56,12 +56,18 @@
 \newlabel{eq:servo}{{1.1}{3}{Contrôle d'un servomoteur}{equation.1.1}{}}
 \newlabel{eq:servo@cref}{{[equation][1][1]1.1}{[1][3][]3}{}{}{}}
 \@writefile{toc}{\contentsline {paragraph}{Mesure d'inclinaison avec un accéléromètre}{3}{paragraph*.4}\protected@file@percent }
+\abx@aux@cite{0}{an3461}
+\abx@aux@segm{0}{0}{an3461}
 \abx@aux@cite{0}{esp32}
 \abx@aux@segm{0}{0}{esp32}
 \abx@aux@cite{0}{esp32c3}
 \abx@aux@segm{0}{0}{esp32c3}
 \abx@aux@cite{0}{simulinkesp32}
 \abx@aux@segm{0}{0}{simulinkesp32}
+\newlabel{eq:composantes-gravite}{{1.2}{4}{Mesure d'inclinaison avec un accéléromètre}{equation.1.2}{}}
+\newlabel{eq:composantes-gravite@cref}{{[equation][2][1]1.2}{[1][4][]4}{}{}{}}
+\newlabel{eq:angle-camera}{{1.3}{4}{Mesure d'inclinaison avec un accéléromètre}{equation.1.3}{}}
+\newlabel{eq:angle-camera@cref}{{[equation][3][1]1.3}{[1][4][]4}{}{}{}}
 \@writefile{toc}{\contentsline {paragraph}{Microcontrôleur ESP32}{4}{paragraph*.5}\protected@file@percent }
 \abx@aux@cite{0}{jjcfcn3a}
 \abx@aux@segm{0}{0}{jjcfcn3a}
@@ -102,6 +108,8 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Diagramme de flux de données}{7}{subsection.2.5}\protected@file@percent }
 \newlabel{sec:dfd}{{2.5}{7}{Diagramme de flux de données}{subsection.2.5}{}}
 \newlabel{sec:dfd@cref}{{[subsection][5][2]2.5}{[1][7][]7}{}{}{}}
+\abx@aux@cite{0}{ele3312}
+\abx@aux@segm{0}{0}{ele3312}
 \@writefile{lof}{\contentsline {figure}{\numberline {2.2}{\ignorespaces Diagramme de flux de données du système}}{8}{figure.caption.19}\protected@file@percent }
 \newlabel{fig:dfd}{{2.2}{8}{Diagramme de flux de données du système}{figure.caption.19}{}}
 \newlabel{fig:dfd@cref}{{[figure][2][2]2.2}{[1][8][]8}{}{}{}}
@@ -130,6 +138,8 @@
 \@writefile{lot}{\contentsline {table}{\numberline {3.1}{\ignorespaces Les choix retenus}}{12}{table.caption.29}\protected@file@percent }
 \newlabel{tab:composants-retenus}{{3.1}{12}{Les choix retenus}{table.caption.29}{}}
 \newlabel{tab:composants-retenus@cref}{{[table][1][3]3.1}{[1][11][]12}{}{}{}}
+\abx@aux@cite{0}{ele3312}
+\abx@aux@segm{0}{0}{ele3312}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Description des modules et architecture générale}{13}{subsection.3.3}\protected@file@percent }
 \newlabel{sec:architecture}{{3.3}{13}{Description des modules et architecture générale}{subsection.3.3}{}}
 \newlabel{sec:architecture@cref}{{[subsection][3][3]3.3}{[1][12][]13}{}{}{}}
@@ -138,128 +148,140 @@
 \newlabel{fig:schema-bloc@cref}{{[figure][1][3]3.1}{[1][13][]13}{}{}{}}
 \@writefile{toc}{\contentsline {paragraph}{Lecture des paramètres}{13}{paragraph*.31}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Lecture de l'angle}{13}{paragraph*.32}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Affichage}{13}{paragraph*.33}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Transport des signaux}{13}{paragraph*.34}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Asservissement}{13}{paragraph*.35}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Design détaillé}{14}{section.4}\protected@file@percent }
-\newlabel{sec:design-detaille}{{4}{14}{Design détaillé}{section.4}{}}
-\newlabel{sec:design-detaille@cref}{{[section][4][]4}{[1][14][]14}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Conceptualisation et modélisation des modules}{14}{subsection.4.1}\protected@file@percent }
-\newlabel{sec:modelisation}{{4.1}{14}{Conceptualisation et modélisation des modules}{subsection.4.1}{}}
-\newlabel{sec:modelisation@cref}{{[subsection][1][4]4.1}{[1][14][]14}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Modèle Simulink du système}}{14}{figure.caption.36}\protected@file@percent }
-\newlabel{fig:simulink}{{4.1}{14}{Modèle Simulink du système}{figure.caption.36}{}}
-\newlabel{fig:simulink@cref}{{[figure][1][4]4.1}{[1][14][]14}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Calibration commande/angle du servomoteur}{14}{paragraph*.37}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Conversion de l'angle désiré en commande}{14}{paragraph*.38}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Plans de circuit et pseudocodes}{14}{subsection.4.2}\protected@file@percent }
-\newlabel{sec:circuits}{{4.2}{14}{Plans de circuit et pseudocodes}{subsection.4.2}{}}
-\newlabel{sec:circuits@cref}{{[subsection][2][4]4.2}{[1][14][]14}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Schémas des modules}{14}{paragraph*.39}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Schéma électrique du système}}{14}{figure.caption.40}\protected@file@percent }
-\newlabel{fig:circuit}{{4.2}{14}{Schéma électrique du système}{figure.caption.40}{}}
-\newlabel{fig:circuit@cref}{{[figure][2][4]4.2}{[1][14][]14}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Brochage de l'ESP32}{15}{paragraph*.41}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Brochage de l'ESP32}}{15}{table.caption.42}\protected@file@percent }
-\newlabel{tab:brochage}{{4.1}{15}{Brochage de l'ESP32}{table.caption.42}{}}
-\newlabel{tab:brochage@cref}{{[table][1][4]4.1}{[1][14][]15}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Pseudocodes}{15}{paragraph*.43}\protected@file@percent }
-\@writefile{loa}{\contentsline {algorithm}{\numberline {4.1}{\ignorespaces Initialisation et mesure de l'angle de la caméra}}{15}{algorithm.4.1}\protected@file@percent }
-\newlabel{alg:angle}{{4.1}{15}{Initialisation et mesure de l'angle de la caméra}{algorithm.4.1}{}}
-\newlabel{alg:angle@cref}{{[algorithm][1][4]4.1}{[1][15][]15}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Couple requis}{15}{paragraph*.44}\protected@file@percent }
-\newlabel{eq:couple}{{4.1}{15}{Couple requis}{equation.4.1}{}}
-\newlabel{eq:couple@cref}{{[equation][1][4]4.1}{[1][15][]15}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Tension requise}{15}{paragraph*.45}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Réalisation du prototype}{15}{subsection.4.3}\protected@file@percent }
-\newlabel{sec:prototype}{{4.3}{15}{Réalisation du prototype}{subsection.4.3}{}}
-\newlabel{sec:prototype@cref}{{[subsection][3][4]4.3}{[1][15][]15}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Tests sur platine d'essai}{15}{paragraph*.46}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Assemblage sur plaque de prototypage}{15}{paragraph*.47}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Modèle 3D et intégration mécanique}{15}{paragraph*.48}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4.3}{\ignorespaces Modèle 3D et prototype assemblé}}{16}{figure.caption.49}\protected@file@percent }
-\newlabel{fig:prototype}{{4.3}{16}{Modèle 3D et prototype assemblé}{figure.caption.49}{}}
-\newlabel{fig:prototype@cref}{{[figure][3][4]4.3}{[1][15][]16}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Déploiement du modèle Simulink sur l'ESP32}{16}{paragraph*.50}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Résultats préliminaires et itérations du design}{16}{subsection.4.4}\protected@file@percent }
-\newlabel{sec:iterations}{{4.4}{16}{Résultats préliminaires et itérations du design}{subsection.4.4}{}}
-\newlabel{sec:iterations@cref}{{[subsection][4][4]4.4}{[1][16][]16}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Itérations du design}}{16}{table.caption.51}\protected@file@percent }
-\newlabel{tab:iterations}{{4.2}{16}{Itérations du design}{table.caption.51}{}}
-\newlabel{tab:iterations@cref}{{[table][2][4]4.2}{[1][16][]16}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Validation}{17}{section.5}\protected@file@percent }
-\newlabel{sec:validation}{{5}{17}{Validation}{section.5}{}}
-\newlabel{sec:validation@cref}{{[section][5][]5}{[1][17][]17}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Procédures de test et résultats des tests}{17}{subsection.5.1}\protected@file@percent }
-\newlabel{sec:tests}{{5.1}{17}{Procédures de test et résultats des tests}{subsection.5.1}{}}
-\newlabel{sec:tests@cref}{{[subsection][1][5]5.1}{[1][17][]17}{}{}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.1}Test 1. Précision de l'angle}{17}{subsubsection.5.1.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{But}{17}{paragraph*.52}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Procédure}{17}{paragraph*.53}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Mesure de l'angle du flash lors du test de précision (essai 1, caméra en format portrait)}}{17}{figure.caption.54}\protected@file@percent }
-\newlabel{fig:test-precision}{{5.1}{17}{Mesure de l'angle du flash lors du test de précision (essai 1, caméra en format portrait)}{figure.caption.54}{}}
-\newlabel{fig:test-precision@cref}{{[figure][1][5]5.1}{[1][17][]17}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces Résultats du test de précision de l'angle}}{17}{table.caption.55}\protected@file@percent }
-\newlabel{tab:test-precision}{{5.1}{17}{Résultats du test de précision de l'angle}{table.caption.55}{}}
-\newlabel{tab:test-precision@cref}{{[table][1][5]5.1}{[1][17][]17}{}{}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.2}Test 2. Vitesse de rotation en mode manuel}{18}{subsubsection.5.1.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{But}{18}{paragraph*.56}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Procédure}{18}{paragraph*.57}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {5.2}{\ignorespaces Résultats du test de vitesse de rotation en mode manuel}}{18}{table.caption.58}\protected@file@percent }
-\newlabel{tab:test-vitesse-manuel}{{5.2}{18}{Résultats du test de vitesse de rotation en mode manuel}{table.caption.58}{}}
-\newlabel{tab:test-vitesse-manuel@cref}{{[table][2][5]5.2}{[1][18][]18}{}{}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.3}Test 3. Vitesse de rotation en mode automatique}{18}{subsubsection.5.1.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{But}{18}{paragraph*.59}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Procédure}{18}{paragraph*.60}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5.2}{\ignorespaces Analyse image par image dans Blender lors du test en mode automatique (image 744, fin du mouvement du flash à l'essai 3)}}{19}{figure.caption.61}\protected@file@percent }
-\newlabel{fig:test-vitesse-auto}{{5.2}{19}{Analyse image par image dans Blender lors du test en mode automatique (image 744, fin du mouvement du flash à l'essai 3)}{figure.caption.61}{}}
-\newlabel{fig:test-vitesse-auto@cref}{{[figure][2][5]5.2}{[1][18][]19}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5.3}{\ignorespaces Résultats du test de vitesse de rotation en mode automatique}}{19}{table.caption.62}\protected@file@percent }
-\newlabel{tab:test-vitesse-auto}{{5.3}{19}{Résultats du test de vitesse de rotation en mode automatique}{table.caption.62}{}}
-\newlabel{tab:test-vitesse-auto@cref}{{[table][3][5]5.3}{[1][19][]19}{}{}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.4}Test 4. Délai de réaction}{19}{subsubsection.5.1.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{But}{19}{paragraph*.63}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Affichage}{14}{paragraph*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Transport des signaux}{14}{paragraph*.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Alimentation}{14}{paragraph*.35}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Asservissement}{14}{paragraph*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Design détaillé}{15}{section.4}\protected@file@percent }
+\newlabel{sec:design-detaille}{{4}{15}{Design détaillé}{section.4}{}}
+\newlabel{sec:design-detaille@cref}{{[section][4][]4}{[1][15][]15}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Conceptualisation et modélisation des modules}{15}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:modelisation}{{4.1}{15}{Conceptualisation et modélisation des modules}{subsection.4.1}{}}
+\newlabel{sec:modelisation@cref}{{[subsection][1][4]4.1}{[1][15][]15}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Modèle Simulink du système}}{15}{figure.caption.37}\protected@file@percent }
+\newlabel{fig:simulink}{{4.1}{15}{Modèle Simulink du système}{figure.caption.37}{}}
+\newlabel{fig:simulink@cref}{{[figure][1][4]4.1}{[1][15][]15}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Calibration commande/angle du servomoteur}{15}{paragraph*.38}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Conversion de l'angle désiré en commande}{15}{paragraph*.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Plans de circuit et pseudocodes}{15}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:circuits}{{4.2}{15}{Plans de circuit et pseudocodes}{subsection.4.2}{}}
+\newlabel{sec:circuits@cref}{{[subsection][2][4]4.2}{[1][15][]15}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Schémas des modules}{15}{paragraph*.40}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Schéma électrique du système}}{15}{figure.caption.41}\protected@file@percent }
+\newlabel{fig:circuit}{{4.2}{15}{Schéma électrique du système}{figure.caption.41}{}}
+\newlabel{fig:circuit@cref}{{[figure][2][4]4.2}{[1][15][]15}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Brochage de l'ESP32}{15}{paragraph*.42}\protected@file@percent }
+\abx@aux@cite{0}{phs1101}
+\abx@aux@segm{0}{0}{phs1101}
+\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Brochage de l'ESP32}}{16}{table.caption.43}\protected@file@percent }
+\newlabel{tab:brochage}{{4.1}{16}{Brochage de l'ESP32}{table.caption.43}{}}
+\newlabel{tab:brochage@cref}{{[table][1][4]4.1}{[1][15][]16}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Pseudocodes}{16}{paragraph*.44}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {4.1}{\ignorespaces Mesure de l'angle de la caméra}}{16}{algorithm.4.1}\protected@file@percent }
+\newlabel{alg:angle}{{4.1}{16}{Mesure de l'angle de la caméra}{algorithm.4.1}{}}
+\newlabel{alg:angle@cref}{{[algorithm][1][4]4.1}{[1][16][]16}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Couple requis}{16}{paragraph*.45}\protected@file@percent }
+\newlabel{eq:couple}{{4.1}{16}{Couple requis}{equation.4.1}{}}
+\newlabel{eq:couple@cref}{{[equation][1][4]4.1}{[1][16][]16}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Tension requise}{16}{paragraph*.46}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Réalisation du prototype}{16}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:prototype}{{4.3}{16}{Réalisation du prototype}{subsection.4.3}{}}
+\newlabel{sec:prototype@cref}{{[subsection][3][4]4.3}{[1][16][]16}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Tests sur platine d'essai}{16}{paragraph*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Assemblage sur plaque de prototypage}{16}{paragraph*.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Modèle 3D et intégration mécanique}{16}{paragraph*.49}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.3}{\ignorespaces Boîtier imprimé du module fixé sous la caméra}}{17}{figure.caption.50}\protected@file@percent }
+\newlabel{fig:impression-boitier}{{4.3}{17}{Boîtier imprimé du module fixé sous la caméra}{figure.caption.50}{}}
+\newlabel{fig:impression-boitier@cref}{{[figure][3][4]4.3}{[1][17][]17}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.4}{\ignorespaces Adaptateur entre le câble TTL fixé à la caméra et le servomoteur}}{17}{figure.caption.51}\protected@file@percent }
+\newlabel{fig:impression-adaptateur-camera}{{4.4}{17}{Adaptateur entre le câble TTL fixé à la caméra et le servomoteur}{figure.caption.51}{}}
+\newlabel{fig:impression-adaptateur-camera@cref}{{[figure][4][4]4.4}{[1][17][]17}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.5}{\ignorespaces Adaptateur entre le palonnier du servomoteur et le câble TTL qui porte le flash}}{17}{figure.caption.52}\protected@file@percent }
+\newlabel{fig:impression-adaptateur-flash}{{4.5}{17}{Adaptateur entre le palonnier du servomoteur et le câble TTL qui porte le flash}{figure.caption.52}{}}
+\newlabel{fig:impression-adaptateur-flash@cref}{{[figure][5][4]4.5}{[1][17][]17}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.6}{\ignorespaces Prototype final assemblé}}{17}{figure.caption.53}\protected@file@percent }
+\newlabel{fig:prototype}{{4.6}{17}{Prototype final assemblé}{figure.caption.53}{}}
+\newlabel{fig:prototype@cref}{{[figure][6][4]4.6}{[1][17][]17}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Déploiement du modèle Simulink sur l'ESP32}{18}{paragraph*.54}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Résultats préliminaires et itérations du design}{18}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:iterations}{{4.4}{18}{Résultats préliminaires et itérations du design}{subsection.4.4}{}}
+\newlabel{sec:iterations@cref}{{[subsection][4][4]4.4}{[1][18][]18}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Itérations du design}}{18}{table.caption.55}\protected@file@percent }
+\newlabel{tab:iterations}{{4.2}{18}{Itérations du design}{table.caption.55}{}}
+\newlabel{tab:iterations@cref}{{[table][2][4]4.2}{[1][18][]18}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Validation}{19}{section.5}\protected@file@percent }
+\newlabel{sec:validation}{{5}{19}{Validation}{section.5}{}}
+\newlabel{sec:validation@cref}{{[section][5][]5}{[1][19][]19}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Procédures de test et résultats des tests}{19}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:tests}{{5.1}{19}{Procédures de test et résultats des tests}{subsection.5.1}{}}
+\newlabel{sec:tests@cref}{{[subsection][1][5]5.1}{[1][19][]19}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.1}Test 1. Précision de l'angle}{19}{subsubsection.5.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{But}{19}{paragraph*.56}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Procédure}{19}{paragraph*.57}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Mesure de l'angle du flash lors du test de précision (essai 1, caméra en format portrait)}}{19}{figure.caption.58}\protected@file@percent }
+\newlabel{fig:test-precision}{{5.1}{19}{Mesure de l'angle du flash lors du test de précision (essai 1, caméra en format portrait)}{figure.caption.58}{}}
+\newlabel{fig:test-precision@cref}{{[figure][1][5]5.1}{[1][19][]19}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces Résultats du test de précision de l'angle}}{19}{table.caption.59}\protected@file@percent }
+\newlabel{tab:test-precision}{{5.1}{19}{Résultats du test de précision de l'angle}{table.caption.59}{}}
+\newlabel{tab:test-precision@cref}{{[table][1][5]5.1}{[1][19][]19}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.2}Test 2. Vitesse de rotation en mode manuel}{20}{subsubsection.5.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{But}{20}{paragraph*.60}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Procédure}{20}{paragraph*.61}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5.2}{\ignorespaces Résultats du test de vitesse de rotation en mode manuel}}{20}{table.caption.62}\protected@file@percent }
+\newlabel{tab:test-vitesse-manuel}{{5.2}{20}{Résultats du test de vitesse de rotation en mode manuel}{table.caption.62}{}}
+\newlabel{tab:test-vitesse-manuel@cref}{{[table][2][5]5.2}{[1][20][]20}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.3}Test 3. Vitesse de rotation en mode automatique}{20}{subsubsection.5.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{But}{20}{paragraph*.63}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Procédure}{20}{paragraph*.64}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5.3}{\ignorespaces Images de l'essai 2 du test de délai de réaction, de l'appui sur le bouton au mouvement du servomoteur}}{20}{figure.caption.65}\protected@file@percent }
-\newlabel{fig:test-reaction}{{5.3}{20}{Images de l'essai 2 du test de délai de réaction, de l'appui sur le bouton au mouvement du servomoteur}{figure.caption.65}{}}
-\newlabel{fig:test-reaction@cref}{{[figure][3][5]5.3}{[1][20][]20}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5.4}{\ignorespaces Résultats du test de délai de réaction}}{21}{table.caption.66}\protected@file@percent }
-\newlabel{tab:test-reaction}{{5.4}{21}{Résultats du test de délai de réaction}{table.caption.66}{}}
-\newlabel{tab:test-reaction@cref}{{[table][4][5]5.4}{[1][20][]21}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Analyse des résultats en fonction des spécifications fonctionnelles}{21}{subsection.5.2}\protected@file@percent }
-\newlabel{sec:analyse}{{5.2}{21}{Analyse des résultats en fonction des spécifications fonctionnelles}{subsection.5.2}{}}
-\newlabel{sec:analyse@cref}{{[subsection][2][5]5.2}{[1][21][]21}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5.5}{\ignorespaces Conformité des résultats aux spécifications}}{21}{table.caption.67}\protected@file@percent }
-\newlabel{tab:conformite}{{5.5}{21}{Conformité des résultats aux spécifications}{table.caption.67}{}}
-\newlabel{tab:conformite@cref}{{[table][5][5]5.5}{[1][21][]21}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Précision (S1)}{21}{paragraph*.68}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Vitesse de rotation (S2)}{21}{paragraph*.69}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Délai de réaction (S3)}{22}{paragraph*.70}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Angles prédéfinis et modes (S4 et S5)}{22}{paragraph*.71}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Compatibilité TTL (B4)}{22}{paragraph*.72}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Défauts du prototype}{22}{subsection.5.3}\protected@file@percent }
-\newlabel{sec:defauts}{{5.3}{22}{Défauts du prototype}{subsection.5.3}{}}
-\newlabel{sec:defauts@cref}{{[subsection][3][5]5.3}{[1][22][]22}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Développement durable}{23}{section.6}\protected@file@percent }
-\newlabel{sec:durable}{{6}{23}{Développement durable}{section.6}{}}
-\newlabel{sec:durable@cref}{{[section][6][]6}{[1][23][]23}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Analyse de l'impact du projet sur la société et l'environnement}{23}{subsection.6.1}\protected@file@percent }
-\newlabel{sec:impact}{{6.1}{23}{Analyse de l'impact du projet sur la société et l'environnement}{subsection.6.1}{}}
-\newlabel{sec:impact@cref}{{[subsection][1][6]6.1}{[1][23][]23}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Impact environnemental}{23}{paragraph*.73}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Impact social}{23}{paragraph*.74}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{24}{section.7}\protected@file@percent }
-\newlabel{sec:conclusion}{{7}{24}{Conclusion}{section.7}{}}
-\newlabel{sec:conclusion@cref}{{[section][7][]7}{[1][24][]24}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Évaluation des limites et des incertitudes}{24}{subsection.7.1}\protected@file@percent }
-\newlabel{sec:incertitudes}{{7.1}{24}{Évaluation des limites et des incertitudes}{subsection.7.1}{}}
-\newlabel{sec:incertitudes@cref}{{[subsection][1][7]7.1}{[1][24][]24}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Sources d'incertitude}}{24}{table.caption.75}\protected@file@percent }
-\newlabel{tab:incertitudes}{{7.1}{24}{Sources d'incertitude}{table.caption.75}{}}
-\newlabel{tab:incertitudes@cref}{{[table][1][7]7.1}{[1][24][]24}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Proposition de travaux subséquents}{24}{subsection.7.2}\protected@file@percent }
-\newlabel{sec:travaux-futurs}{{7.2}{24}{Proposition de travaux subséquents}{subsection.7.2}{}}
-\newlabel{sec:travaux-futurs@cref}{{[subsection][2][7]7.2}{[1][24][]24}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.2}{\ignorespaces Analyse image par image dans Blender lors du test en mode automatique (image 744, fin du mouvement du flash à l'essai 3)}}{21}{figure.caption.65}\protected@file@percent }
+\newlabel{fig:test-vitesse-auto}{{5.2}{21}{Analyse image par image dans Blender lors du test en mode automatique (image 744, fin du mouvement du flash à l'essai 3)}{figure.caption.65}{}}
+\newlabel{fig:test-vitesse-auto@cref}{{[figure][2][5]5.2}{[1][20][]21}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.3}{\ignorespaces Résultats du test de vitesse de rotation en mode automatique}}{21}{table.caption.66}\protected@file@percent }
+\newlabel{tab:test-vitesse-auto}{{5.3}{21}{Résultats du test de vitesse de rotation en mode automatique}{table.caption.66}{}}
+\newlabel{tab:test-vitesse-auto@cref}{{[table][3][5]5.3}{[1][21][]21}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.4}Test 4. Délai de réaction}{21}{subsubsection.5.1.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{But}{21}{paragraph*.67}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Procédure}{22}{paragraph*.68}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.3}{\ignorespaces Images de l'essai 2 du test de délai de réaction, de l'appui sur le bouton au mouvement du servomoteur}}{22}{figure.caption.69}\protected@file@percent }
+\newlabel{fig:test-reaction}{{5.3}{22}{Images de l'essai 2 du test de délai de réaction, de l'appui sur le bouton au mouvement du servomoteur}{figure.caption.69}{}}
+\newlabel{fig:test-reaction@cref}{{[figure][3][5]5.3}{[1][22][]22}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.4}{\ignorespaces Résultats du test de délai de réaction}}{23}{table.caption.70}\protected@file@percent }
+\newlabel{tab:test-reaction}{{5.4}{23}{Résultats du test de délai de réaction}{table.caption.70}{}}
+\newlabel{tab:test-reaction@cref}{{[table][4][5]5.4}{[1][22][]23}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Analyse des résultats en fonction des spécifications fonctionnelles}{23}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:analyse}{{5.2}{23}{Analyse des résultats en fonction des spécifications fonctionnelles}{subsection.5.2}{}}
+\newlabel{sec:analyse@cref}{{[subsection][2][5]5.2}{[1][23][]23}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.5}{\ignorespaces Conformité des résultats aux spécifications}}{23}{table.caption.71}\protected@file@percent }
+\newlabel{tab:conformite}{{5.5}{23}{Conformité des résultats aux spécifications}{table.caption.71}{}}
+\newlabel{tab:conformite@cref}{{[table][5][5]5.5}{[1][23][]23}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Précision (S1)}{23}{paragraph*.72}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Vitesse de rotation (S2)}{23}{paragraph*.73}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Délai de réaction (S3)}{24}{paragraph*.74}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Angles prédéfinis et modes (S4 et S5)}{24}{paragraph*.75}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Compatibilité TTL (B4)}{24}{paragraph*.76}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Défauts du prototype}{24}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:defauts}{{5.3}{24}{Défauts du prototype}{subsection.5.3}{}}
+\newlabel{sec:defauts@cref}{{[subsection][3][5]5.3}{[1][24][]24}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Développement durable}{25}{section.6}\protected@file@percent }
+\newlabel{sec:durable}{{6}{25}{Développement durable}{section.6}{}}
+\newlabel{sec:durable@cref}{{[section][6][]6}{[1][25][]25}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Analyse de l'impact du projet sur la société et l'environnement}{25}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:impact}{{6.1}{25}{Analyse de l'impact du projet sur la société et l'environnement}{subsection.6.1}{}}
+\newlabel{sec:impact@cref}{{[subsection][1][6]6.1}{[1][25][]25}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Impact environnemental}{25}{paragraph*.77}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Impact social}{25}{paragraph*.78}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{26}{section.7}\protected@file@percent }
+\newlabel{sec:conclusion}{{7}{26}{Conclusion}{section.7}{}}
+\newlabel{sec:conclusion@cref}{{[section][7][]7}{[1][26][]26}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Évaluation des limites et des incertitudes}{26}{subsection.7.1}\protected@file@percent }
+\newlabel{sec:incertitudes}{{7.1}{26}{Évaluation des limites et des incertitudes}{subsection.7.1}{}}
+\newlabel{sec:incertitudes@cref}{{[subsection][1][7]7.1}{[1][26][]26}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Sources d'incertitude}}{26}{table.caption.79}\protected@file@percent }
+\newlabel{tab:incertitudes}{{7.1}{26}{Sources d'incertitude}{table.caption.79}{}}
+\newlabel{tab:incertitudes@cref}{{[table][1][7]7.1}{[1][26][]26}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Proposition de travaux subséquents}{26}{subsection.7.2}\protected@file@percent }
+\newlabel{sec:travaux-futurs}{{7.2}{26}{Proposition de travaux subséquents}{subsection.7.2}{}}
+\newlabel{sec:travaux-futurs@cref}{{[subsection][2][7]7.2}{[1][26][]26}{}{}{}}
 \abx@aux@cite{0}{mpu6050}
 \abx@aux@segm{0}{0}{mpu6050}
 \abx@aux@cite{0}{ds3218}
@@ -268,56 +290,59 @@
 \abx@aux@segm{0}{0}{esp32}
 \abx@aux@cite{0}{simulinkesp32}
 \abx@aux@segm{0}{0}{simulinkesp32}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Apprentissage continu}{25}{section.8}\protected@file@percent }
-\newlabel{sec:apprentissage}{{8}{25}{Apprentissage continu}{section.8}{}}
-\newlabel{sec:apprentissage@cref}{{[section][8][]8}{[1][25][]25}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Identification des connaissances manquantes en début de projet}{25}{subsection.8.1}\protected@file@percent }
-\newlabel{sec:connaissances}{{8.1}{25}{Identification des connaissances manquantes en début de projet}{subsection.8.1}{}}
-\newlabel{sec:connaissances@cref}{{[subsection][1][8]8.1}{[1][25][]25}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Matériel utilisé pour combler les connaissances manquantes}{25}{subsection.8.2}\protected@file@percent }
-\newlabel{sec:ressources}{{8.2}{25}{Matériel utilisé pour combler les connaissances manquantes}{subsection.8.2}{}}
-\newlabel{sec:ressources@cref}{{[subsection][2][8]8.2}{[1][25][]25}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Utilité de l'apprentissage continu dans la carrière d'un ingénieur}{25}{subsection.8.3}\protected@file@percent }
-\newlabel{sec:utilite}{{8.3}{25}{Utilité de l'apprentissage continu dans la carrière d'un ingénieur}{subsection.8.3}{}}
-\newlabel{sec:utilite@cref}{{[subsection][3][8]8.3}{[1][25][]25}{}{}{}}
-\@writefile{toc}{\contentsline {section}{Références}{26}{subsection.8.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Apprentissage continu}{27}{section.8}\protected@file@percent }
+\newlabel{sec:apprentissage}{{8}{27}{Apprentissage continu}{section.8}{}}
+\newlabel{sec:apprentissage@cref}{{[section][8][]8}{[1][27][]27}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Identification des connaissances manquantes en début de projet}{27}{subsection.8.1}\protected@file@percent }
+\newlabel{sec:connaissances}{{8.1}{27}{Identification des connaissances manquantes en début de projet}{subsection.8.1}{}}
+\newlabel{sec:connaissances@cref}{{[subsection][1][8]8.1}{[1][27][]27}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Matériel utilisé pour combler les connaissances manquantes}{27}{subsection.8.2}\protected@file@percent }
+\newlabel{sec:ressources}{{8.2}{27}{Matériel utilisé pour combler les connaissances manquantes}{subsection.8.2}{}}
+\newlabel{sec:ressources@cref}{{[subsection][2][8]8.2}{[1][27][]27}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Utilité de l'apprentissage continu dans la carrière d'un ingénieur}{27}{subsection.8.3}\protected@file@percent }
+\newlabel{sec:utilite}{{8.3}{27}{Utilité de l'apprentissage continu dans la carrière d'un ingénieur}{subsection.8.3}{}}
+\newlabel{sec:utilite@cref}{{[subsection][3][8]8.3}{[1][27][]27}{}{}{}}
+\@writefile{toc}{\contentsline {section}{Références}{28}{subsection.8.3}\protected@file@percent }
 \@writefile{toc}{\tocSeparateur {Annexes}}
 \abx@aux@cite{0}{esp32}
 \abx@aux@segm{0}{0}{esp32}
 \abx@aux@cite{0}{mpu6050}
 \abx@aux@segm{0}{0}{mpu6050}
-\abx@aux@cite{0}{ssd1306}
-\abx@aux@segm{0}{0}{ssd1306}
+\abx@aux@cite{0}{wayintopoled}
+\abx@aux@segm{0}{0}{wayintopoled}
 \abx@aux@cite{0}{ds3218}
 \abx@aux@segm{0}{0}{ds3218}
 \abx@aux@cite{0}{jjcfcn3a}
 \abx@aux@segm{0}{0}{jjcfcn3a}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Matériel et caractéristiques des composants}{27}{section.A}\protected@file@percent }
-\newlabel{ann:materiel}{{A}{27}{Matériel et caractéristiques des composants}{section.A}{}}
-\newlabel{ann:materiel@cref}{{[appendix][1][]A}{[1][27][]27}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {A.1}{\ignorespaces Liste du matériel et caractéristiques principales}}{27}{table.caption.76}\protected@file@percent }
-\newlabel{tab:materiel}{{A.1}{27}{Liste du matériel et caractéristiques principales}{table.caption.76}{}}
-\newlabel{tab:materiel@cref}{{[table][1][1]A.1}{[1][27][]27}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {B}Modèle Simulink et code}{28}{section.B}\protected@file@percent }
-\newlabel{ann:code}{{B}{28}{Modèle Simulink et code}{section.B}{}}
-\newlabel{ann:code@cref}{{[appendix][2][]B}{[1][28][]28}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {B.1}{\ignorespaces Sous-systèmes du modèle Simulink}}{28}{figure.caption.77}\protected@file@percent }
-\newlabel{fig:simulink-sous-systemes}{{B.1}{28}{Sous-systèmes du modèle Simulink}{figure.caption.77}{}}
-\newlabel{fig:simulink-sous-systemes@cref}{{[figure][1][2]B.1}{[1][28][]28}{}{}{}}
-\pgfsyspdfmark {pgfid39}{4661699}{46343628}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Matériel et caractéristiques des composants}{29}{section.A}\protected@file@percent }
+\newlabel{ann:materiel}{{A}{29}{Matériel et caractéristiques des composants}{section.A}{}}
+\newlabel{ann:materiel@cref}{{[appendix][1][]A}{[1][29][]29}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A.1}{\ignorespaces Liste du matériel et caractéristiques principales}}{29}{table.caption.80}\protected@file@percent }
+\newlabel{tab:materiel}{{A.1}{29}{Liste du matériel et caractéristiques principales}{table.caption.80}{}}
+\newlabel{tab:materiel@cref}{{[table][1][1]A.1}{[1][29][]29}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Modèle Simulink et code}{30}{section.B}\protected@file@percent }
+\newlabel{ann:code}{{B}{30}{Modèle Simulink et code}{section.B}{}}
+\newlabel{ann:code@cref}{{[appendix][2][]B}{[1][30][]30}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {B.1}{\ignorespaces Sous-systèmes du modèle Simulink}}{30}{figure.caption.81}\protected@file@percent }
+\newlabel{fig:simulink-sous-systemes}{{B.1}{30}{Sous-systèmes du modèle Simulink}{figure.caption.81}{}}
+\newlabel{fig:simulink-sous-systemes@cref}{{[figure][1][2]B.1}{[1][30][]30}{}{}{}}
+\pgfsyspdfmark {pgfid42}{4661699}{46343628}
 \ttl@finishall
-\newlabel{LastPage}{{B}{29}{Modèle Simulink et code}{page.29}{}}
-\gdef\lastpage@lastpage{29}
-\gdef\lastpage@lastpageHy{29}
-\abx@aux@read@bbl@mdfivesum{E1330D64287B73102CF8FB9FF8F0DB19}
+\newlabel{LastPage}{{B}{31}{Modèle Simulink et code}{page.31}{}}
+\gdef\lastpage@lastpage{31}
+\gdef\lastpage@lastpageHy{31}
+\abx@aux@read@bbl@mdfivesum{5A844FE56203A5EB345573FDCC194A88}
 \abx@aux@defaultrefcontext{0}{jjcfcn3a}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{sonyhvlf28rm}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{canonoce4a}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{godoxv1}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{mpu6050}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{an3461}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{esp32}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{esp32c3}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{simulinkesp32}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{ele3312}{none/global//global/global/global}
+\abx@aux@defaultrefcontext{0}{phs1101}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{ds3218}{none/global//global/global/global}
-\abx@aux@defaultrefcontext{0}{ssd1306}{none/global//global/global/global}
-\gdef \@abspage@last{33}
+\abx@aux@defaultrefcontext{0}{wayintopoled}{none/global//global/global/global}
+\gdef \@abspage@last{35}

@@ -176,6 +176,40 @@
       \field{version}{3.4}
       \field{year}{2013}
     \endentry
+    \entry{an3461}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=d08b7e5225584fe59d1a1477c5cae72d}{%
+           family={Pedley},
+           familyi={P\bibinitperiod},
+           given={Mark},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Freescale Semiconductor}%
+      }
+      \strng{namehash}{d08b7e5225584fe59d1a1477c5cae72d}
+      \strng{fullhash}{d08b7e5225584fe59d1a1477c5cae72d}
+      \strng{fullhashraw}{d08b7e5225584fe59d1a1477c5cae72d}
+      \strng{bibnamehash}{d08b7e5225584fe59d1a1477c5cae72d}
+      \strng{authorbibnamehash}{d08b7e5225584fe59d1a1477c5cae72d}
+      \strng{authornamehash}{d08b7e5225584fe59d1a1477c5cae72d}
+      \strng{authorfullhash}{d08b7e5225584fe59d1a1477c5cae72d}
+      \strng{authorfullhashraw}{d08b7e5225584fe59d1a1477c5cae72d}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Rév. 6}
+      \field{number}{AN3461}
+      \field{title}{{Tilt Sensing Using a Three-Axis Accelerometer}}
+      \field{year}{2013}
+      \verb{urlraw}
+      \verb https://www.nxp.com/docs/en/application-note/AN3461.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.nxp.com/docs/en/application-note/AN3461.pdf
+      \endverb
+    \endentry
     \entry{esp32}{manual}{}{}
       \name{author}{1}{}{%
         {{hash=66589871a3c3f27bcbf3891133af42b1}{%
@@ -277,6 +311,52 @@
       \verb https://www.mathworks.com/help/simulink/supportpkg/arduino_ug/
       \endverb
     \endentry
+    \entry{ele3312}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=7622da03731c893d44e5d9da3d5fc3d0}{%
+           family={{Polytechnique Montréal}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{fullhash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{fullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{bibnamehash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{authorbibnamehash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{authornamehash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{authorfullhash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{authorfullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Notes de cours}
+      \field{note}{Communication I2C}
+      \field{title}{{ELE3312 -- Microcontrôleurs et applications}}
+    \endentry
+    \entry{phs1101}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=7622da03731c893d44e5d9da3d5fc3d0}{%
+           family={{Polytechnique Montréal}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{fullhash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{fullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{bibnamehash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{authorbibnamehash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{authornamehash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{authorfullhash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{authorfullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
+      \field{extraname}{2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Notes de cours}
+      \field{note}{Moment d'une force et moment d'inertie}
+      \field{title}{{PHS1101 -- Mécanique pour ingénieurs}}
+    \endentry
     \entry{ds3218}{manual}{}{}
       \name{author}{1}{}{%
         {{hash=fd8bf80f1fba8482500ec1071210fb00}{%
@@ -301,37 +381,34 @@
       \field{note}{Fiche technique du fabricant}
       \field{title}{{DS3218 Digital Servo -- Specifications}}
     \endentry
-    \entry{ssd1306}{manual}{}{}
+    \entry{wayintopoled}{online}{}{}
       \name{author}{1}{}{%
-        {{hash=947e51767658a63dc42d08a42deaa23b}{%
-           family={{Solomon Systech}},
-           familyi={S\bibinitperiod}}}%
+        {{hash=095525d93e5c5f12cc95700663bfb4b0}{%
+           family={{WayinTop}},
+           familyi={W\bibinitperiod}}}%
       }
       \list{organization}{1}{%
-        {Solomon Systech Limited}%
+        {Amazon}%
       }
-      \strng{namehash}{947e51767658a63dc42d08a42deaa23b}
-      \strng{fullhash}{947e51767658a63dc42d08a42deaa23b}
-      \strng{fullhashraw}{947e51767658a63dc42d08a42deaa23b}
-      \strng{bibnamehash}{947e51767658a63dc42d08a42deaa23b}
-      \strng{authorbibnamehash}{947e51767658a63dc42d08a42deaa23b}
-      \strng{authornamehash}{947e51767658a63dc42d08a42deaa23b}
-      \strng{authorfullhash}{947e51767658a63dc42d08a42deaa23b}
-      \strng{authorfullhashraw}{947e51767658a63dc42d08a42deaa23b}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \strng{namehash}{095525d93e5c5f12cc95700663bfb4b0}
+      \strng{fullhash}{095525d93e5c5f12cc95700663bfb4b0}
+      \strng{fullhashraw}{095525d93e5c5f12cc95700663bfb4b0}
+      \strng{bibnamehash}{095525d93e5c5f12cc95700663bfb4b0}
+      \strng{authorbibnamehash}{095525d93e5c5f12cc95700663bfb4b0}
+      \strng{authornamehash}{095525d93e5c5f12cc95700663bfb4b0}
+      \strng{authorfullhash}{095525d93e5c5f12cc95700663bfb4b0}
+      \strng{authorfullhashraw}{095525d93e5c5f12cc95700663bfb4b0}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{title}{{SSD1306 -- 128 x 64 Dot Matrix OLED/PLED Segment/Common Driver with Controller}}
-      \field{urlday}{15}
-      \field{urlmonth}{9}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
+      \field{note}{ASIN B085NHJYBV}
+      \field{title}{{Lot de 3 modules d'affichage OLED 0,91" I2C 128 x 32, 3,3 V à 5 V (FC\#WYTP61-BL-3)}}
       \verb{urlraw}
-      \verb https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf
+      \verb https://www.amazon.ca/dp/B085NHJYBV
       \endverb
       \verb{url}
-      \verb https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf
+      \verb https://www.amazon.ca/dp/B085NHJYBV
       \endverb
     \endentry
   \enddatalist

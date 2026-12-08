@@ -2379,20 +2379,24 @@
     <bcf:citekey order="9" intorder="1">canonoce4a</bcf:citekey>
     <bcf:citekey order="10" intorder="1">godoxv1</bcf:citekey>
     <bcf:citekey order="11" intorder="1">mpu6050</bcf:citekey>
-    <bcf:citekey order="12" intorder="1">esp32</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">esp32c3</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">simulinkesp32</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">jjcfcn3a</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">esp32</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">mpu6050</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">ds3218</bcf:citekey>
-    <bcf:citekey order="21" intorder="1">esp32</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">simulinkesp32</bcf:citekey>
-    <bcf:citekey order="33" intorder="1">esp32</bcf:citekey>
-    <bcf:citekey order="34" intorder="1">mpu6050</bcf:citekey>
-    <bcf:citekey order="35" intorder="1">ssd1306</bcf:citekey>
-    <bcf:citekey order="36" intorder="1">ds3218</bcf:citekey>
-    <bcf:citekey order="37" intorder="1">jjcfcn3a</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">an3461</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">esp32</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">esp32c3</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">simulinkesp32</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">jjcfcn3a</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">ele3312</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">esp32</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">ele3312</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">phs1101</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">mpu6050</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">ds3218</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">esp32</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">simulinkesp32</bcf:citekey>
+    <bcf:citekey order="39" intorder="1">esp32</bcf:citekey>
+    <bcf:citekey order="40" intorder="1">mpu6050</bcf:citekey>
+    <bcf:citekey order="41" intorder="1">wayintopoled</bcf:citekey>
+    <bcf:citekey order="42" intorder="1">ds3218</bcf:citekey>
+    <bcf:citekey order="43" intorder="1">jjcfcn3a</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

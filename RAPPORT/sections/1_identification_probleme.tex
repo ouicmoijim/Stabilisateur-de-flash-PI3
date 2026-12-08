@@ -1,4 +1,5 @@
 % !TeX root = ../main.tex
+% !TeX spellcheck = fr_FR
 % =====================================================================
 %  1 — IDENTIFICATION DU PROBLÈME
 % =====================================================================
@@ -108,11 +109,17 @@ réducteur, un capteur de position et un circuit d'asservissement. On ne lui
 impose pas une tension, mais une position\,: il reçoit un signal de
 modulation pour l'angle à atteindre. Le circuit interne
 compare cette consigne à la position mesurée et corrige l'écart. 
-Dans notre contexe, l'angle donné en commande est\,:
+Dans notre contexte, l'angle donné en commande en mode automatique est
 \begin{equation}
   \theta_k = \theta_d - \theta_c + 90\si{\degree},
   \label{eq:servo}
 \end{equation}
+où \(\theta_d\) est l'angle désiré et \(\theta_c\) l'angle de la caméra. Le
+terme de \ang{90} vient du décalage entre les deux repères. Un angle désiré
+de \ang{0} correspond au flash centré, alors que cette position centrale
+correspond en réalité à la commande de \ang{90} du servomoteur. En mode
+manuel, le terme \(\theta_c\) est retiré, puisque l'angle désiré est déjà
+exprimé par rapport à la caméra.
 Le servomoteur utilisé dans le prototype, le DS3218, est commandé par MLI (modulation de largeur d'impulsion, ou \textit{PWM} en anglais) et offre une course de \ang{270}. Pour plus d'information sur les caractéristiques de ce composant, voir l'\cref{ann:materiel}.
 
 \paragraph{Mesure d'inclinaison avec un accéléromètre}
@@ -132,6 +139,30 @@ se transfère graduellement vers l'axe perpendiculaire. La part de la gravité
 mesurée par chacun des deux axes perpendiculaires à l'axe de rotation suffit
 donc à déterminer l'inclinaison de la caméra. Dans le prototype, ce sont les
 axes Y et Z du capteur qui sont lus.
+
+Soit \(\theta\) l'angle de rotation de la caméra autour de son axe optique et
+\(g\) l'accélération gravitationnelle. Au repos, les accélérations mesurées
+sur les axes Y et Z valent
+\begin{equation}
+  a_y = g \sin\theta \qquad \text{et} \qquad a_z = g \cos\theta .
+  \label{eq:composantes-gravite}
+\end{equation}
+Le rapport de ces deux composantes élimine \(g\) et donne
+\(\tan\theta = a_y / a_z\). L'angle s'obtient alors avec la fonction
+\(\operatorname{atan2}\), puis est converti en degrés~\cite{an3461}.
+\begin{equation}
+  \theta = \operatorname{atan2}\left(a_y,\, a_z\right) \cdot \frac{180}{\pi}
+  \label{eq:angle-camera}
+\end{equation}
+Contrairement à une simple arctangente, \(\operatorname{atan2}\) tient
+compte du signe des deux composantes. Elle donne un angle entre \ang{-180}
+et \ang{180}, ce qui permet de distinguer, par exemple, le format portrait
+vers la gauche du format portrait vers la droite. Puisque la gravité pointe
+toujours vers le sol, le capteur connaît en tout temps l'orientation absolue
+de la caméra. Aucun étalonnage ni aucune mise à zéro n'est donc nécessaire
+au démarrage. En contrepartie, toute autre accélération, comme un mouvement
+brusque de l'utilisateur, s'ajoute à la gravité et fausse momentanément la
+mesure.
 
 Le MPU-6050, monté sur le module GY-521, combine un accéléromètre et un
 gyroscope à trois axes et communique par bus I²C. Cette méthode a toutefois

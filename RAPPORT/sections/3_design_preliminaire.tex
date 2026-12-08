@@ -1,4 +1,5 @@
 % !TeX root = ../main.tex
+% !TeX spellcheck = fr_FR
 % =====================================================================
 %  3 — DESIGN PRÉLIMINAIRE
 % =====================================================================
@@ -122,7 +123,8 @@ fonction et la raison principale de ce choix.
         servomoteur, ce qui redémarrait l'ESP32. Des diodes et des
         condensateurs ont d'abord été ajoutés près de l'ESP32. Les sources ont
         finalement été séparées, l'ESP32 est donc alimenté par la pile 9 V et un
-        convertisseur \qty{5}{\volt}, avec une masse commune
+        module d'alimentation ELEGOO Power MB V2 qui abaisse la tension à
+        \qty{5}{\volt}, avec une masse commune
         (\cref{sec:iterations}). Cette méthode est la plus sûre, mais elle reste très encombrante et lourde. \\
     Commande         & Bloc servomoteur Simulink
       & Le bloc reçoit directement un angle, ce qui simplifie la commande. Le
@@ -143,15 +145,21 @@ fonction et la raison principale de ce choix.
 %l'angle, afficher, transporter les signaux, asservissement.}
 	
 Les choix de la \cref{sec:alternatives} mènent à une architecture divisée en
-deux parties. La première est un module fixé sur la caméra. Il regroupe
+deux parties. La première est un module fixé sous la caméra. Il regroupe
 l'ESP32, le capteur GY-521, les trois boutons, l'écran OLED et
 l'alimentation. L'ESP32 est au centre de ce module. Il lit l'angle de la
 caméra et les commandes de l'utilisateur, calcule l'angle à envoyer au
 servomoteur et met l'affichage à jour. La seconde partie est le servomoteur,
 placé entre la caméra et le flash, qui fait pivoter le flash. Le signal de
 déclenchement ne passe pas par l'ESP32. Il va directement de la caméra au
-flash par le câble TTL. La \cref{fig:schema-bloc} présente ces modules et les
-liens entre eux. Les paragraphes qui suivent décrivent le rôle et les
+flash par le câble TTL. 
+
+Cette configuration à été choisis pour bien répartir le poid. Il est préférable de déplacer le centre de masse le plus possible vers le centre de la caméra, donc il est préférable de maximiser les composants qui sont au bas de la caméra. Le poid du haut de la caméra est déjà grand en considérant le flash ainsi que les composants qui sont obligés d'être au dessus. Tous les composants du module fixé sous
+la caméra sont donc regroupés dans un boîtier modélisé et imprimé à cet effet
+(\cref{fig:impression-boitier}). Ce boîtier est fixé à la caméra par une vis
+1/4" insérée dans le trou pour trépied.
+
+La \cref{fig:schema-bloc} présente ces modules très brièvement. Les paragraphes qui suivent décrivent le rôle et les
 interfaces de chacun.
 
 \begin{figure}[H]
@@ -189,12 +197,65 @@ interfaces de chacun.
   \label{fig:schema-bloc}
 \end{figure}
 
-\paragraph{Lecture des paramètres} \dots
+\paragraph{Lecture des paramètres} Ce module est composé de trois boutons.
+Le premier fait alterner le système entre le mode automatique et le mode
+manuel. Les deux autres augmentent ou diminuent l'angle désiré par pas de
+\ang{45}, parmi les cinq angles prédéfinis de \ang{-90} à \ang{90}. Un appui
+au delà de ces limites n'a aucun effet. Les boutons sont branchés sur des
+entrées numériques de l'ESP32 avec la résistance de rappel interne, de sorte
+qu'un bouton relâché donne 1 et un bouton enfoncé donne 0. Ce module fournit l'angle désiré et le mode au reste du système.
 
-\paragraph{Lecture de l'angle} \dots
+\paragraph{Lecture de l'angle} L'angle de la caméra est mesuré avec
+l'accéléromètre du GY-521, relié à l'ESP32. Comme ce capteur se fie à la
+gravité, il connaît en tout temps la direction du sol. L'angle de la caméra
+par rapport à l'horizontale est donc connu dès la mise en marche, peu
+importe comment la caméra est tenue, sans étalonnage ni mise à zéro.
+L'ESP32 lit les accélérations selon les deux axes perpendiculaires à l'axe
+optique de la caméra, puis en déduit l'angle avec
+l'\cref{eq:angle-camera}. Comme la mesure repose sur la gravité, elle
+est faussée lorsque l'utilisateur accélère brusquement la caméra. Ces
+perturbations sont atténuées plus loin par un filtre (voir le paragraphe
+sur l'asservissement). Le gyroscope du GY-521 n'est pas utilisé. Les
+données du capteur sont transmises à l'ESP32 par le bus
+I\textsuperscript{2}C~\cite{ele3312}.
 
-\paragraph{Affichage} \dots
+\paragraph{Affichage} L'écran est un module OLED WayinTop de 0,91" et de
+\num{128} × \num{32} pixels, relié par I\textsuperscript{2}C. Simulink
+n'offre aucun bloc pour commander ce type d'écran. Un programme a donc
+d'abord été écrit et testé dans Arduino IDE, à l'aide des bibliothèques
+d'affichage OLED d'Adafruit, puis intégré au modèle Simulink. Le modèle peut
+ainsi appeler ce programme comme n'importe quel autre bloc. Ce bloc reçoit
+le mode, l'angle désiré et l'erreur. L'écran affiche en grand la lettre A ou
+M selon le mode, puis l'angle désiré et l'erreur en degrés.
 
-\paragraph{Transport des signaux} \dots
+\paragraph{Transport des signaux} Le déclenchement du flash et la
+communication i-TTL ne passent pas par l'ESP32. Ils sont transportés
+directement de la caméra au flash par le câble JJC FC-N3A, un câble passif
+qui conserve toutes les fonctions du flash, dont le réglage automatique de
+la puissance. Une extrémité du câble s'insère dans la griffe de la caméra,
+alors que le flash se fixe sur l'autre, du côté du servomoteur. Cette
+séparation rend la prise de vue indépendante du reste du système. Même si
+l'ESP32 redémarre ou si les piles sont vides, le flash continue de se
+déclencher normalement, mais il ne pivote plus.
 
-\paragraph{Asservissement} \dots
+\paragraph{Alimentation} Le système utilise deux sources séparées. La pile
+de \qty{9}{\volt} est reliée à un module d'alimentation ELEGOO Power MB V2,
+qui abaisse la tension à \qty{5}{\volt} pour alimenter l'ESP32 et les
+modules qui y sont branchés. Le bouton POWER de ce module sert aussi de
+bouton de mise en marche du système. Les quatre piles AA alimentent
+directement et seulement le servomoteur. Les deux sources partagent une masse commune.
+
+\paragraph{Asservissement} Ce module calcule la commande et l'envoie au
+servomoteur. En mode automatique, l'angle de la caméra est soustrait de
+l'angle désiré, ce qui donne l'angle que le flash doit avoir par rapport à
+la caméra pour garder l'angle désiré par rapport à l'horizontale. En mode
+manuel, l'angle désiré est utilisé tel quel, puisqu'il est déjà exprimé par
+rapport à la caméra. Le mode choisi détermine lequel de ces deux calculs est
+utilisé. En mode automatique seulement, la correction calculée à partir de
+l'angle de la caméra passe ensuite par un filtre anti-nervosité. Ce filtre
+garde le flash immobile lorsque la caméra ne bouge presque pas et évite les
+mouvements brusques. L'angle obtenu est enfin converti en commande à l'aide
+de la calibration présentée à la \cref{sec:modelisation}, puis envoyé au
+servomoteur. Le système fonctionne en boucle ouverte. Il se fie à
+l'asservissement de position interne du servomoteur, qui ne renvoie pas son
+angle à l'ESP32.

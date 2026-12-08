@@ -804,10 +804,6 @@ INPUT ./figures/logos/logo_poly.pdf
 INPUT ./figures/logos/logo_poly.pdf
 INPUT ./figures/logos/logo_poly.pdf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter-Roman-tlf-t1.tfm
-INPUT /usr/share/texlive/texmf-dist/tex/latex/xcharter/TS1XCharter-TLF.fd
-INPUT /usr/share/texlive/texmf-dist/tex/latex/xcharter/TS1XCharter-TLF.fd
-INPUT /usr/share/texlive/texmf-dist/tex/latex/xcharter/TS1XCharter-TLF.fd
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter1-Roman-ts1.tfm
 INPUT ./figures/logos/logo_poly.pdf
 INPUT ./figures/logos/logo_poly.pdf
 INPUT ./figures/logos/logo_poly.pdf
@@ -822,9 +818,11 @@ INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/xcharter/zchmia.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharterMathRM.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/txmiaSTbb.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/txmiaX.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/xcharter/XCharter1-Roman-ts1.vf
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter1-Roman-ts1--base.tfm
-INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/xcharter/xch1_co4ru4.enc
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter-Roman-tlf-t1.tfm
+INPUT /usr/share/texlive/texmf-dist/tex/latex/xcharter/TS1XCharter-TLF.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/xcharter/TS1XCharter-TLF.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/xcharter/TS1XCharter-TLF.fd
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter1-Roman-ts1.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter1-Bold-ts1.tfm
 INPUT ./sections/2_specifications.tex
 INPUT ./sections/2_specifications.tex
@@ -834,6 +832,11 @@ INPUT sections/2_specifications.tex
 INPUT ./figures/logos/logo_poly.pdf
 INPUT ./figures/logos/logo_poly.pdf
 INPUT ./figures/logos/logo_poly.pdf
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/newtx/ntxexx.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/newtx/txexs.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/xcharter/XCharter1-Roman-ts1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter1-Roman-ts1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/xcharter/xch1_co4ru4.enc
 INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/xcharter/XCharter1-Bold-ts1.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter1-Bold-ts1--base.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/xcharter/xch1_z3wvjz.enc
@@ -886,6 +889,11 @@ INPUT ./figures/logos/logo_poly.pdf
 INPUT ./figures/logos/logo_poly.pdf
 INPUT ./figures/logos/logo_poly.pdf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/adobe/sourcesans/SourceSans3-Regular-tlf-t1.tfm
+INPUT ./figures/logos/logo_poly.pdf
+INPUT ./figures/logos/logo_poly.pdf
+INPUT ./figures/logos/logo_poly.pdf
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/adobe/sourcesans/SourceSans3-Regular-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/adobe/sourcesans/SourceSans3-Regular-tlf-t1--base.tfm
 INPUT ./sections/4_design_detaille.tex
 INPUT ./sections/4_design_detaille.tex
 INPUT ./sections/4_design_detaille.tex
@@ -894,8 +902,6 @@ INPUT sections/4_design_detaille.tex
 INPUT ./figures/logos/logo_poly.pdf
 INPUT ./figures/logos/logo_poly.pdf
 INPUT ./figures/logos/logo_poly.pdf
-INPUT /usr/share/texlive/texmf-dist/fonts/vf/adobe/sourcesans/SourceSans3-Regular-tlf-t1.vf
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/adobe/sourcesans/SourceSans3-Regular-tlf-t1--base.tfm
 INPUT /usr/share/texlive/texmf-dist/tex/latex/inconsolata/t1zi4.fd
 INPUT /usr/share/texlive/texmf-dist/tex/latex/inconsolata/t1zi4.fd
 INPUT /usr/share/texlive/texmf-dist/tex/latex/inconsolata/t1zi4.fd
@@ -911,8 +917,9 @@ INPUT ./figures/logos/logo_poly.pdf
 INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/xcharter/XCharter-Roman-tlf-sc-t1.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter-Roman-tlf-sc-t1--base.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/xcharter/xch_yelf2i.enc
-INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/xcharter/XCharter-Roman-tlf-ot1G.vf
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter-Roman-tlf-ot1.tfm
+INPUT ./figures/logos/logo_poly.pdf
+INPUT ./figures/logos/logo_poly.pdf
+INPUT ./figures/logos/logo_poly.pdf
 INPUT ./sections/5_validation.tex
 INPUT ./sections/5_validation.tex
 INPUT ./sections/5_validation.tex
@@ -1032,6 +1039,7 @@ INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/xcharter/XCharter-Roman-tlf-
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter-Roman-tlf-sc-t1--base.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/xcharter/XCharter-Italic-tlf-t1.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter-Italic-tlf-t1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter1-Roman-ts1.tfm
 INPUT ./annexes/B_code.tex
 INPUT ./annexes/B_code.tex
 INPUT ./annexes/B_code.tex
@@ -1040,6 +1048,8 @@ INPUT annexes/B_code.tex
 INPUT ./figures/logos/logo_poly.pdf
 INPUT ./figures/logos/logo_poly.pdf
 INPUT ./figures/logos/logo_poly.pdf
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/xcharter/XCharter1-Roman-ts1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/xcharter/XCharter1-Roman-ts1--base.tfm
 INPUT ./pages/quatrieme.tex
 INPUT ./pages/quatrieme.tex
 INPUT ./pages/quatrieme.tex
@@ -1071,5 +1081,6 @@ INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/xcharter/XCharter-Bold.pf
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/xcharter/XCharter-Italic.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/xcharter/XCharter-Roman.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/xcharter/XCharterMathMI.pfb
+INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexs.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txsys.pfb

@@ -1,4 +1,5 @@
 % !TeX root = ../main.tex
+% !TeX spellcheck = fr_FR
 % =====================================================================
 %  4 — DESIGN DÉTAILLÉ
 % =====================================================================
@@ -28,7 +29,7 @@ fonction de la commande envoyée.}
 \guide{Schémas de chaque module (capteur I\textsuperscript{2}C, écran OLED
 I\textsuperscript{2}C, boutons avec pull-up, servomoteur, alimentation),
 brochage de l'ESP32, pseudocodes de chaque module (dont la mesure de l'angle
-à partir de l'accéléromètre et l'initialisation avec angle zéro), calcul du
+à partir de l'accéléromètre), calcul du
 couple requis pour le servomoteur, tension requise.}
 
 \paragraph{Schémas des modules} \dots
@@ -53,9 +54,9 @@ couple requis pour le servomoteur, tension requise.}
     GPIO18 & SCL (bus I\textsuperscript{2}C 2) & Écran OLED \\
     GPIO13 & Sortie MLI                 & Commande du servomoteur \\
     GPIO25 & Entrée numérique (pull-up) & Bouton « angle moins » \\
-    GPIO26 & Entrée numérique (pull-up) & Bouton « angle plus » \\
-    GPIO27 & Entrée numérique (pull-up) & Bouton « mode » \\
-    5V et GND & Alimentation et masse  & Convertisseur \qty{5}{\volt}, masse commune avec les piles AA \\
+    GPIO26 & Entrée numérique (pull-up) & Bouton « mode » \\
+    GPIO27 & Entrée numérique (pull-up) & Bouton « angle plus » \\
+    5V et GND & Alimentation et masse  & Module ELEGOO Power MB V2 (\qty{5}{\volt}), masse commune avec les piles AA \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -63,18 +64,12 @@ couple requis pour le servomoteur, tension requise.}
 \paragraph{Pseudocodes} \dots
 
 \begin{algorithm}[H]
-  \caption{Initialisation et mesure de l'angle de la caméra}
+  \caption{Mesure de l'angle de la caméra}
   \label{alg:angle}
   \begin{algorithmic}[1]
-    \Procedure{Initialiser}{}
-      \State Mesurer l'angle de référence \(\theta_0\) \Comment{caméra tenue droite}
-    \EndProcedure
     \Function{LireAngle}{}
-      \State Lire les axes Y et Z de l'accéléromètre et calculer l'angle \(\theta\)
-      \State \(\theta_c \gets \theta - \theta_0\)
-      \If{la vitesse de variation de \(\theta_c\) est trop grande}
-        \State Rejeter la mesure \Comment{bogue du capteur}
-      \EndIf
+      \State Lire \(a_y\) et \(a_z\) sur le GY-521 \Comment{bus I\textsuperscript{2}C 1}
+      \State \(\theta_c \gets \operatorname{atan2}(a_y, a_z) \cdot 180/\pi\) \Comment{\cref{eq:angle-camera}}
       \State \Return \(\theta_c\)
     \EndFunction
   \end{algorithmic}
@@ -82,7 +77,8 @@ couple requis pour le servomoteur, tension requise.}
 
 \paragraph{Couple requis} Le couple nécessaire pour maintenir le flash de
 masse \(m\), dont le centre de masse se trouve à une distance \(d\) de l'axe
-du servomoteur, est
+du servomoteur, est donné par la définition du moment d'une
+force~\cite{phs1101}.
 \begin{equation}
   \tau = m\,g\,d .
   \label{eq:couple}
@@ -103,10 +99,41 @@ sur l'ESP32.}
 
 \paragraph{Assemblage sur plaque de prototypage} \dots
 
-\paragraph{Modèle 3D et intégration mécanique} \dots
+\paragraph{Modèle 3D et intégration mécanique} L'impression 3D n'est pas
+au cœur du projet, mais trois pièces ont dû être modélisées dans Autodesk
+Fusion 360, puis imprimées en PLA pour assembler le prototype. La première
+est le boîtier du module fixé sous la caméra (\cref{sec:architecture}),
+présenté à la \cref{fig:impression-boitier}. Une porte coulissante donne
+accès aux piles, et le couvercle s'enlève facilement, ce qui permet de
+modifier le circuit interne sans démonter le reste du boîtier. Le boîtier
+comporte aussi trois ouvertures. La première permet de voir l'écran et
+d'accéder aux boutons, la deuxième laisse accessible le bouton POWER du
+module d'alimentation, et la troisième fait passer les fils du
+servomoteur. Deux adaptateurs relient ensuite
+le servomoteur aux extrémités du câble TTL. Le premier fixe le corps du
+servomoteur à l'extrémité du câble insérée dans la griffe de la caméra
+(\cref{fig:impression-adaptateur-camera}). Le second relie le palonnier du
+servomoteur, soit la pièce qui tourne sur son axe, à l'extrémité du câble
+qui porte le flash (\cref{fig:impression-adaptateur-flash}). C'est donc ce
+second adaptateur qui fait pivoter le flash.
+
+\figurePoly[0.6\linewidth]{4_design_detaille/impression_boitier}
+  {Boîtier imprimé du module fixé sous la caméra}
+  {fig:impression-boitier}
+
+\figurePoly[0.6\linewidth]{4_design_detaille/impression_adaptateur_camera}
+  {Adaptateur entre le câble TTL fixé à la caméra et le servomoteur}
+  {fig:impression-adaptateur-camera}
+
+\figurePoly[0.6\linewidth]{4_design_detaille/impression_adaptateur_flash}
+  {Adaptateur entre le palonnier du servomoteur et le câble TTL qui porte le flash}
+  {fig:impression-adaptateur-flash}
+
+Le prototype final, une fois toutes les pièces assemblées sur la caméra, est
+présenté à la \cref{fig:prototype}.
 
 \figurePoly[0.8\linewidth]{4_design_detaille/prototype}
-  {Modèle 3D et prototype assemblé}
+  {Prototype final assemblé}
   {fig:prototype}
 
 \paragraph{Déploiement du modèle Simulink sur l'ESP32} \dots
@@ -131,7 +158,7 @@ La liste du matériel est présentée à l'\cref{ann:materiel}.
       & Courant trop élevé demandé par le servomoteur
       & Essais de condensateurs et d'une diode & \dots \\
     2 & \dots & \dots
-      & Alimentations séparées\,: ESP32 par pile 9 V et convertisseur 5 V,
+      & Alimentations séparées\,: ESP32 par pile 9 V et module ELEGOO Power MB V2 (5 V),
         servomoteur par piles AA, masse commune & \dots \\
     3 & \dots & \dots & Remplacement de l'écran par un plus petit & \dots \\
     \bottomrule
