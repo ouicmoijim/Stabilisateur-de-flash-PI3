@@ -17,7 +17,7 @@ if isempty(x1)
     x1 = u; x2 = u; yf = u; yh = u; yr = u; cnt = 0;
 end
 
-% 1) Médian 3 points : un choc d'un seul échantillon est ignoré
+% 1) Médian 3 points
 if median_on > 0
     m = max(min(u, x1), min(max(u, x1), x2));
 else
@@ -26,7 +26,7 @@ end
 x2 = x1;
 x1 = u;
 
-% 2) Passe-bas du 1er ordre (moyenne exponentielle)
+% 2) Passe-bas
 if tau > 0
     a = Te / (tau + Te);
 else
@@ -34,7 +34,7 @@ else
 end
 yf = yf + a * (m - yf);
 
-% 3) Angle mort avec maintien : la sortie reste figée tant que |yf - yh| <= delta
+% 3) Angle mort
 d = yf - yh;
 if abs(d) > delta
     yh  = yf;                      % grand mouvement : on suit sans retard
@@ -49,7 +49,7 @@ else
     cnt = 0;
 end
 
-% 4) Limiteur de vitesse : évite les à-coups qui font bouger le montage
+% 4) Limiteur de vitesse
 if v_max > 0
     pas = v_max * Te;
     yr  = yr + min(max(yh - yr, -pas), pas);

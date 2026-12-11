@@ -39,7 +39,7 @@ Sources : `SystemeControl.slx`, `init_flash.m`, `moduleLecteur/`, `moduleAffiche
 - Mode A : angle désiré − angle de la caméra (bloc Sum), puis filtre anti-nervosité. Mode M : angle désiré seul, sans filtre.
 - Bloc Switch selon le mode (retiré de 3.3).
 - Filtre anti-nervosité (`filtre_calme_code.m`), en ordre : médian 3 points, passe-bas 1er ordre, angle mort avec maintien, recentrage après un petit écart stable, limiteur de vitesse.
-  Valeurs par défaut du script (à confirmer dans le modèle) : tau = 0,1 s, delta = 2°, v_max = 300 °/s, médian activé, t_recal = 1 s, eps_recal = 0,5°.
+  Valeurs confirmées dans le modèle (capture dans notes_references/, ne pas insérer) : Te = Ts_data = 0,02 s, tau = 0,1 s, delta = 2°, v_max = 300 °/s, médian activé, t_recal = 1 s, eps_recal = 0,5°.
 - Conversion angle → commande (calibration) : gains 0,728 et -1, décalage 68,5. À expliquer avec la courbe de calibration (4.1).
 - Envoi par Standard Servo Write sur GPIO13. Boucle ouverte.
 

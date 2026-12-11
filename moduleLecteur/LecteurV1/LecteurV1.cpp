@@ -14,7 +14,8 @@ void setupFunctionLecteurV1(){
 // angle_X double [1,1]
 // SDA double [1,1]
 // SCL double [1,1]
-void stepFunctionLecteurV1(double * angle_X,int size_vector_1,double SDA,int size_vector_a,double SCL,int size_vector_b){
+void stepFunctionLecteurV1(double * angle_X,int size_vector_1,double SDA,
+                           int size_vector_a,double SCL,int size_vector_b){
     Wire1.beginTransmission(0x68);
     Wire1.write(0x3D);
     Wire1.endTransmission(false);
@@ -30,3 +31,8 @@ void stepFunctionLecteurV1(double * angle_X,int size_vector_1,double SDA,int siz
 
     *angle_X = atan2((double)ay, (double)az) * 180.0 / PI;
 }
+
+
+
+
+

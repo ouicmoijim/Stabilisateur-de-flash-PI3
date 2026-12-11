@@ -334,7 +334,7 @@
       \field{note}{Communication I2C}
       \field{title}{{ELE3312 -- Microcontrôleurs et applications}}
     \endentry
-    \entry{phs1101}{misc}{}{}
+    \entry{ele2611}{misc}{}{}
       \name{author}{1}{}{%
         {{hash=7622da03731c893d44e5d9da3d5fc3d0}{%
            family={{Polytechnique Montréal}},
@@ -349,6 +349,29 @@
       \strng{authorfullhash}{7622da03731c893d44e5d9da3d5fc3d0}
       \strng{authorfullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
       \field{extraname}{2}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Notes de cours}
+      \field{note}{Filtres passe-bas du premier ordre}
+      \field{title}{{ELE2611 -- Circuits actifs}}
+    \endentry
+    \entry{phs1101}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=7622da03731c893d44e5d9da3d5fc3d0}{%
+           family={{Polytechnique Montréal}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{fullhash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{fullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{bibnamehash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{authorbibnamehash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{authornamehash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{authorfullhash}{7622da03731c893d44e5d9da3d5fc3d0}
+      \strng{authorfullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
+      \field{extraname}{3}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}

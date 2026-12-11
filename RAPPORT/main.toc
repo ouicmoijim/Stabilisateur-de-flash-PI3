@@ -2,98 +2,113 @@
 \contentsline {section}{Sommaire}{i}{Doc-Start}%
 \contentsline {section}{Liste des sigles et des symboles}{iii}{Doc-Start}%
 \contentsline {section}{Introduction}{1}{Doc-Start}%
+\contentsline {paragraph}{Utilisation de l'intelligence artificielle}{1}{paragraph*.1}%
 \contentsline {section}{\numberline {1}Identification du problème}{2}{section.1}%
 \contentsline {subsection}{\numberline {1.1}Définition du problème}{2}{subsection.1.1}%
 \contentsline {subsection}{\numberline {1.2}Revue de littérature}{2}{subsection.1.2}%
 \contentsline {subsubsection}{\numberline {1.2.1}Solutions existantes}{2}{subsubsection.1.2.1}%
 \contentsline {subsubsection}{\numberline {1.2.2}Théorie utilisée}{3}{subsubsection.1.2.2}%
-\contentsline {paragraph}{Contrôle d'un servomoteur}{3}{paragraph*.3}%
-\contentsline {paragraph}{Mesure d'inclinaison avec un accéléromètre}{3}{paragraph*.4}%
-\contentsline {paragraph}{Microcontrôleur ESP32}{4}{paragraph*.5}%
+\contentsline {paragraph}{Contrôle d'un servomoteur}{3}{paragraph*.4}%
+\contentsline {paragraph}{Mesure d'inclinaison avec un accéléromètre}{3}{paragraph*.5}%
+\contentsline {paragraph}{Microcontrôleur ESP32}{4}{paragraph*.6}%
 \contentsline {section}{\numberline {2}Spécifications fonctionnelles}{5}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Description des besoins}{5}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Entrées et sorties du système}{5}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Description quantitative des fonctions et des performances}{6}{subsection.2.3}%
-\contentsline {paragraph}{Précision sur l'angle (S1)}{6}{paragraph*.9}%
-\contentsline {paragraph}{Vitesse de rotation (S2)}{6}{paragraph*.10}%
-\contentsline {paragraph}{Délai de réaction (S3)}{6}{paragraph*.11}%
-\contentsline {paragraph}{Angles prédéfinis (S4)}{6}{paragraph*.12}%
-\contentsline {paragraph}{Modes de fonctionnement (S5)}{6}{paragraph*.13}%
-\contentsline {subparagraph}{Mode automatique (mode principal)}{7}{subparagraph*.14}%
-\contentsline {subparagraph}{Mode manuel}{7}{subparagraph*.15}%
+\contentsline {paragraph}{Précision sur l'angle (S1)}{6}{paragraph*.10}%
+\contentsline {paragraph}{Vitesse de rotation (S2)}{6}{paragraph*.11}%
+\contentsline {paragraph}{Délai de réaction (S3)}{6}{paragraph*.12}%
+\contentsline {paragraph}{Angles prédéfinis (S4)}{6}{paragraph*.13}%
+\contentsline {paragraph}{Modes de fonctionnement (S5)}{6}{paragraph*.14}%
+\contentsline {subparagraph}{Mode automatique (mode principal)}{7}{subparagraph*.15}%
+\contentsline {subparagraph}{Mode manuel}{7}{subparagraph*.16}%
 \contentsline {subsection}{\numberline {2.4}Restrictions et limites}{7}{subsection.2.4}%
-\contentsline {paragraph}{Facteurs humains}{7}{paragraph*.16}%
-\contentsline {paragraph}{Réactions aux erreurs}{7}{paragraph*.17}%
-\contentsline {paragraph}{Limites}{7}{paragraph*.18}%
+\contentsline {paragraph}{Facteurs humains}{7}{paragraph*.17}%
+\contentsline {paragraph}{Réactions aux erreurs}{7}{paragraph*.18}%
+\contentsline {paragraph}{Limites}{7}{paragraph*.19}%
 \contentsline {subsection}{\numberline {2.5}Diagramme de flux de données}{7}{subsection.2.5}%
-\contentsline {paragraph}{Chaîne de mesure}{8}{paragraph*.21}%
-\contentsline {paragraph}{Paramètres de l'utilisateur}{9}{paragraph*.22}%
-\contentsline {paragraph}{Asservissement}{9}{paragraph*.23}%
-\contentsline {paragraph}{Synchronisation TTL}{9}{paragraph*.24}%
+\contentsline {paragraph}{Chaîne de mesure}{8}{paragraph*.22}%
+\contentsline {paragraph}{Paramètres de l'utilisateur}{9}{paragraph*.23}%
+\contentsline {paragraph}{Asservissement}{9}{paragraph*.24}%
+\contentsline {paragraph}{Synchronisation TTL}{9}{paragraph*.25}%
 \contentsline {section}{\numberline {3}Design préliminaire}{10}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Exploration des approches de résolution de problèmes}{10}{subsection.3.1}%
-\contentsline {paragraph}{Déplacement du flash}{10}{paragraph*.25}%
-\contentsline {paragraph}{Mesure de l'angle}{10}{paragraph*.26}%
-\contentsline {paragraph}{Commande}{10}{paragraph*.27}%
-\contentsline {paragraph}{Alimentation}{10}{paragraph*.28}%
+\contentsline {paragraph}{Déplacement du flash}{10}{paragraph*.26}%
+\contentsline {paragraph}{Mesure de l'angle}{10}{paragraph*.27}%
+\contentsline {paragraph}{Commande}{10}{paragraph*.28}%
+\contentsline {paragraph}{Alimentation}{10}{paragraph*.29}%
 \contentsline {subsection}{\numberline {3.2}Étude des alternatives et justification de la solution retenue}{11}{subsection.3.2}%
 \contentsline {subsection}{\numberline {3.3}Description des modules et architecture générale}{13}{subsection.3.3}%
-\contentsline {paragraph}{Lecture des paramètres}{13}{paragraph*.31}%
-\contentsline {paragraph}{Lecture de l'angle}{13}{paragraph*.32}%
-\contentsline {paragraph}{Affichage}{14}{paragraph*.33}%
-\contentsline {paragraph}{Transport des signaux}{14}{paragraph*.34}%
-\contentsline {paragraph}{Alimentation}{14}{paragraph*.35}%
-\contentsline {paragraph}{Asservissement}{14}{paragraph*.36}%
+\contentsline {paragraph}{Lecture des paramètres}{13}{paragraph*.32}%
+\contentsline {paragraph}{Lecture de l'angle}{13}{paragraph*.33}%
+\contentsline {paragraph}{Affichage}{14}{paragraph*.34}%
+\contentsline {paragraph}{Transport des signaux}{14}{paragraph*.35}%
+\contentsline {paragraph}{Alimentation}{14}{paragraph*.36}%
+\contentsline {paragraph}{Asservissement}{14}{paragraph*.37}%
 \contentsline {section}{\numberline {4}Design détaillé}{15}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Conceptualisation et modélisation des modules}{15}{subsection.4.1}%
-\contentsline {paragraph}{Calibration commande/angle du servomoteur}{15}{paragraph*.38}%
-\contentsline {paragraph}{Conversion de l'angle désiré en commande}{15}{paragraph*.39}%
-\contentsline {subsection}{\numberline {4.2}Plans de circuit et pseudocodes}{15}{subsection.4.2}%
-\contentsline {paragraph}{Schémas des modules}{15}{paragraph*.40}%
-\contentsline {paragraph}{Brochage de l'ESP32}{15}{paragraph*.42}%
-\contentsline {paragraph}{Pseudocodes}{16}{paragraph*.44}%
-\contentsline {paragraph}{Couple requis}{16}{paragraph*.45}%
-\contentsline {paragraph}{Tension requise}{16}{paragraph*.46}%
-\contentsline {subsection}{\numberline {4.3}Réalisation du prototype}{16}{subsection.4.3}%
-\contentsline {paragraph}{Tests sur platine d'essai}{16}{paragraph*.47}%
-\contentsline {paragraph}{Assemblage sur plaque de prototypage}{16}{paragraph*.48}%
-\contentsline {paragraph}{Modèle 3D et intégration mécanique}{16}{paragraph*.49}%
-\contentsline {paragraph}{Déploiement du modèle Simulink sur l'ESP32}{18}{paragraph*.54}%
-\contentsline {subsection}{\numberline {4.4}Résultats préliminaires et itérations du design}{18}{subsection.4.4}%
-\contentsline {section}{\numberline {5}Validation}{19}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Procédures de test et résultats des tests}{19}{subsection.5.1}%
-\contentsline {subsubsection}{\numberline {5.1.1}Test 1. Précision de l'angle}{19}{subsubsection.5.1.1}%
-\contentsline {paragraph}{But}{19}{paragraph*.56}%
-\contentsline {paragraph}{Procédure}{19}{paragraph*.57}%
-\contentsline {subsubsection}{\numberline {5.1.2}Test 2. Vitesse de rotation en mode manuel}{20}{subsubsection.5.1.2}%
-\contentsline {paragraph}{But}{20}{paragraph*.60}%
-\contentsline {paragraph}{Procédure}{20}{paragraph*.61}%
-\contentsline {subsubsection}{\numberline {5.1.3}Test 3. Vitesse de rotation en mode automatique}{20}{subsubsection.5.1.3}%
-\contentsline {paragraph}{But}{20}{paragraph*.63}%
-\contentsline {paragraph}{Procédure}{20}{paragraph*.64}%
-\contentsline {subsubsection}{\numberline {5.1.4}Test 4. Délai de réaction}{21}{subsubsection.5.1.4}%
-\contentsline {paragraph}{But}{21}{paragraph*.67}%
-\contentsline {paragraph}{Procédure}{22}{paragraph*.68}%
-\contentsline {subsection}{\numberline {5.2}Analyse des résultats en fonction des spécifications fonctionnelles}{23}{subsection.5.2}%
-\contentsline {paragraph}{Précision (S1)}{23}{paragraph*.72}%
-\contentsline {paragraph}{Vitesse de rotation (S2)}{23}{paragraph*.73}%
-\contentsline {paragraph}{Délai de réaction (S3)}{24}{paragraph*.74}%
-\contentsline {paragraph}{Angles prédéfinis et modes (S4 et S5)}{24}{paragraph*.75}%
-\contentsline {paragraph}{Compatibilité TTL (B4)}{24}{paragraph*.76}%
-\contentsline {subsection}{\numberline {5.3}Défauts du prototype}{24}{subsection.5.3}%
-\contentsline {section}{\numberline {6}Développement durable}{25}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Analyse de l'impact du projet sur la société et l'environnement}{25}{subsection.6.1}%
-\contentsline {paragraph}{Impact environnemental}{25}{paragraph*.77}%
-\contentsline {paragraph}{Impact social}{25}{paragraph*.78}%
-\contentsline {section}{\numberline {7}Conclusion}{26}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Évaluation des limites et des incertitudes}{26}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Proposition de travaux subséquents}{26}{subsection.7.2}%
-\contentsline {section}{\numberline {8}Apprentissage continu}{27}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Identification des connaissances manquantes en début de projet}{27}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Matériel utilisé pour combler les connaissances manquantes}{27}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}Utilité de l'apprentissage continu dans la carrière d'un ingénieur}{27}{subsection.8.3}%
-\contentsline {section}{Références}{28}{subsection.8.3}%
+\contentsline {paragraph}{Vitesse de lecture}{15}{paragraph*.39}%
+\contentsline {paragraph}{Lecture des paramètres}{15}{paragraph*.40}%
+\contentsline {paragraph}{Lecture de l'angle}{16}{paragraph*.42}%
+\contentsline {paragraph}{Affichage}{16}{paragraph*.43}%
+\contentsline {paragraph}{Asservissement}{16}{paragraph*.44}%
+\contentsline {paragraph}{Filtre anti-nervosité}{16}{paragraph*.45}%
+\contentsline {subparagraph}{1. Filtre médian sur trois points}{17}{subparagraph*.46}%
+\contentsline {subparagraph}{2. Passe-bas du premier ordre}{17}{subparagraph*.47}%
+\contentsline {subparagraph}{3. Angle mort}{17}{subparagraph*.48}%
+\contentsline {subparagraph}{4. Limiteur de vitesse}{17}{subparagraph*.49}%
+\contentsline {paragraph}{Blocs de test}{18}{paragraph*.51}%
+\contentsline {subsection}{\numberline {4.2}Plan du circuit et programmes}{18}{subsection.4.2}%
+\contentsline {paragraph}{Schéma électrique}{18}{paragraph*.52}%
+\contentsline {paragraph}{Types de broches utilisées}{19}{paragraph*.54}%
+\contentsline {paragraph}{Programmes}{20}{paragraph*.56}%
+\contentsline {paragraph}{Code du filtre anti-nervosité}{20}{paragraph*.57}%
+\contentsline {paragraph}{Code de lecture de l'accéléromètre}{22}{paragraph*.62}%
+\contentsline {paragraph}{Plage de commande}{23}{paragraph*.64}%
+\contentsline {paragraph}{Couple requis}{23}{paragraph*.65}%
+\contentsline {paragraph}{Tension requise}{23}{paragraph*.66}%
+\contentsline {subsection}{\numberline {4.3}Réalisation du prototype}{23}{subsection.4.3}%
+\contentsline {paragraph}{Tests sur platine d'essai}{23}{paragraph*.67}%
+\contentsline {paragraph}{Assemblage sur plaque de prototypage}{23}{paragraph*.68}%
+\contentsline {paragraph}{Modèle 3D et intégration mécanique}{23}{paragraph*.69}%
+\contentsline {paragraph}{Déploiement du modèle Simulink sur l'ESP32}{24}{paragraph*.74}%
+\contentsline {subsection}{\numberline {4.4}Résultats préliminaires et itérations du design}{25}{subsection.4.4}%
+\contentsline {paragraph}{Itération 4. Ajout du filtre anti-nervosité}{25}{paragraph*.76}%
+\contentsline {section}{\numberline {5}Validation}{26}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Procédures de test et résultats des tests}{26}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}Test 1. Précision de l'angle}{26}{subsubsection.5.1.1}%
+\contentsline {paragraph}{But}{26}{paragraph*.77}%
+\contentsline {paragraph}{Procédure}{26}{paragraph*.78}%
+\contentsline {subsubsection}{\numberline {5.1.2}Test 2. Vitesse de rotation en mode manuel}{27}{subsubsection.5.1.2}%
+\contentsline {paragraph}{But}{27}{paragraph*.81}%
+\contentsline {paragraph}{Procédure}{27}{paragraph*.82}%
+\contentsline {subsubsection}{\numberline {5.1.3}Test 3. Vitesse de rotation en mode automatique}{27}{subsubsection.5.1.3}%
+\contentsline {paragraph}{But}{27}{paragraph*.84}%
+\contentsline {paragraph}{Procédure}{27}{paragraph*.85}%
+\contentsline {subsubsection}{\numberline {5.1.4}Test 4. Délai de réaction}{28}{subsubsection.5.1.4}%
+\contentsline {paragraph}{But}{28}{paragraph*.88}%
+\contentsline {paragraph}{Procédure}{29}{paragraph*.89}%
+\contentsline {subsection}{\numberline {5.2}Analyse des résultats en fonction des spécifications fonctionnelles}{30}{subsection.5.2}%
+\contentsline {paragraph}{Précision (S1)}{30}{paragraph*.93}%
+\contentsline {paragraph}{Vitesse de rotation (S2)}{30}{paragraph*.94}%
+\contentsline {paragraph}{Délai de réaction (S3)}{31}{paragraph*.95}%
+\contentsline {paragraph}{Angles prédéfinis et modes (S4 et S5)}{31}{paragraph*.96}%
+\contentsline {paragraph}{Compatibilité TTL (B4)}{31}{paragraph*.97}%
+\contentsline {subsection}{\numberline {5.3}Défauts du prototype}{31}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Développement durable}{32}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Analyse de l'impact du projet sur la société et l'environnement}{32}{subsection.6.1}%
+\contentsline {paragraph}{Impact environnemental}{32}{paragraph*.98}%
+\contentsline {paragraph}{Impact social}{32}{paragraph*.99}%
+\contentsline {section}{\numberline {7}Conclusion}{33}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Évaluation des limites et des incertitudes}{33}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Proposition de travaux subséquents}{33}{subsection.7.2}%
+\contentsline {section}{\numberline {8}Apprentissage continu}{34}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Identification des connaissances manquantes en début de projet}{34}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Matériel utilisé pour combler les connaissances manquantes}{34}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Utilité de l'apprentissage continu dans la carrière d'un ingénieur}{34}{subsection.8.3}%
+\contentsline {section}{Références}{35}{subsection.8.3}%
 \tocSeparateur {Annexes}
-\contentsline {section}{\numberline {A}Matériel et caractéristiques des composants}{29}{section.A}%
-\contentsline {section}{\numberline {B}Modèle Simulink et code}{30}{section.B}%
+\contentsline {section}{\numberline {A}Matériel et caractéristiques des composants}{36}{section.A}%
+\contentsline {section}{\numberline {B}Modèle Simulink et code}{37}{section.B}%
+\contentsline {paragraph}{Code de l'afficheur}{37}{paragraph*.103}%
 \contentsfinish 

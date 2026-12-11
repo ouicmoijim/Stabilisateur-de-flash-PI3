@@ -2387,16 +2387,21 @@
     <bcf:citekey order="19" intorder="1">ele3312</bcf:citekey>
     <bcf:citekey order="22" intorder="1">esp32</bcf:citekey>
     <bcf:citekey order="23" intorder="1">ele3312</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">phs1101</bcf:citekey>
-    <bcf:citekey order="25" intorder="1">mpu6050</bcf:citekey>
-    <bcf:citekey order="26" intorder="1">ds3218</bcf:citekey>
-    <bcf:citekey order="27" intorder="1">esp32</bcf:citekey>
-    <bcf:citekey order="28" intorder="1">simulinkesp32</bcf:citekey>
-    <bcf:citekey order="39" intorder="1">esp32</bcf:citekey>
-    <bcf:citekey order="40" intorder="1">mpu6050</bcf:citekey>
-    <bcf:citekey order="41" intorder="1">wayintopoled</bcf:citekey>
-    <bcf:citekey order="42" intorder="1">ds3218</bcf:citekey>
-    <bcf:citekey order="43" intorder="1">jjcfcn3a</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">ele2611</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">ele3312</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">mpu6050</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">phs1101</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">ds3218</bcf:citekey>
+    <bcf:citekey order="29" intorder="1">ds3218</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">mpu6050</bcf:citekey>
+    <bcf:citekey order="31" intorder="1">ds3218</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">esp32</bcf:citekey>
+    <bcf:citekey order="33" intorder="1">simulinkesp32</bcf:citekey>
+    <bcf:citekey order="44" intorder="1">esp32</bcf:citekey>
+    <bcf:citekey order="45" intorder="1">mpu6050</bcf:citekey>
+    <bcf:citekey order="46" intorder="1">wayintopoled</bcf:citekey>
+    <bcf:citekey order="47" intorder="1">ds3218</bcf:citekey>
+    <bcf:citekey order="48" intorder="1">jjcfcn3a</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
