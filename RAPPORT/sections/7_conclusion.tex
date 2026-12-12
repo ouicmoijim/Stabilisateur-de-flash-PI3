@@ -22,7 +22,7 @@ mode manuel et à \qty{101,9}{\degree\per\second} en mode automatique, au-delà
 de la cible de \qty{90}{\degree\per\second}. Le délai de réaction moyen est
 de \qty{160}{\milli\second}, sous la limite de \qty{200}{\milli\second}. Le
 problème de départ est donc réglé. Le principal défaut du prototype reste
-son poids et son encombrement, surtout à cause de l'alimentation
+son poids et son encombrement surtout à cause de l'alimentation
 (\cref{sec:defauts}).
 
 % ---------------------------------------------------------------------
@@ -31,61 +31,24 @@ son poids et son encombrement, surtout à cause de l'alimentation
 %\guide{Incertitudes de mesure\,: bruit de l'accéléromètre, précision du
 %servomoteur, jeu dans l'impression 3D.}
 
-Les résultats doivent être lus en tenant compte de deux types
-d'incertitude. Les premières viennent du système lui-même et touchent
-l'angle réel du flash. Les secondes viennent de la méthode de test et
-touchent la précision des valeurs mesurées. Le \cref{tab:incertitudes}
-résume les principales sources et leur effet estimé.
+Une partie des incertitudes vient du système lui-même. Le bruit de
+l'accéléromètre fait varier l'angle mesuré, et l'angle mort du filtre
+anti-nervosité laisse volontairement un petit écart avant de corriger le
+flash. La zone morte du servomoteur limite aussi la finesse de la commande.
+Enfin, le jeu entre les pièces imprimées et la flexion du PLA sous le poids
+du flash peuvent faire dévier légèrement le flash de la position commandée.
 
-\begin{table}[H]
-  \centering
-  \caption{Sources d'incertitude}
-  \label{tab:incertitudes}
-  \small
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}Lc@{}}
-    \toprule
-    \ent{Source} & \ent{Description} & \ent{Effet estimé} \\
-    \midrule
-    Bruit de l'accéléromètre
-      & L'angle mesuré varie légèrement même lorsque la caméra est immobile.
-        Le filtre anti-nervosité laisse un écart d'au plus \ang{2} jusqu'au
-        recentrage, puis d'au plus \ang{0,5}
-      & \(\pm\)\ang{2} \\
-    Précision du servomoteur
-      & Zone morte de \qty{3}{\micro\second} sur une course de \ang{270}
-        commandée par des impulsions de \qtyrange{500}{2500}{\micro\second}
-      & \(\pm\)\ang{0,4} \\
-    Jeu de l'impression 3D
-      & Jeu entre le palonnier, les adaptateurs et le câble TTL, ainsi que
-        la flexion des pièces en PLA sous le poids du flash
-      & \(\pm\)\ang{1} \\
-    Mesure de l'angle sur la vidéo
-      & Angle tracé à la main sur l'image. Un léger défaut d'alignement
-        de la caméra de tournage peut aussi fausser l'angle vu
-      & \(\pm\)\ang{1} \\
-    Résolution temporelle de la vidéo
-      & Une image toutes les \qty{33,3}{\milli\second}, donc une image
-        d'incertitude au début et à la fin de chaque mesure
-      & \(\pm\)\qty{33}{\milli\second} \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+L'autre partie vient de la méthode de test. Les angles ont été tracés à la
+main sur les images de la vidéo, ce qui dépend de la précision du tracé et
+de l'alignement de la caméra de tournage. Les temps sont aussi limités par
+le nombre d'images par seconde de la vidéo, ce qui touche surtout les
+mesures courtes comme le délai de réaction.
 
-L'erreur moyenne mesurée de \ang{2,25} est cohérente avec ces sources, et
-l'erreur maximale de \ang{4} reste sous la limite de \ang{5} même en les
-additionnant. La résolution de la vidéo est surtout importante pour le délai
-de réaction, comme expliqué à la \cref{sec:tests}. Pour les vitesses, elle
-représente une erreur d'environ \qtyrange{10}{12}{\percent} sur les mouvements courts
-du mode manuel, ce qui ne change pas la conformité.
-
-Le prototype a aussi des limites d'utilisation. L'angle est calculé
-seulement à partir de la gravité, donc une accélération brusque de la caméra
-fausse temporairement la mesure. Le système fonctionne en boucle ouverte et
-ne vérifie pas la position réelle du flash. La rotation est limitée à
-\(\pm\)\ang{90} par rapport à la caméra (\cref{sec:restrictions}). Enfin, les
-tests ont été faits avec une seule caméra et un seul flash, la Nikon D5100 et
-le Godox TT350n, et avec un petit nombre d'essais. Les résultats pourraient
-donc varier avec un flash plus lourd ou avec un autre utilisateur.
+L'erreur maximale de \ang{4} reste sous la limite de \ang{5} malgré ces
+incertitudes, et la résolution de la vidéo ne change la conformité d'aucune
+mesure. Le prototype a toutefois des limites. L'angle est faussé par les
+accélérations brusques, la commande est en boucle ouverte et les tests ont été
+faits avec une seule caméra, un seul flash.
 
 % ---------------------------------------------------------------------
 \subsection{Proposition de travaux subséquents}\label{sec:travaux-futurs}
@@ -100,19 +63,19 @@ remplacées par une seule batterie rechargeable personnalisée de
 \qty{6}{\volt} à grand débit de courant. Une telle batterie pourrait fournir
 les pics de courant du servomoteur sans faire chuter la tension de l'ESP32.
 Elle réduirait beaucoup le poids et le volume du boîtier, en plus de
-diminuer le nombre de piles à remplacer (\cref{sec:durable}).
+diminuer le nombre de piles à remplacer (\cref{sec:durable}). Cette étape est la principale modification nécessaire pour une mise en marché.
 
 \paragraph{Miniaturisation sur un circuit imprimé} Le circuit serait
 réalisé sur un circuit imprimé (PCB) plutôt que sur une plaque de
 prototypage. Les composants seraient ainsi plus rapprochés et fixés de façon
 permanente, ce qui réduirait la taille du boîtier et le rendrait plus
-robuste. Cette étape est la principale modification nécessaire pour une
-mise en marché.
-
+robuste. 
 \paragraph{Nouveau module pour la connexion TTL} Le câble TTL du commerce
 serait remplacé par un module conçu pour le projet, plus petit et moins
 encombrant. Il relierait directement la griffe de la caméra au flash à
-travers le servomoteur, sans le long cordon spiralé.
+travers le servomoteur, sans le long cordon spiralé. Cette amélioration serait la plus difficile,
+ car elle nécessite de faire un module qui se glisse dans la griffe porte-accessoire de la caméra, ce qui doit
+  être très précis et demande d'être en métal.
 
 Avec ces trois modifications, le système deviendrait plus léger, plus
 compact et plus ergonomique, ce qui le rapprocherait d'un produit utilisable

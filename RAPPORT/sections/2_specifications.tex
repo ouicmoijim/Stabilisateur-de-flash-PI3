@@ -121,7 +121,7 @@ Ces cibles serviront de référence lors de la validation
   \end{tabularx}
 \end{table}
 
-Pour valider B4, il ne faut seulement que le flash puisse fonctionner normalement. Ce besoin n'a pas besoin de test et sera clairement visible une fois le prototype fait.
+Pour valider B4, il suffit que le flash puisse fonctionner normalement. Ce besoin ne demande pas de test et sera clairement visible une fois le prototype fait.
 
 \paragraph{Précision sur l'angle (S1)} L'écart entre l'angle désiré et
 l'angle réel du flash doit rester sous \ang{5}. Lorsque le flash est dirigé
@@ -143,11 +143,11 @@ pas au rythme de la prise de vue.
 
 \paragraph{Angles prédéfinis (S4)} Plutôt que d'ajuster l'angle degré par
 degré, l'utilisateur choisit parmi cinq angles prédéfinis à l'aide de
-boutons qui augmentent ou baisse l'angle voulu de \ang{45}. 
+boutons qui augmentent ou baissent l'angle voulu de \ang{45}. 
 
 \paragraph{Modes de fonctionnement (S5)} Le système offre deux modes, qui se
 distinguent par la référence utilisée pour l'angle désiré. L'écran OLED
-affiche en tout temps le mode actif pour informer l'utilisateur du mode actuel. 
+affiche en tout temps le mode actif. 
 
 \subparagraph{Mode automatique (mode principal)} L'angle désiré
 \(\theta_d\) est défini par rapport à l'horizontale. Le système mesure
@@ -182,24 +182,26 @@ son encombrement s'ajoutent donc directement à la charge du photographe et
 peuvent nuire à son confort lors d'un long événement. Les boutons doivent
 aussi être accessibles sans quitter la prise en main de la caméra. 
 Finalement, le prototype n'est pas protégé contre
-les chocs. Les composants et les soudures dans un boitier imprimé en PLA, mais ne sont pas fixé. Ceci permet de facilement modifier et réparer le prototype
+les chocs. Les composants et les soudures sont placés dans un boîtier imprimé en PLA, mais ne sont pas fixés. Ceci permet de facilement modifier et réparer le prototype
  durant sa fabrication, mais cela exige de la prudence lors de la manipulation.
   Ces défauts sont repris à la \cref{sec:defauts}.
 
-\paragraph{Réactions aux erreurs} Si l'angle
-demandé au flash dépasse \(\pm\)\ang{90} par rapport à la caméra, la
-commande est limitée à l'extrême le plus proche. Le flash reste ainsi dans
-la plage de rotation prévue. De plus, une variation d'angle trop rapide pour
-être physiquement possible est considérée comme une erreur de lecture du
-capteur. La mesure est alors rejetée afin d'éviter des mouvements brusques et aléatoires du flash.
+\paragraph{Réactions aux erreurs} La commande envoyée au servomoteur est
+seulement bornée par le bloc Simulink du servomoteur, qui la limite entre
+\ang{0} et \ang{180}. Avec la calibration actuelle, cela correspond à
+environ \ang{-94} à \ang{153} par rapport à la caméra. De plus, une mesure isolée très différente des
+précédentes, comme celle causée par un choc, est considérée comme une erreur
+de lecture du capteur. Le filtre médian la rejette afin d'éviter des
+mouvements brusques et aléatoires du flash (\cref{sec:modelisation}).
 
 \paragraph{Limites} Plusieurs limites techniques encadrent l'utilisation
 du prototype.
 \begin{itemize}
-  \item \textbf{Plage de rotation.} Le flash ne peut être orienté qu'entre
-    \ang{-90} et \ang{90} par rapport à la caméra. Les orientations au delà de cette
-    plage seront donc bloqué. Ceci est pour une limitation pratique, pour ne pas
-     que le flash se cogne contre la main du photographe. 
+  \item \textbf{Plage de rotation.} Les angles prédéfinis restent entre
+    \ang{-90} et \ang{90} par rapport à la caméra. Cette plage visée évite
+    que le flash se cogne contre la main du photographe. En mode automatique,
+    la correction peut toutefois dépasser cette plage, puisqu'aucune limite
+    logicielle n'est appliquée. 
   \item \textbf{Mesure de l'angle.} L'angle de la caméra est calculé à partir
     de l'accéléromètre seulement. Lorsque la caméra bouge rapidement,
     l'accélération du mouvement s'ajoute à la gravité et fausse
@@ -207,12 +209,12 @@ du prototype.
   \item \textbf{Câble TTL.} Le câble JJC FC-N3A est conçu pour le système
     i-TTL de Nikon. Le prototype n'est donc compatible qu'avec les caméras et
     les flashs de ce système. Sa longueur de \qty{1,3}{\metre} ajoute aussi
-    un cordon spiralé à gérer autour de la caméra. Ceci sont des limitations qui
-     pourrons facilement être réglé dans le produit final.
+    un cordon spiralé à gérer autour de la caméra. Ce sont des limitations qui
+     pourront facilement être réglées dans le produit final.
   \item \textbf{Alimentation.} Le prototype fonctionne avec deux sources
     séparées, soit une pile de \qty{9}{\volt} et quatre piles AA. Son
     autonomie dépend de ces piles, qui doivent être surveillées et remplacées
-    séparément. Ceci cause aussi un poid non négligeable et un encombrement.
+    séparément. Ceci cause aussi un poids non négligeable et un encombrement.
 \end{itemize}
 
 % ---------------------------------------------------------------------
@@ -234,7 +236,7 @@ l'information circule dans le système, des entrées jusqu'aux sorties. Les
 Le diagramme se divise en quatre tâches importantes. La première est de
  mesurer l'orientation de la caméra et en déduire l'angle du flash. La
   deuxième est d'enregistrer les choix de l'utilisateur. La troisième est de
-   controler le servomoteur qui bouge le flash. La dernière 
+   contrôler le servomoteur qui bouge le flash. La dernière 
    transmet le signal TTL de la caméra au flash, indépendamment du
 reste du système. Le \cref{tab:processus-dfd} décrit chacun des processus. 
 
@@ -248,14 +250,15 @@ reste du système. Le \cref{tab:processus-dfd} décrit chacun des processus.
     \ent{N\textsuperscript{o}} & \ent{Processus} & \ent{Description} \\
     \midrule
     P1 & Convertir en données compréhensibles
-       & Lit les signaux bruts du GY-521 par I\textsuperscript{2}C~\cite{ele3312} et calcule
-         l'angle de la caméra \(\theta_c\) . \\
+       & Lit les signaux bruts du GY-521 par I\textsuperscript{2}C et calcule
+         l'angle de la caméra \(\theta_c\). \\
     P2 & Conversion
        & Détermine l'angle actuel du flash à partir de l'angle de la caméra.
          Cette donnée est envoyée à l'affichage et au système de contrôle. \\
     P3 & Affichage
-       & Affiche l'erreur entre l'angle du flash et celui désiré ainsi, l'angle désiré
-        ainsi que le mode sur l'écran OLED.\\
+       & Affiche le mode, l'angle désiré et l'erreur sur l'écran OLED.
+         L'erreur est l'écart entre l'angle de la caméra et l'angle désiré
+         (\cref{eq:erreur}).\\
     P4 & Système de contrôle avec servomoteur
        & Compare l'angle actuel du flash à l'angle désiré, selon le mode
          sauvegardé. Il calcule la commande du servomoteur
@@ -263,12 +266,12 @@ reste du système. Le \cref{tab:processus-dfd} décrit chacun des processus.
     P5 & Transport par câble de synchronisation TTL
        & Transmet les signaux de la caméra au flash par le câble JJC FC-N3A.
          Ce flux ne passe pas par l'ESP32, ce qui conserve toutes les
-         fonctions i-TTL du flash. Ce n'est en fait qu'un câble acheté et n'est donc pas une partie intéressante de ce prototype. Il sera à remplacer dans le produit finale.\\
+         fonctions i-TTL du flash. Ce n'est en fait qu'un câble acheté et n'est donc pas une partie intéressante de ce prototype. Il sera à remplacer dans le produit final.\\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\paragraph{Chaîne de mesure} Le gyroscope (GY-521), envoie
+\paragraph{Chaîne de mesure} L'accéléromètre du GY-521 envoie
 des signaux qui décrivent le mouvement de la caméra. Le processus P1 les
 transforme en un angle de la caméra exploitable par le reste du programme.
 Le processus P2 en déduit l'angle actuel du flash, qui alimente à la fois

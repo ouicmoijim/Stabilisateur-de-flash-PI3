@@ -16,7 +16,7 @@
 Quatre tests ont été réalisés pour vérifier les spécifications du
 \cref{tab:specifications}. Ils reposent tous sur la même méthode. Chaque
 essai est filmé à 30 images par seconde, puis la vidéo est analysée
-image par image dans le séquenceur vidéo du logiciel Blender. Des signets sont placés dans la ligne de temps de Blender à l'image de début et à l'image de fin de chaque mouvement, ce qui permet de lire directement leurs numéros. En comptant le nombre de frames entre deux moments, donc le nombre  de pas de \qty{33,3}{\milli\second}, ont peut facilement calculer le temps pour une action. En connaissant le temps pour un mouvement, le calculs de la vitesse devient possible. Pour connaitre la précision du système, les angles sont
+image par image dans le séquenceur vidéo du logiciel Blender. Des signets sont placés dans la ligne de temps de Blender à l'image de début et à l'image de fin de chaque mouvement, ce qui permet de lire directement leurs numéros. En comptant le nombre d'images entre deux moments, donc le nombre de pas de \qty{33,3}{\milli\second}, on peut facilement calculer le temps pour une action. En connaissant le temps pour un mouvement, le calcul de la vitesse devient possible. Pour connaître la précision du système, les angles sont
 mesurés directement sur les images.
 
 \subsubsection{Test 1. Précision de l'angle}
@@ -63,8 +63,8 @@ L'erreur moyenne est de \ang{2,25} et l'erreur maximale de \ang{4}.
 \qty{90}{\degree\per\second} (S2) et que chaque appui sur un bouton déplace
 le flash de \ang{45} (S4).
 \paragraph{Procédure} En mode manuel, le bouton d'augmentation ou de
-diminution de l'angle est appuyé dix fois. Pour chaque essai, la frame de
-début et de fin du mouvement du flash sont noté et donnent le temps de
+diminution de l'angle est appuyé dix fois. Pour chaque essai, les images de
+début et de fin du mouvement du flash sont notées et donnent le temps de
  parcours. La vitesse moyenne est le rapport entre l'écart d'angle,
 ici de \ang{45}, et ce temps. Avec \(\mathit{fps} = 30\) images par seconde,
 on obtient
@@ -149,8 +149,8 @@ la caméra de \qty{118,2}{\degree\per\second}.
 \subsubsection{Test 4. Délai de réaction}
 \paragraph{But} Vérifier que le délai entre une commande de l'utilisateur et
 le début du mouvement du flash est d'au plus \qty{200}{\milli\second} (S3).
-\paragraph{Procédure} Ce test à été fait alors que le prototype était encore
- sur la plaque d'essai pour pourvoir enlever la led du circuit final. Un bouton
+\paragraph{Procédure} Ce test a été fait alors que le prototype était encore
+ sur la plaque d'essai pour pouvoir enlever la DEL du circuit final. Un bouton
   est appuyé cinq fois. Une DEL s'allume
 dès que le bouton est enfoncé, ce qui permet de repérer l'appui sur la
 vidéo. Pour chaque essai, le délai est mesuré entre l'image où la DEL
@@ -252,9 +252,9 @@ spécification mesurée est respectée avec une marge confortable. Le
     S1 & Précision sur l'angle & \(\pm\)\ang{5} & \ang{2,25} en moyenne & oui \\
     S2 & Vitesse de rotation   & \(\geq\)\qty{90}{\degree\per\second} & \qty{125,6}{\degree\per\second} en moyenne tous modes (\qty{149,3}{\degree\per\second} en mode manuel, \qty{101,9}{\degree\per\second} en mode automatique) & oui \\
     S3 & Délai de réaction     & \(\leq\)\qty{200}{\milli\second} & \qty{160}{\milli\second} en moyenne  & oui \\
-    S4 & Angles prédéfinis     & 5 angles & Pas de \ang{45} à chaque appui (test 2) & Conforme \\
-    S5 & Modes de fonctionnement & Automatique et manuel & Les deux modes utilisés (tests 1 à 3) & Conforme \\
-    B4 & Compatibilité TTL     & Fonctionnel & Le signal TTL fonctionne correctement tout au long de l'utilisation du prototype & Conforme \\
+    S4 & Angles prédéfinis     & 5 angles & Pas de \ang{45} à chaque appui & oui \\
+    S5 & Modes de fonctionnement & Automatique et manuel & Les deux modes utilisés & oui \\
+
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -266,11 +266,9 @@ diffuse sur une grande surface, un tel écart n'a aucun effet visible sur la
 photo.
 
 \paragraph{Vitesse de rotation (S2)} En combinant les deux modes, la vitesse moyenne du flash est de \qty{125,6}{\degree\per\second}, ce qui respecte la cible de \qty{90}{\degree\per\second}. En mode manuel, la vitesse moyenne de
-\qty{149,3}{\degree\per\second} dépasse la cible d'environ \qty{66}{\percent}.
+\qty{149,3}{\degree\per\second} dépasse bien la cible.
 Un passage du format paysage au format portrait est donc compensé en moins
-de \qty{0,7}{\second}. Cette vitesse reste inférieure à celle annoncée par le
-fabricant du servomoteur, ce qui laisse croire que la limite vient plutôt de
-la commande que du moteur. \dots
+de \qty{0,7}{\second}.
 
 En mode automatique, la vitesse du flash dépend surtout de celle de
 l'utilisateur, puisque le flash suit la caméra. Aux essais 1, 2, 7 et 8,
@@ -281,14 +279,8 @@ non-conformités. Aux essais 3 et 5, où la caméra tournait à environ
 Il accuse alors un léger retard, mais reste bien au-dessus de la cible.
 
 \paragraph{Délai de réaction (S3)} Le délai moyen de \qty{160}{\milli\second}
-respecte la cible de \qty{200}{\milli\second}. En tenant compte de la
-résolution de \qty{33,3}{\milli\second}, la valeur la plus élevée mesurée
-pourrait atteindre la cible, sans la dépasser de façon significative. Pour
+respecte la cible de \qty{200}{\milli\second}. Alors, pour
 l'utilisateur, la réaction paraît presque immédiate.
-
-\paragraph{Angles prédéfinis et modes (S4 et S5)} Chaque appui a déplacé le
-flash de \ang{45} pendant le test 2, et les deux modes ont été utilisés sans
-problème pendant les tests 1 à 3.
 
 \paragraph{Compatibilité TTL (B4)} Comme prévu à la
 \cref{sec:performances}, ce besoin ne demandait pas de test particulier. Le
@@ -304,14 +296,13 @@ sur la caméra. Le prototype est donc entièrement fonctionnel.
 Le prototype respecte toutes les spécifications mesurées, mais il présente
 encore des défauts qui nuisent à son utilisation réelle. Ces défauts ne
 touchent pas le fonctionnement du système. Ils touchent surtout sa taille,
-son poids et son confort d'utilisation.
+son poids et son confort d'utilisation. Pour chaque défaut ci-dessous, une solution est proposée à la \cref{sec:travaux-futurs}.
 
 \paragraph{Alimentation trop encombrante} L'alimentation reste le plus
-grand défaut du système. Pour éviter les redémarrages de l'ESP32, le
-servomoteur et l'électronique ont été séparés sur deux sources, soit 4 piles
+grand défaut du système. Elle est composée de 4 piles
 AA pour le servomoteur et une pile 9 V avec le module ELEGOO Power MB V2 pour
-l'ESP32 (\cref{sec:iterations}). Cette solution fonctionne bien, mais elle
-demande deux types de piles et un module d'alimentation complet. Ces éléments
+l'ESP32. Cette configuration fonctionne bien, mais elle
+demande deux types de piles et un module d'alimentation. Ces éléments
 occupent la plus grande partie du boîtier fixé sous la caméra et en sont la
 plus grande source de poids.
 
@@ -325,8 +316,7 @@ long que la distance entre la caméra et le flash.
 \paragraph{Manque d'ergonomie} En conséquence des deux défauts précédents, le
 système n'est pas ergonomique. Le poids et le volume ajoutés à la caméra
 rendent la prise en main moins naturelle et plus fatigante lors d'un long
-événement (\cref{sec:restrictions}). De plus, les composants ne sont pas
+événement. De plus, les composants ne sont pas
 fixés à l'intérieur du boîtier, ce qui demande de la prudence lors de la
 manipulation. Ces défauts sont principalement dus au fait que le système
-est un prototype. Les solutions proposées pour les corriger sont présentées
-à la \cref{sec:travaux-futurs}.
+est un prototype.

@@ -36,8 +36,8 @@ envisagées.
 \paragraph{Mesure de l'angle} Le système doit connaître l'inclinaison de la
 caméra par rapport à l'horizontale.
 \begin{itemize}
-  \item \textbf{Module accéléromètre, gyroscope} Le même type de module utilisé à été pris en main dans le contexte du cours ELE3312 pour mesurer l'angle d'inclinaison du PCB. Ce moyen semblais être le plus accessible à simple à réaliser.
-  \item \textbf{Gyroscope inclus dans le microcontrôleur} Cette option à été considéré avec le Arduino Nano 33 BLE Sense Rev2 qui a un module semblable au GY-521 intégré dans la plaque.
+  \item \textbf{Module accéléromètre et gyroscope.} Le même type de module a été pris en main dans le contexte du cours ELE3312 pour mesurer l'angle d'inclinaison du PCB. Ce moyen semblait être le plus accessible et le plus simple à réaliser.
+  \item \textbf{Gyroscope inclus dans le microcontrôleur.} Cette option a été considérée avec l'Arduino Nano 33 BLE Sense Rev2 qui a un module semblable au GY-521 intégré sur la carte.
 \end{itemize}
 
 \paragraph{Commande} Le microcontrôleur doit lire le capteur et les
@@ -58,9 +58,9 @@ boutons, calculer la commande et piloter le servomoteur et l'écran.
 \end{itemize}
 
 \paragraph{Alimentation} Le système doit être autonome et ne pas être relié
-à une prise. Ceci à été la plus difficile, car le servomoteur demande des grands pics de courants ce qui a causé des problèmes avec le système comme des chutes de tensions ce qui coupait momentanément le courant sur l'aduino, donc qui coupait le système complet.
+à une prise. Ceci a été le plus difficile, car le servomoteur demande de grands pics de courant. Ces pics causaient des chutes de tension qui coupaient momentanément l'alimentation de l'ESP32, et donc tout le système.
 \begin{itemize}
-  \item \textbf{Piles alcalines AA.} Elles sont faciles
+  \item \textbf{Piles AA rechargeables.} Elles sont faciles
     à trouver et à remplacer, mais elles sont lourdes pour l'énergie
     fournie.
   \item \textbf{Batterie au lithium rechargeable.} Une batterie Li-ion ou
@@ -94,10 +94,10 @@ fonction et la raison principale de ce choix.
     \toprule
     \ent{Fonction} & \ent{Choix retenu} & \ent{Justification} \\
     \midrule
-    Mécanisme        & Servomoteur entre la caméra et le flash directement dessus
+    Mécanisme        & Servomoteur entre la caméra et le flash, avec le flash fixé directement dessus
       & Mécanisme le plus simple à fabriquer, avec peu de pièces à modéliser et à imprimer. Le servomoteur intègre déjà son asservissement de position. Le rail en arc a été écarté, car il est encombrant et
         beaucoup plus complexe sur le plan mécanique. \\
-    Actionneur       & Servomoteur DS3218 (\qty{20}{\kilo\gram})
+    Actionneur       & Servomoteur DS3218 (\qty{20}{\kilo\gram\centi\metre})
       & Couple suffisant pour porter le flash directement sur son axe
         (\cref{eq:couple}). Sa vitesse annoncée d'environ
         \qty{0,16}{\second} par \ang{60} dépasse largement la cible. Sa plage de tension, de \qtyrange{4,8}{6,8}{\volt},
@@ -105,7 +105,7 @@ fonction et la raison principale de ce choix.
     Microcontrôleur  & ESP32
       & Carte peu coûteuse et compatible avec le déploiement depuis Simulink.
         Elle offre le bus I\textsuperscript{2}C pour le capteur et l'écran,
-        des sorties PWM pour le servomoteur et assez d'entrées pour les
+        des sorties MLI pour le servomoteur et assez d'entrées pour les
         boutons~\cite{esp32}. \\
     Capteur d'angle  & GY-521 (MPU-6050)
       & Le prix a été le facteur déterminant. Le coût de l'Arduino Nano 33 BLE
@@ -116,12 +116,12 @@ fonction et la raison principale de ce choix.
       & Écran petit et léger. Il consomme peu et suffit pour
         afficher le mode, l'angle désiré et l'erreur. \\
     Alimentation     & 4 piles AA et une pile 9 V
-      & Ceci reste le plus grand défaut du système (\cref{sec:defauts}). Les 4 piles AA en série donnent environ \qty{5,8}{\volt} mesurés, soit
+      & Ceci reste le plus grand défaut du système (\cref{sec:defauts}). Les 4 piles AA rechargeables en série donnent environ \qty{5,8}{\volt} mesurés, soit
         dans la plage de fonctionnement du servomoteur. Une source unique
         causait toutefois de fortes chutes de tension lors des mouvements du
-        servomoteur, ce qui redémarrait l'ESP32. Des diodes et des
-        condensateurs ont d'abord été ajoutés près de l'ESP32. Les sources ont
-        finalement été séparées, l'ESP32 est donc alimenté par la pile 9 V et un
+        servomoteur, ce qui redémarrait l'ESP32. Une diode et des
+        condensateurs ont d'abord été ajoutés près de l'ESP32 et du servomoteur. Les sources ont
+        finalement été séparées. L'ESP32 est donc alimenté par la pile 9 V et un
         module d'alimentation ELEGOO Power MB V2 qui abaisse la tension à
         \qty{5}{\volt}, avec une masse commune
         (\cref{sec:iterations}). Cette méthode est la plus sûre, mais elle reste très encombrante et lourde. \\
@@ -132,7 +132,7 @@ fonction et la raison principale de ce choix.
         flash et ensuite faire un correcteur PID. Cependant, pour réduire la sensibilité du système, un filtre qui coupe les petits changements rapides a été ajouté (\cref{sec:iterations}). \\
     Environnement    & MATLAB/Simulink
       & Permet de déployer le modèle directement sur la carte très facilement. Il évite aussi d'écrire à la
-        main le code de bas niveau. MATLAB et Simulink sont très utilisés dans le programme de génie électrique et donc, en apprendre plus sur eux était intéressant d'un point de vue d'agrandissement des connaissances personnelles. \\
+        main le code de bas niveau. MATLAB et Simulink sont très utilisés dans le programme de génie électrique et donc, en apprendre plus sur eux permettait d'élargir mes connaissances. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -153,7 +153,7 @@ placé entre la caméra et le flash, qui fait pivoter le flash. Le signal de
 déclenchement ne passe pas par l'ESP32. Il va directement de la caméra au
 flash par le câble TTL. 
 
-Cette configuration à été choisis pour bien répartir le poid. Il est préférable de déplacer le centre de masse le plus possible vers le centre de la caméra, donc il est préférable de maximiser les composants qui sont au bas de la caméra. Le poid du haut de la caméra est déjà grand en considérant le flash ainsi que les composants qui sont obligés d'être au dessus. Tous les composants du module fixé sous
+Cette configuration a été choisie pour bien répartir le poids. Il est préférable de déplacer le centre de masse le plus possible vers le centre de la caméra, donc il est préférable de maximiser les composants qui sont au bas de la caméra. Le poids du haut de la caméra est déjà grand en considérant le flash ainsi que les composants qui sont obligés d'être au-dessus. Tous les composants du module fixé sous
 la caméra sont donc regroupés dans un boîtier modélisé et imprimé à cet effet
 (\cref{fig:impression-boitier}). Ce boîtier est fixé à la caméra par une vis
 1/4" insérée dans le trou pour trépied.
@@ -200,7 +200,7 @@ interfaces de chacun.
 Le premier fait alterner le système entre le mode automatique et le mode
 manuel. Les deux autres augmentent ou diminuent l'angle désiré par pas de
 \ang{45}, parmi les cinq angles prédéfinis de \ang{-90} à \ang{90}. Un appui
-au delà de ces limites n'a aucun effet. Les boutons sont branchés sur des
+au-delà de ces limites n'a aucun effet. Les boutons sont branchés sur des
 entrées numériques de l'ESP32 avec la résistance de rappel interne, de sorte
 qu'un bouton relâché donne 1 et un bouton enfoncé donne 0. Ce module fournit l'angle désiré et le mode au reste du système.
 
@@ -216,7 +216,7 @@ est faussée lorsque l'utilisateur accélère brusquement la caméra. Ces
 perturbations sont atténuées plus loin par un filtre (voir le paragraphe
 sur l'asservissement). Le gyroscope du GY-521 n'est pas utilisé. Les
 données du capteur sont transmises à l'ESP32 par le bus
-I\textsuperscript{2}C~\cite{ele3312}.
+I\textsuperscript{2}C.
 
 \paragraph{Affichage} L'écran est un module OLED WayinTop de 0,91" et de
 \num{128} × \num{32} pixels, relié par I\textsuperscript{2}C. Simulink

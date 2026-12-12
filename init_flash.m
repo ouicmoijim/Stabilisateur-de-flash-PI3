@@ -20,8 +20,8 @@ load_system(modele);
 %% 2. MODULE : lire paramètres utilisateur
 % Boutons (pull-up interne : appuyé = 0, relâché = 1)
 pin_moins = 25;                 % GPIO25 : angle -
-pin_plus  = 26;                 % GPIO26 : angle +
-pin_mode  = 27;                 % GPIO27 : mode
+pin_plus  = 27;                 % GPIO27 : angle +
+pin_mode  = 26;                 % GPIO26 : mode
 
 angles = [-90 -45 0 45 90];     % angles possibles (degrée)
 idx_a0 = 3;                     % indice de départ : angle 0 (MATLAB compte à partir de 1)

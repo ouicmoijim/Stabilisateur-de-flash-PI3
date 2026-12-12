@@ -5,12 +5,31 @@
 % =====================================================================
 \sectionNonNumerotee{Sommaire}
 
-\guide{En 200 à 300 mots, résumer tout le rapport\,: le problème, la
-solution retenue, les principaux choix de conception, les résultats obtenus
-par rapport aux spécifications et la conclusion. À rédiger en dernier.}
+En photographie d'événements, le flash est souvent dirigé vers le plafond
+pour obtenir une lumière uniforme. Lorsque la caméra est tournée pour une photo
+en format portrait, la tête du flash se retrouve sur le côté et pointe vers
+un mur. Les solutions existantes, soit tourner la tête du flash à la main ou
+tenir le flash avec une rallonge TTL, sont trop lentes ou mobilisent une
+main.
 
-\dots
+Ce projet propose une monture motorisée placée entre la caméra et le flash,
+qui garde le flash à l'angle voulu peu importe l'orientation de la caméra.
+Un accéléromètre GY-521 mesure l'inclinaison de la caméra, un ESP32 calcule
+la commande à partir d'un modèle Simulink et un servomoteur DS3218 fait
+pivoter le flash. Un câble TTL conserve toutes les fonctions du flash.
+L'utilisateur choisit l'angle désiré et le mode, manuel ou automatique, avec
+trois boutons, et un écran OLED affiche l'état du système. Les pièces mécaniques ont été modélisées
+dans Fusion 360 et imprimées en 3D. L'alimentation a été séparée en deux
+sources après que le servomoteur a causé des redémarrages de l'ESP32.
 
-\medskip
-\noindent\textbf{Mots-clés\,:} stabilisation, servomoteur, accéléromètre,
-MPU-6050, ESP32, Simulink, photographie, flash TTL.
+Les tests montrent que le prototype respecte toutes les spécifications
+mesurées. L'erreur moyenne sur l'angle est de \ang{2,25}, pour une limite de
+\ang{5}. Le flash tourne à \qty{149,3}{\degree\per\second} en mode manuel et
+à \qty{101,9}{\degree\per\second} en mode automatique, au-delà de la cible
+de \qty{90}{\degree\per\second}. Le délai de réaction moyen est de
+\qty{160}{\milli\second}, sous la limite de \qty{200}{\milli\second}.
+
+Le problème de départ est donc réglé. Le principal défaut du prototype est
+son poids et son encombrement, causés surtout par l'alimentation. Une
+batterie personnalisée, un circuit imprimé et un module TTL conçu pour le
+projet sont proposés pour en faire un produit utilisable en événement.

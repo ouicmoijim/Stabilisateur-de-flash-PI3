@@ -8,7 +8,7 @@
 Le \cref{tab:materiel} présente tout le matériel utilisé dans le prototype
 final, avec les caractéristiques qui ont servi au design. Les composants
 utilisés seulement pendant les essais, comme la platine d'essai et les fils
-de connexion, ne sont pas inclus.
+de connexion, ne sont pas inclus. Les prix ne sont que des estimations et non officiels, car ils dépendent de plusieurs facteurs.
 
 \begin{table}[H]
   \centering
@@ -23,16 +23,16 @@ de connexion, ne sont pas inclus.
       & Double cœur jusqu'à \qty{240}{\mega\hertz}, \qty{520}{\kilo\byte} de
         SRAM, deux bus I\textsuperscript{2}C, sorties MLI, logique à
         \qty{3,3}{\volt}, alimenté à \qty{5}{\volt} par VIN
-      & \cite{esp32} & 12\,\$ \\
+      & \cite{esp32} & 8\,\$ \\
     GY-521 (MPU-6050) & 1
       & Accéléromètre et gyroscope 3 axes, convertisseur de 16 bits, plage de
         \(\pm\)\qty{2}{g} à \(\pm\)\qty{16}{g}, I\textsuperscript{2}C à
         l'adresse \texttt{0x68}
-      & \cite{mpu6050} & 6\,\$ \\
+      & \cite{mpu6050} & 4\,\$ \\
     Écran OLED 0,91" WayinTop & 1
       & \num{128} × \num{32} pixels, I\textsuperscript{2}C à l'adresse
         \texttt{0x3C}, \qtyrange{3,3}{5}{\volt}
-      & \cite{wayintopoled} & 5\,\$ \\
+      & \cite{wayintopoled} & 4\,\$ \\
     Servomoteur DS3218 & 1
       & Couple d'environ \qty{20}{\kilo\gram\centi\metre}, \qty{0,16}{\second}
         par \ang{60}, \qtyrange{4,8}{6,8}{\volt}, course de \ang{270},
@@ -41,18 +41,11 @@ de connexion, ne sont pas inclus.
     Boutons-poussoirs & 3
       & Boutons tactiles de \qtyproduct{6 x 6}{\milli\metre}, résistance de
         rappel interne de l'ESP32
-      & -- & 1\,\$ \\
-    Pile 9 V & 1
-      & Alimente l'ESP32 par le module d'alimentation
-      & -- & 5\,\$ \\
+      & -- & 0\,\$ \\
     Module d'alimentation ELEGOO Power MB V2 & 1
       & Conversion de \qty{9}{\volt} à \qty{5}{\volt} pour l'ESP32, bouton
         POWER intégré (mise en marche du système)
-      & -- & 8\,\$ \\
-    Piles AA et support & 4
-      & \qty{6}{\volt} nominal en série (\qty{5,8}{\volt} mesurés), alimentent
-        seulement le servomoteur
-      & -- & 10\,\$ \\
+      & -- & 6\,\$ \\
     Câble TTL JJC FC-N3A & 1
       & Cordon spiralé de \qty{1,3}{\metre}, i-TTL Nikon, griffe à
         verrouillage, filetage 1/4"-20, \qty{97}{\gram}
@@ -60,16 +53,17 @@ de connexion, ne sont pas inclus.
     Plaque de prototypage et connecteurs & 1
       & Plaque de \qtyproduct{60 x 80}{\milli\metre}, connecteurs vers le
         servomoteur et le module d'alimentation
-      & -- & 5\,\$ \\
+      & -- & 2\,\$ \\
     Pièces imprimées en 3D & 5
       & Boîtier, couvercle, porte coulissante et deux adaptateurs du
         servomoteur, en PLA, imprimés sur une Bambu Lab X1 Carbon
-      & -- & 3\,\$ \\
+      & -- & 10\,\$ \\
     \midrule
-    \multicolumn{4}{@{}l}{\textbf{Coût total}} & \textbf{115\,\$} \\
+    \multicolumn{4}{@{}l}{\textbf{Coût total}} & \textbf{94\,\$} \\
     \bottomrule
   \end{tabularx}
   \par\smallskip\footnotesize Coûts approximatifs en dollars canadiens, avant
   taxes. Pour les composants vendus en lot, seule la part utilisée est
-  comptée.
+  comptée. Les piles (une pile 9 V et quatre piles AA rechargeables) ne
+  sont pas incluses.
 \end{table}

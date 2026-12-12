@@ -38,7 +38,7 @@
 \contentsline {paragraph}{Commande}{10}{paragraph*.28}%
 \contentsline {paragraph}{Alimentation}{10}{paragraph*.29}%
 \contentsline {subsection}{\numberline {3.2}Étude des alternatives et justification de la solution retenue}{11}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Description des modules et architecture générale}{13}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.3}Description des modules et architecture générale}{12}{subsection.3.3}%
 \contentsline {paragraph}{Lecture des paramètres}{13}{paragraph*.32}%
 \contentsline {paragraph}{Lecture de l'angle}{13}{paragraph*.33}%
 \contentsline {paragraph}{Affichage}{14}{paragraph*.34}%
@@ -70,51 +70,48 @@
 \contentsline {paragraph}{Tests sur platine d'essai}{23}{paragraph*.66}%
 \contentsline {paragraph}{Assemblage sur plaque de prototypage}{23}{paragraph*.67}%
 \contentsline {paragraph}{Modèle 3D et intégration mécanique}{23}{paragraph*.68}%
-\contentsline {paragraph}{Déploiement du modèle Simulink sur l'ESP32}{24}{paragraph*.73}%
-\contentsline {subsection}{\numberline {4.4}Résultats préliminaires et itérations du design}{24}{subsection.4.4}%
-\contentsline {paragraph}{Itérations 1 et 2. Alimentation}{25}{paragraph*.75}%
-\contentsline {paragraph}{Itération 3. Ajout du filtre anti-nervosité}{25}{paragraph*.76}%
-\contentsline {section}{\numberline {5}Validation}{26}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Procédures de test et résultats des tests}{26}{subsection.5.1}%
-\contentsline {subsubsection}{\numberline {5.1.1}Test 1. Précision de l'angle}{26}{subsubsection.5.1.1}%
-\contentsline {paragraph}{But}{26}{paragraph*.77}%
-\contentsline {paragraph}{Procédure}{26}{paragraph*.78}%
-\contentsline {subsubsection}{\numberline {5.1.2}Test 2. Vitesse de rotation en mode manuel}{27}{subsubsection.5.1.2}%
-\contentsline {paragraph}{But}{27}{paragraph*.81}%
-\contentsline {paragraph}{Procédure}{27}{paragraph*.82}%
-\contentsline {subsubsection}{\numberline {5.1.3}Test 3. Vitesse de rotation en mode automatique}{27}{subsubsection.5.1.3}%
-\contentsline {paragraph}{But}{27}{paragraph*.84}%
-\contentsline {paragraph}{Procédure}{28}{paragraph*.85}%
-\contentsline {subsubsection}{\numberline {5.1.4}Test 4. Délai de réaction}{29}{subsubsection.5.1.4}%
-\contentsline {paragraph}{But}{29}{paragraph*.88}%
-\contentsline {paragraph}{Procédure}{29}{paragraph*.89}%
-\contentsline {subsection}{\numberline {5.2}Analyse des résultats en fonction des spécifications fonctionnelles}{31}{subsection.5.2}%
-\contentsline {paragraph}{Précision (S1)}{31}{paragraph*.93}%
-\contentsline {paragraph}{Vitesse de rotation (S2)}{31}{paragraph*.94}%
-\contentsline {paragraph}{Délai de réaction (S3)}{31}{paragraph*.95}%
-\contentsline {paragraph}{Angles prédéfinis et modes (S4 et S5)}{31}{paragraph*.96}%
-\contentsline {paragraph}{Compatibilité TTL (B4)}{31}{paragraph*.97}%
+\contentsline {paragraph}{Déploiement du modèle Simulink sur l'ESP32}{25}{paragraph*.73}%
+\contentsline {subsection}{\numberline {4.4}Résultats préliminaires et itérations du design}{26}{subsection.4.4}%
+\contentsline {paragraph}{Itérations 1 et 2. Alimentation}{26}{paragraph*.75}%
+\contentsline {paragraph}{Itération 3. Ajout du filtre anti-nervosité}{26}{paragraph*.76}%
+\contentsline {section}{\numberline {5}Validation}{27}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Procédures de test et résultats des tests}{27}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}Test 1. Précision de l'angle}{27}{subsubsection.5.1.1}%
+\contentsline {paragraph}{But}{27}{paragraph*.77}%
+\contentsline {paragraph}{Procédure}{27}{paragraph*.78}%
+\contentsline {subsubsection}{\numberline {5.1.2}Test 2. Vitesse de rotation en mode manuel}{28}{subsubsection.5.1.2}%
+\contentsline {paragraph}{But}{28}{paragraph*.81}%
+\contentsline {paragraph}{Procédure}{28}{paragraph*.82}%
+\contentsline {subsubsection}{\numberline {5.1.3}Test 3. Vitesse de rotation en mode automatique}{28}{subsubsection.5.1.3}%
+\contentsline {paragraph}{But}{28}{paragraph*.84}%
+\contentsline {paragraph}{Procédure}{29}{paragraph*.85}%
+\contentsline {subsubsection}{\numberline {5.1.4}Test 4. Délai de réaction}{30}{subsubsection.5.1.4}%
+\contentsline {paragraph}{But}{30}{paragraph*.88}%
+\contentsline {paragraph}{Procédure}{30}{paragraph*.89}%
+\contentsline {subsection}{\numberline {5.2}Analyse des résultats en fonction des spécifications fonctionnelles}{32}{subsection.5.2}%
+\contentsline {paragraph}{Précision (S1)}{32}{paragraph*.93}%
+\contentsline {paragraph}{Vitesse de rotation (S2)}{32}{paragraph*.94}%
+\contentsline {paragraph}{Délai de réaction (S3)}{32}{paragraph*.95}%
+\contentsline {paragraph}{Compatibilité TTL (B4)}{32}{paragraph*.96}%
 \contentsline {subsection}{\numberline {5.3}Défauts du prototype}{32}{subsection.5.3}%
-\contentsline {paragraph}{Alimentation trop encombrante}{32}{paragraph*.98}%
-\contentsline {paragraph}{Taille générale du système}{32}{paragraph*.99}%
-\contentsline {paragraph}{Manque d'ergonomie}{32}{paragraph*.100}%
-\contentsline {section}{\numberline {6}Développement durable}{33}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Analyse de l'impact du projet sur la société et l'environnement}{33}{subsection.6.1}%
-\contentsline {paragraph}{Impact environnemental}{33}{paragraph*.101}%
-\contentsline {paragraph}{Impact social}{33}{paragraph*.102}%
-\contentsline {section}{\numberline {7}Conclusion}{34}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Évaluation des limites et des incertitudes}{34}{subsection.7.1}%
+\contentsline {paragraph}{Alimentation trop encombrante}{32}{paragraph*.97}%
+\contentsline {paragraph}{Taille générale du système}{32}{paragraph*.98}%
+\contentsline {paragraph}{Manque d'ergonomie}{33}{paragraph*.99}%
+\contentsline {section}{\numberline {6}Développement durable}{34}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Analyse de l'impact du projet sur la société et l'environnement}{34}{subsection.6.1}%
+\contentsline {paragraph}{Impact environnemental}{34}{paragraph*.100}%
+\contentsline {paragraph}{Impact social}{34}{paragraph*.101}%
+\contentsline {section}{\numberline {7}Conclusion}{35}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Évaluation des limites et des incertitudes}{35}{subsection.7.1}%
 \contentsline {subsection}{\numberline {7.2}Proposition de travaux subséquents}{35}{subsection.7.2}%
-\contentsline {paragraph}{Batterie personnalisée}{35}{paragraph*.104}%
-\contentsline {paragraph}{Miniaturisation sur un circuit imprimé}{35}{paragraph*.105}%
-\contentsline {paragraph}{Nouveau module pour la connexion TTL}{35}{paragraph*.106}%
-\contentsline {section}{\numberline {8}Apprentissage continu}{36}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Identification des connaissances manquantes en début de projet}{36}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Matériel utilisé pour combler les connaissances manquantes}{36}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}Utilité de l'apprentissage continu dans la carrière d'un ingénieur}{36}{subsection.8.3}%
-\contentsline {section}{Références}{38}{subsection.8.3}%
+\contentsline {paragraph}{Batterie personnalisée}{35}{paragraph*.102}%
+\contentsline {paragraph}{Miniaturisation sur un circuit imprimé}{35}{paragraph*.103}%
+\contentsline {paragraph}{Nouveau module pour la connexion TTL}{35}{paragraph*.104}%
+\contentsline {section}{\numberline {8}Apprentissage continu}{37}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Identification des connaissances manquantes en début de projet}{37}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Matériel utilisé pour combler les connaissances manquantes}{37}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Utilité de l'apprentissage continu dans la carrière d'un ingénieur}{37}{subsection.8.3}%
+\contentsline {section}{Références}{39}{subsection.8.3}%
 \tocSeparateur {Annexes}
-\contentsline {section}{\numberline {A}Matériel et caractéristiques des composants}{39}{section.A}%
-\contentsline {section}{\numberline {B}Modèle Simulink et code}{40}{section.B}%
-\contentsline {paragraph}{Code de l'afficheur}{40}{paragraph*.109}%
+\contentsline {section}{\numberline {A}Matériel et caractéristiques des composants}{40}{appendix.A}%
 \contentsfinish 

@@ -41,10 +41,6 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{FC-N3A -- Câble TTL pour flash hors appareil photo Nikon}}
-      \field{urlday}{5}
-      \field{urlmonth}{12}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
       \verb{urlraw}
       \verb https://www.amazon.ca/dp/B00OLL936Q
       \endverb
@@ -74,10 +70,6 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{HVL-F28RM -- Flash externe, caractéristiques}}
-      \field{urlday}{7}
-      \field{urlmonth}{12}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
       \verb{urlraw}
       \verb https://www.sony.ca/fr/camera-accessories/products/hvl-f28rm/spec
       \endverb
@@ -107,10 +99,6 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{Off-Camera Shoe Cord OC-E4A -- Specifications}}
-      \field{urlday}{7}
-      \field{urlmonth}{12}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
       \verb{urlraw}
       \verb https://www.canon-europe.com/cameras/off-camera-shoe-cord-oc-e4a/specifications/
       \endverb
@@ -140,10 +128,6 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{V1 -- TTL Li-ion Round Head Camera Flash}}
-      \field{urlday}{7}
-      \field{urlmonth}{12}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
       \verb{urlraw}
       \verb https://godox.com/product-d/V1.html
       \endverb
@@ -233,10 +217,6 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{ESP32 Series Datasheet}}
-      \field{urlday}{15}
-      \field{urlmonth}{9}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
       \verb{urlraw}
       \verb https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
       \endverb
@@ -267,10 +247,6 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{ESP32-C3 Series Datasheet}}
-      \field{urlday}{7}
-      \field{urlmonth}{12}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
       \verb{urlraw}
       \verb https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf
       \endverb
@@ -300,85 +276,12 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{{Simulink Support Package for Arduino Hardware}}
-      \field{urlday}{15}
-      \field{urlmonth}{9}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
       \verb{urlraw}
       \verb https://www.mathworks.com/help/simulink/supportpkg/arduino_ug/
       \endverb
       \verb{url}
       \verb https://www.mathworks.com/help/simulink/supportpkg/arduino_ug/
       \endverb
-    \endentry
-    \entry{ele3312}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=7622da03731c893d44e5d9da3d5fc3d0}{%
-           family={{Polytechnique Montréal}},
-           familyi={P\bibinitperiod}}}%
-      }
-      \strng{namehash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{fullhash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{fullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{bibnamehash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{authorbibnamehash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{authornamehash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{authorfullhash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{authorfullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
-      \field{extraname}{1}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{Notes de cours}
-      \field{note}{Communication I2C}
-      \field{title}{{ELE3312 -- Microcontrôleurs et applications}}
-    \endentry
-    \entry{ele2611}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=7622da03731c893d44e5d9da3d5fc3d0}{%
-           family={{Polytechnique Montréal}},
-           familyi={P\bibinitperiod}}}%
-      }
-      \strng{namehash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{fullhash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{fullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{bibnamehash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{authorbibnamehash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{authornamehash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{authorfullhash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{authorfullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
-      \field{extraname}{2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{Notes de cours}
-      \field{note}{Filtres passe-bas du premier ordre}
-      \field{title}{{ELE2611 -- Circuits actifs}}
-    \endentry
-    \entry{phs1101}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=7622da03731c893d44e5d9da3d5fc3d0}{%
-           family={{Polytechnique Montréal}},
-           familyi={P\bibinitperiod}}}%
-      }
-      \strng{namehash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{fullhash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{fullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{bibnamehash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{authorbibnamehash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{authornamehash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{authorfullhash}{7622da03731c893d44e5d9da3d5fc3d0}
-      \strng{authorfullhashraw}{7622da03731c893d44e5d9da3d5fc3d0}
-      \field{extraname}{3}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{Notes de cours}
-      \field{note}{Moment d'une force et moment d'inertie}
-      \field{title}{{PHS1101 -- Mécanique pour ingénieurs}}
     \endentry
     \entry{ds3218}{manual}{}{}
       \name{author}{1}{}{%
@@ -421,8 +324,8 @@
       \strng{authornamehash}{095525d93e5c5f12cc95700663bfb4b0}
       \strng{authorfullhash}{095525d93e5c5f12cc95700663bfb4b0}
       \strng{authorfullhashraw}{095525d93e5c5f12cc95700663bfb4b0}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{note}{ASIN B085NHJYBV}

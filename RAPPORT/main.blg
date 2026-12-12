@@ -1,15 +1,15 @@
 [0] Config.pm:329> INFO - This is Biber 2.22
 [0] Config.pm:332> INFO - Logfile is 'main.blg'
-[127] biber:342> INFO - === Fri Dec 11, 2026, 22:43:20
-[158] Biber.pm:421> INFO - Reading 'main.bcf'
-[275] Biber.pm:1002> INFO - Found 14 citekeys in bib section 0
-[296] Biber.pm:4487> INFO - Processing section 0
-[316] Biber.pm:4680> INFO - Looking for bibtex file 'references.bib' for section 0
-[317] bibtex.pm:1713> INFO - LaTeX decoding ...
-[334] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
-[495] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'variable = shifted' with 'variable = non-ignorable'
-[495] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[495] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'fr-FR'
-[495] Biber.pm:4313> INFO - No sort tailoring available for locale 'fr-FR'
-[520] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[528] bbl.pm:779> INFO - Output to main.bbl
+[174] biber-MSWIN64:342> INFO - === 
+[249] Biber.pm:421> INFO - Reading 'main.bcf'
+[331] Biber.pm:1002> INFO - Found 11 citekeys in bib section 0
+[339] Biber.pm:4487> INFO - Processing section 0
+[355] Biber.pm:4680> INFO - Looking for bibtex file 'references.bib' for section 0
+[431] bibtex.pm:1713> INFO - LaTeX decoding ...
+[443] bibtex.pm:1519> INFO - Found BibTeX data source 'references.bib'
+[505] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'variable = shifted' with 'variable = non-ignorable'
+[505] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[505] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'fr-FR'
+[505] Biber.pm:4313> INFO - No sort tailoring available for locale 'fr-FR'
+[531] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[534] bbl.pm:779> INFO - Output to main.bbl
