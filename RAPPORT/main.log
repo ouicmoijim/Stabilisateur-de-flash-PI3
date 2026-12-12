@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.4)  10 DEC 2026 23:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.4)  11 DEC 2026 23:11
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2222,8 +2222,8 @@ st/fonts/enc/dvips/sourcesans/a_d4iwsr.enc}{/usr/share/texlive/texmf-dist/fonts
 /enc/dvips/sourcesans/a_44crgg.enc} <./figures/logos/symbole_poly.pdf> <./figur
 es/logos/logo_poly.pdf
 
-pdfTeX warning: pdflatex (file ./figures/logos/logo_poly.pdf): PDF inclusion: m
-ultiple pdfs with page group included in a single page
+pdfTeX warning: /usr/bin/pdflatex (file ./figures/logos/logo_poly.pdf): PDF inc
+lusion: multiple pdfs with page group included in a single page
 >]) (./pages/resume.tex
 LaTeX Font Info:    Font shape `T1/SourceSansThree-TLF/sb/n' will be
 (Font)              scaled to size 17.28pt on input line 6.
@@ -2459,23 +2459,23 @@ Package cleveref Info: loaded `french' language definitions on input line 66.
 ]
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 140.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 139.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 140.
+Package cleveref Info: loaded `french' language definitions on input line 139.
  [11]
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 156.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 155.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 156.
+Package cleveref Info: loaded `french' language definitions on input line 155.
  [12]
 LaTeX Font Info:    Font shape `T1/SourceSansThree-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 193.
+(Font)              scaled to size 8.0pt on input line 192.
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 221.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 220.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 221.
+Package cleveref Info: loaded `french' language definitions on input line 220.
  [13])
 (./sections/4_design_detaille.tex
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
@@ -2496,7 +2496,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-<figures/4_design_detaille/simulink_modele.png, id=488, 1339.25343pt x 678.2840
+<figures/4_design_detaille/simulink_modele.png, id=485, 1339.25343pt x 678.2840
 6pt>
 File: figures/4_design_detaille/simulink_modele.png Graphic file (type png)
 <use figures/4_design_detaille/simulink_modele.png>
@@ -2526,107 +2526,113 @@ LaTeX Warning: Command \' invalid in math mode on input line 115.
 Missing character: There is no é in font XCharter-Roman-tlf-ot1G!
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 190.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 181.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 190.
+Package cleveref Info: loaded `french' language definitions on input line 181.
 [17]
-<figures/4_design_detaille/schema_circuit.pdf, id=536, 795.93356pt x 581.2917pt
+<figures/4_design_detaille/schema_circuit.pdf, id=534, 795.93356pt x 581.2917pt
 >
 File: figures/4_design_detaille/schema_circuit.pdf Graphic file (type pdf)
 <use figures/4_design_detaille/schema_circuit.pdf>
 Package pdftex.def Info: figures/4_design_detaille/schema_circuit.pdf  used on 
-input line 213.
+input line 204.
 (pdftex.def)             Requested size: 448.42822pt x 327.50797pt.
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 214.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 205.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 214.
+Package cleveref Info: loaded `french' language definitions on input line 205.
  [18]
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 267.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 256.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 267.
+Package cleveref Info: loaded `french' language definitions on input line 256.
  [19 <./figures/4_design_detaille/schema_circuit.pdf>]
-<figures/4_design_detaille/code_filtre_median.png, id=572, 537.50812pt x 213.79
+<figures/4_design_detaille/code_filtre_median.png, id=571, 537.50812pt x 213.79
 875pt>
 File: figures/4_design_detaille/code_filtre_median.png Graphic file (type png)
 <use figures/4_design_detaille/code_filtre_median.png>
 Package pdftex.def Info: figures/4_design_detaille/code_filtre_median.png  used
- on input line 299.
+ on input line 278.
 (pdftex.def)             Requested size: 283.22162pt x 112.65381pt.
-File: figures/logos/logo_poly.pdf Graphic file (type pdf)
-<use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 304.
-(pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 304.
- [20 <./figures/4_design_detaille/code_filtre_median.png>]
-<figures/4_design_detaille/code_filtre_passe_bas.png, id=583, 301.125pt x 195.7
+<figures/4_design_detaille/code_filtre_passe_bas.png, id=574, 301.125pt x 195.7
 3125pt>
 File: figures/4_design_detaille/code_filtre_passe_bas.png Graphic file (type pn
 g)
 <use figures/4_design_detaille/code_filtre_passe_bas.png>
 Package pdftex.def Info: figures/4_design_detaille/code_filtre_passe_bas.png  u
-sed on input line 307.
+sed on input line 285.
 (pdftex.def)             Requested size: 160.48888pt x 104.32243pt.
-<figures/4_design_detaille/code_filtre_angle_mort.png, id=585, 876.27374pt x 37
+File: figures/logos/logo_poly.pdf Graphic file (type pdf)
+<use figures/logos/logo_poly.pdf>
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 286.
+(pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
+Package cleveref Info: loaded `french' language definitions on input line 286.
+ [20 <./figures/4_design_detaille/code_filtre_median.png>]
+<figures/4_design_detaille/code_filtre_angle_mort.png, id=584, 876.27374pt x 37
 5.65344pt>
 File: figures/4_design_detaille/code_filtre_angle_mort.png Graphic file (type p
 ng)
 <use figures/4_design_detaille/code_filtre_angle_mort.png>
 Package pdftex.def Info: figures/4_design_detaille/code_filtre_angle_mort.png  
-used on input line 317.
+used on input line 293.
 (pdftex.def)             Requested size: 448.42822pt x 192.23988pt.
-<figures/4_design_detaille/code_filtre_limiteur.png, id=587, 519.44063pt x 264.
+<figures/4_design_detaille/code_filtre_limiteur.png, id=586, 519.44063pt x 264.
 99pt>
 File: figures/4_design_detaille/code_filtre_limiteur.png Graphic file (type png
 )
 <use figures/4_design_detaille/code_filtre_limiteur.png>
 Package pdftex.def Info: figures/4_design_detaille/code_filtre_limiteur.png  us
-ed on input line 327.
+ed on input line 300.
 (pdftex.def)             Requested size: 273.77898pt x 139.66365pt.
-File: figures/logos/logo_poly.pdf Graphic file (type pdf)
-<use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 328.
-(pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 328.
- [21 <./figures/4_design_detaille/code_filtre_passe_bas.png> <./figures/4_desig
-n_detaille/code_filtre_angle_mort.png>]
-<figures/4_design_detaille/code_lecteur.png, id=595, 785.18344pt x 492.33937pt>
+<figures/4_design_detaille/code_lecteur.png, id=588, 785.18344pt x 492.33937pt>
 
 File: figures/4_design_detaille/code_lecteur.png Graphic file (type png)
 <use figures/4_design_detaille/code_lecteur.png>
 Package pdftex.def Info: figures/4_design_detaille/code_lecteur.png  used on in
-put line 334.
+put line 307.
 (pdftex.def)             Requested size: 424.82523pt x 266.38516pt.
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 358.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 308.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 358.
- [22 <./figures/4_design_detaille/code_filtre_limiteur.png> <./figures/4_design
-_detaille/code_lecteur.png>]
+Package cleveref Info: loaded `french' language definitions on input line 308.
+ [21 <./figures/4_design_detaille/code_filtre_passe_bas.png> <./figures/4_desig
+n_detaille/code_filtre_angle_mort.png> <./figures/4_design_detaille/code_filtre
+_limiteur.png>]
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 426.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 352.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 426.
- [23]
-Overfull \hbox (21.82135pt too wide) in paragraph at lines 429--429
+Package cleveref Info: loaded `french' language definitions on input line 352.
+ [22 <./figures/4_design_detaille/code_lecteur.png>]
+Overfull \hbox (21.82135pt too wide) in paragraph at lines 409--409
  \T1/zi4/m/n/10 figures/4_design_detaille/impression_adaptateur_camera 
  []
 
-
-Overfull \hbox (17.22136pt too wide) in paragraph at lines 433--433
+File: figures/logos/logo_poly.pdf Graphic file (type pdf)
+<use figures/logos/logo_poly.pdf>
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 410.
+(pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
+Package cleveref Info: loaded `french' language definitions on input line 410.
+[23]
+Overfull \hbox (17.22136pt too wide) in paragraph at lines 413--413
  \T1/zi4/m/n/10 figures/4_design_detaille/impression_adaptateur_flash 
+ []
+
+
+Underfull \hbox (badness 1215) in paragraph at lines 422--429
+[] []\T1/XCharter-TLF/b/n/10.95 (+20) Dé-ploie-ment du mo-dèle Si-mu-link sur l
+'ESP32:[] \T1/XCharter-TLF/m/n/10.95 (+20) Un script \T1/zi4/m/n/10.95 init_fla
+sh.m \T1/XCharter-TLF/m/n/10.95 (+20) charge le mo-dèle
  []
 
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 449.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 469.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 449.
+Package cleveref Info: loaded `french' language definitions on input line 469.
 [24]) (./sections/5_validation.tex
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
@@ -2634,132 +2640,164 @@ Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 6.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
 Package cleveref Info: loaded `french' language definitions on input line 6.
  [25]
-<figures/5_validation/photo_test_precision.png, id=650, 956.07187pt x 538.26094
+LaTeX Font Info:    Font shape `OT1/XCharter-TLF/m/it' will be
+(Font)              scaled to size 10.95pt on input line 32.
+LaTeX Font Info:    Font shape `OT1/XCharter-TLF/m/it' will be
+(Font)              scaled to size 8.0pt on input line 32.
+LaTeX Font Info:    Font shape `OT1/XCharter-TLF/m/it' will be
+(Font)              scaled to size 6.1pt on input line 32.
+<figures/5_validation/photo_test_precision.png, id=648, 956.07187pt x 538.26094
 pt>
 File: figures/5_validation/photo_test_precision.png Graphic file (type png)
 <use figures/5_validation/photo_test_precision.png>
 Package pdftex.def Info: figures/5_validation/photo_test_precision.png  used on
- input line 35.
+ input line 38.
 (pdftex.def)             Requested size: 354.02342pt x 199.30948pt.
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 62.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 60.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 62.
+LaTeX Font Info:    Font shape `OT1/XCharter-TLF/m/it' will be
+(Font)              scaled to size 10.0pt on input line 60.
+LaTeX Font Info:    Font shape `OT1/XCharter-TLF/m/it' will be
+(Font)              scaled to size 7.3pt on input line 60.
+LaTeX Font Info:    Font shape `OT1/XCharter-TLF/m/it' will be
+(Font)              scaled to size 5.5pt on input line 60.
+Package cleveref Info: loaded `french' language definitions on input line 60.
  [26
 
- <./figures/5_validation/photo_test_precision.png>]
-<figures/5_validation/photo_test_vitesse_rotation.png, id=664, 966.61125pt x 74
+{/usr/share/texlive/texmf-dist/fonts/enc/dvips/xcharter/xch_uaipw4.enc} <./figu
+res/5_validation/photo_test_precision.png>]
+File: figures/logos/logo_poly.pdf Graphic file (type pdf)
+<use figures/logos/logo_poly.pdf>
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 113.
+(pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
+Package cleveref Info: loaded `french' language definitions on input line 113.
+ [27]
+<figures/5_validation/photo_test_vitesse_rotation.png, id=676, 966.61125pt x 74
 5.28438pt>
 File: figures/5_validation/photo_test_vitesse_rotation.png Graphic file (type p
 ng)
 <use figures/5_validation/photo_test_vitesse_rotation.png>
 Package pdftex.def Info: figures/5_validation/photo_test_vitesse_rotation.png  
-used on input line 106.
+used on input line 116.
 (pdftex.def)             Requested size: 354.02342pt x 272.96474pt.
+LaTeX Font Info:    Font shape `OT1/XCharter-TLF/m/n' will be
+(Font)              scaled to size 9.0pt on input line 146.
+LaTeX Font Info:    Font shape `OT1/XCharter-TLF/m/n' will be
+(Font)              scaled to size 6.6pt on input line 146.
+LaTeX Font Info:    Font shape `OML/zchmi/m/it' will be
+(Font)              scaled to size 9.0pt on input line 146.
+LaTeX Font Info:    Font shape `OML/zchmi/m/it' will be
+(Font)              scaled to size 6.6pt on input line 146.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 9.0pt on input line 146.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 6.6pt on input line 146.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 9.0pt on input line 146.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 6.6pt on input line 146.
+LaTeX Font Info:    Font shape `OT1/XCharter-TLF/m/it' will be
+(Font)              scaled to size 9.0pt on input line 146.
+LaTeX Font Info:    Font shape `OT1/XCharter-TLF/m/it' will be
+(Font)              scaled to size 6.6pt on input line 146.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 9.0pt on input line 146.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 6.6pt on input line 146.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 9.0pt on input line 146.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 6.6pt on input line 146.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 9.0pt on input line 146.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 6.6pt on input line 146.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 9.0pt on input line 146.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 6.6pt on input line 146.
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 107.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 152.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 107.
- [27]
-LaTeX Font Info:    Font shape `OT1/XCharter-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 136.
-LaTeX Font Info:    Font shape `OT1/XCharter-TLF/m/n' will be
-(Font)              scaled to size 6.6pt on input line 136.
-LaTeX Font Info:    Font shape `OML/zchmi/m/it' will be
-(Font)              scaled to size 9.0pt on input line 136.
-LaTeX Font Info:    Font shape `OML/zchmi/m/it' will be
-(Font)              scaled to size 6.6pt on input line 136.
-LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 9.0pt on input line 136.
-LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 6.6pt on input line 136.
-LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 9.0pt on input line 136.
-LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 6.6pt on input line 136.
-LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 9.0pt on input line 136.
-LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 6.6pt on input line 136.
-LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 9.0pt on input line 136.
-LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 6.6pt on input line 136.
-LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 9.0pt on input line 136.
-LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 6.6pt on input line 136.
-LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 9.0pt on input line 136.
-LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 6.6pt on input line 136.
-File: figures/logos/logo_poly.pdf Graphic file (type pdf)
-<use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 155.
-(pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 155.
+Package cleveref Info: loaded `french' language definitions on input line 152.
  [28 <./figures/5_validation/photo_test_vitesse_rotation.png>]
-<figures/5_validation/photo_test_vitesse_reaction1.png, id=686, 907.13907pt x 6
+<figures/5_validation/photo_test_vitesse_reaction1.png, id=687, 907.13907pt x 6
 81.29532pt>
 File: figures/5_validation/photo_test_vitesse_reaction1.png Graphic file (type 
 png)
 <use figures/5_validation/photo_test_vitesse_reaction1.png>
 Package pdftex.def Info: figures/5_validation/photo_test_vitesse_reaction1.png 
- used on input line 167.
+ used on input line 184.
 (pdftex.def)             Requested size: 226.57297pt x 170.15707pt.
-<figures/5_validation/photo_test_vitesse_reaction2.png, id=687, 901.11656pt x 6
+<figures/5_validation/photo_test_vitesse_reaction2.png, id=688, 901.11656pt x 6
 85.05937pt>
 File: figures/5_validation/photo_test_vitesse_reaction2.png Graphic file (type 
 png)
 <use figures/5_validation/photo_test_vitesse_reaction2.png>
 Package pdftex.def Info: figures/5_validation/photo_test_vitesse_reaction2.png 
- used on input line 173.
+ used on input line 190.
 (pdftex.def)             Requested size: 226.57297pt x 172.24701pt.
-<figures/5_validation/photo_test_vitesse_reaction3.png, id=688, 901.86937pt x 6
+<figures/5_validation/photo_test_vitesse_reaction3.png, id=689, 901.86937pt x 6
 83.55376pt>
 File: figures/5_validation/photo_test_vitesse_reaction3.png Graphic file (type 
 png)
 <use figures/5_validation/photo_test_vitesse_reaction3.png>
 Package pdftex.def Info: figures/5_validation/photo_test_vitesse_reaction3.png 
- used on input line 180.
+ used on input line 197.
 (pdftex.def)             Requested size: 226.57297pt x 171.72243pt.
-<figures/5_validation/photo_test_vitesse_reaction4.png, id=689, 998.22937pt x 7
+<figures/5_validation/photo_test_vitesse_reaction4.png, id=690, 998.22937pt x 7
 21.94719pt>
 File: figures/5_validation/photo_test_vitesse_reaction4.png Graphic file (type 
 png)
 <use figures/5_validation/photo_test_vitesse_reaction4.png>
 Package pdftex.def Info: figures/5_validation/photo_test_vitesse_reaction4.png 
- used on input line 186.
+ used on input line 203.
 (pdftex.def)             Requested size: 226.57297pt x 163.86319pt.
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 214.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 209.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 214.
- [29 <./figures/5_validation/photo_test_vitesse_reaction1.png> <./figures/5_val
+Package cleveref Info: loaded `french' language definitions on input line 209.
+
+[29]
+File: figures/logos/logo_poly.pdf Graphic file (type pdf)
+<use figures/logos/logo_poly.pdf>
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 260.
+(pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
+Package cleveref Info: loaded `french' language definitions on input line 260.
+ [30 <./figures/5_validation/photo_test_vitesse_reaction1.png> <./figures/5_val
 idation/photo_test_vitesse_reaction2.png> <./figures/5_validation/photo_test_vi
 tesse_reaction3.png> <./figures/5_validation/photo_test_vitesse_reaction4.png>]
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
-Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 271.
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 308.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
-Package cleveref Info: loaded `french' language definitions on input line 271.
- [30]) (./sections/6_developpement_durable.tex
+Package cleveref Info: loaded `french' language definitions on input line 308.
+ [31]) (./sections/6_developpement_durable.tex
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
 Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 6.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
 Package cleveref Info: loaded `french' language definitions on input line 6.
- [31])
+ [32])
 (./sections/7_conclusion.tex
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
 Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 6.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
 Package cleveref Info: loaded `french' language definitions on input line 6.
- [32
+ [33
+
+]
+File: figures/logos/logo_poly.pdf Graphic file (type pdf)
+<use figures/logos/logo_poly.pdf>
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 97.
+(pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
+Package cleveref Info: loaded `french' language definitions on input line 97.
+ [34
 
 ]) (./sections/8_apprentissage_continu.tex
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
@@ -2767,18 +2805,21 @@ File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 6.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
 Package cleveref Info: loaded `french' language definitions on input line 6.
+[35])
+File: figures/logos/logo_poly.pdf Graphic file (type pdf)
+<use figures/logos/logo_poly.pdf>
+Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 39.
+(pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
+Package cleveref Info: loaded `french' language definitions on input line 39.
+ [36
 
-[33
-
-])
+]
 File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly.pdf>
 Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 41.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
 Package cleveref Info: loaded `french' language definitions on input line 41.
- [34
-
-]
+ [37]
 LaTeX Font Info:    Font shape `T1/XCharter-TLF/m/sc' will be
 (Font)              scaled to size 10.0pt on input line 42.
 Package microtype Info: Character `029' is missing
@@ -2792,7 +2833,7 @@ File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 6.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
 Package cleveref Info: loaded `french' language definitions on input line 6.
- [35
+ [38
 
 
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/xcharter/xch_yelf2i.enc}]) (./an
@@ -2802,7 +2843,7 @@ File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 6.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
 Package cleveref Info: loaded `french' language definitions on input line 6.
- [36
+ [39
 
 ])
 (./pages/quatrieme.tex
@@ -2811,16 +2852,16 @@ File: figures/logos/logo_poly.pdf Graphic file (type pdf)
 Package pdftex.def Info: figures/logos/logo_poly.pdf  used on input line 6.
 (pdftex.def)             Requested size: 68.18446pt x 27.03003pt.
 Package cleveref Info: loaded `french' language definitions on input line 6.
- [37
+ [40
 
 ]
-<figures/logos/symbole_poly_blanc.pdf, id=779, 191.59378pt x 191.59378pt>
+<figures/logos/symbole_poly_blanc.pdf, id=821, 191.59378pt x 191.59378pt>
 File: figures/logos/symbole_poly_blanc.pdf Graphic file (type pdf)
 <use figures/logos/symbole_poly_blanc.pdf>
 Package pdftex.def Info: figures/logos/symbole_poly_blanc.pdf  used on input li
 ne 11.
 (pdftex.def)             Requested size: 156.49014pt x 156.49982pt.
-<figures/logos/logo_poly_blanc.pdf, id=780, 176.98624pt x 70.16212pt>
+<figures/logos/logo_poly_blanc.pdf, id=822, 176.98624pt x 70.16212pt>
 File: figures/logos/logo_poly_blanc.pdf Graphic file (type pdf)
 <use figures/logos/logo_poly_blanc.pdf>
 Package pdftex.def Info: figures/logos/logo_poly_blanc.pdf  used on input line 
@@ -2828,12 +2869,12 @@ Package pdftex.def Info: figures/logos/logo_poly_blanc.pdf  used on input line
 (pdftex.def)             Requested size: 199.16928pt x 78.95573pt.
 LaTeX Font Info:    Font shape `TS1/SourceSansThree-TLF/m/n' will be
 (Font)              scaled to size 10.0pt on input line 19.
-) [38
+) [41
 
  <./figures/logos/symbole_poly_blanc.pdf> <./figures/logos/logo_poly_blanc.pdf
 
-pdfTeX warning: pdflatex (file ./figures/logos/logo_poly_blanc.pdf): PDF inclus
-ion: multiple pdfs with page group included in a single page
+pdfTeX warning: /usr/bin/pdflatex (file ./figures/logos/logo_poly_blanc.pdf): P
+DF inclusion: multiple pdfs with page group included in a single page
 >] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (./main.aux
@@ -2850,11 +2891,11 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 82948 strings out of 468489
- 2025575 string characters out of 5440514
- 3189525 words of memory out of 6000000
- 109911 multiletter control sequences out of 15000+600000
- 948517 words of font info for 603 fonts, out of 8000000 for 9000
+ 83032 strings out of 468489
+ 2027698 string characters out of 5440514
+ 3198680 words of memory out of 6000000
+ 109929 multiletter control sequences out of 15000+600000
+ 990085 words of font info for 641 fonts, out of 8000000 for 9000
  430 hyphenation exceptions out of 8191
  91i,19n,134p,1197b,2191s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4
@@ -2867,10 +2908,10 @@ ter-Roman.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/xcharter/XChart
 erMathMI.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txexs.pfb>
 </usr/share/texlive/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/public/newtx/txsys.pfb>
-Output written on main.pdf (42 pages, 9249570 bytes).
+Output written on main.pdf (45 pages, 9264992 bytes).
 PDF statistics:
- 900 PDF objects out of 1000 (max. 8388607)
- 702 compressed objects within 8 object streams
- 208 named destinations out of 1000 (max. 500000)
- 140841 words of extra memory for PDF output out of 154059 (max. 10000000)
+ 950 PDF objects out of 1000 (max. 8388607)
+ 750 compressed objects within 8 object streams
+ 220 named destinations out of 1000 (max. 500000)
+ 171561 words of extra memory for PDF output out of 184870 (max. 10000000)
 

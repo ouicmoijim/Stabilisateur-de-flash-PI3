@@ -106,7 +106,7 @@ ne contient donc aucun changement rapide de valeurs. Le filtre enchaîne quatre 
 ci-dessous dans l'ordre où elles sont appliquées. Chaque étape peut être
 désactivée en mettant son paramètre à zéro dans le masque du bloc sur le \textit{Simulink}. Au premier
 pas de calcul, toutes les mémoires du filtre prennent la valeur de l'entrée,
-ce qui évite un saut du flash au démarrage. Dans ce qui suit, \(n\) sera le
+ce qui évite un saut du flash au démarrage. Le code de chaque étape du filtre est montré à la section \cref{sec:circuits}.Dans ce qui suit, \(n\) sera le
 numéro de l'échantillon.
 
 \subparagraph{1. Filtre médian sur trois points} La sortie de cette étape
@@ -140,13 +140,12 @@ fréquence de coupure vaut
   \label{eq:fc}
 \end{equation}
 Les tremblements de la main et le bruit du capteur sont plus rapides que cette
-fréquence et sont donc atténués. Les rotations volontaires de la 
-caméra passent presque intactes.
+fréquence et sont donc atténués. Les mouvements volontaires sont donc presque intactes.
 
 \subparagraph{3. Angle mort} Le flash ne bouge pas tant que la sortie du
 passe-bas reste à moins de \(\delta = \ang{2}\) de la dernière valeur
 envoyée. Dès que l'écart dépasse \ang{2}, la commande suit la nouvelle valeur
-sans délai. Un recentrage évite qu'une petite erreur reste en permanence. Si
+sans délai. Ensuite, le recentrage évite qu'une petite erreur reste en permanence. Si
 un écart de plus de \(\varepsilon = \ang{0,5}\) dure plus de
 \(t_r = \qty{1}{\second}\), le flash est corrigé une fois. Le code de cette
 étape est présenté à la \cref{fig:code-angle-mort}.
@@ -154,38 +153,30 @@ un écart de plus de \(\varepsilon = \ang{0,5}\) dure plus de
 \subparagraph{4. Limiteur de vitesse} La commande ne peut pas varier de plus
 de \(v_{\max} T_e = \ang{6}\) par période, soit
 \(v_{\max} = \qty{300}{\degree\per\second}\). Cette vitesse reste au-dessus
-de la cible de \qty{90}{\degree\per\second} de la spécification S2, mais le
+de la cible de \qty{90}{\degree\per\second}, mais le
 servomoteur démarre et s'arrête plus doucement. Le code de cette étape est
 présenté à la \cref{fig:code-limiteur}.
 
 Le \cref{tab:filtre} résume les paramètres retenus. Ils ont été ajustés
-par essais sur le prototype, en cherchant le compromis entre un flash
-immobile au repos et une réaction rapide aux vrais mouvements.
+par essais sur le prototype avec des plusieurs itération et en cherchant le compromis entre un flash immobile au repos avec une erreur minime et une réaction rapide avec grande vitesse.
 
 \begin{table}[H]
   \centering
   \caption{Paramètres du filtre anti-nervosité}
   \label{tab:filtre}
-  \begin{tabularx}{\linewidth}{@{}lccL@{}}
+  \begin{tabular}{@{}lcc@{}}
     \toprule
-    \ent{Paramètre} & \ent{Symbole} & \ent{Valeur} & \ent{Effet} \\
+    \ent{Paramètre} & \ent{Symbole} & \ent{Valeur} \\
     \midrule
-    Période d'échantillonnage & \(T_e\) & \qty{0,02}{\second}
-      & Identique à celle de la lecture du capteur \\
-    Filtre médian & -- & Activé
-      & Rejette les chocs d'un seul échantillon \\
-    Constante de temps & \(\tau\) & \qty{0,1}{\second}
-      & Coupe le bruit au-delà d'environ \qty{1,6}{\hertz} \\
-    Angle mort & \(\delta\) & \ang{2}
-      & Flash immobile pour les petites variations \\
-    Délai avant recentrage & \(t_r\) & \qty{1}{\second}
-      & Durée d'un petit écart stable avant correction \\
-    Écart minimal de recentrage & \(\varepsilon\) & \ang{0,5}
-      & Erreur résiduelle maximale due au filtre \\
-    Vitesse maximale & \(v_{\max}\) & \qty{300}{\degree\per\second}
-      & Limite la variation à \ang{6} par période \\
+    Période d'échantillonnage & \(T_e\) & \qty{0,02}{\second} \\
+    Filtre médian & -- & Activé \\
+    Constante de temps & \(\tau\) & \qty{0,1}{\second} \\
+    Angle mort & \(\delta\) & \ang{2} \\
+    Délai avant recentrage & \(t_r\) & \qty{1}{\second} \\
+    Écart minimal de recentrage & \(\varepsilon\) & \ang{0,5} \\
+    Vitesse maximale & \(v_{\max}\) & \qty{300}{\degree\per\second} \\
     \bottomrule
-  \end{tabularx}
+  \end{tabular}
 \end{table}
 
 \paragraph{Blocs de test} Le modèle contient aussi des blocs qui ne servent
@@ -220,10 +211,7 @@ broche de l'ESP32 adapté à la façon dont il communique.
     soit SDA pour les données et SCL pour l'horloge. Ils sont reliés à deux
     bus séparés. Le capteur utilise GPIO21 (SDA) et GPIO22 (SCL), à
     l'adresse \texttt{0x68}. L'écran utilise GPIO23 (SDA) et GPIO18 (SCL), à
-    l'adresse \texttt{0x3C}. Comme les deux adresses sont différentes, un
-    seul bus aurait pu suffire. Les séparer a toutefois l'avantage de rendre
-    les deux programmes indépendants, puisqu'aucun ne modifie la
-    configuration du bus de l'autre.
+    l'adresse \texttt{0x3C}.
   \item \textbf{Boutons.} Chaque bouton utilise une entrée numérique
     (GPIO25, GPIO26 et GPIO27) et relie cette broche à la masse. Aucune
     résistance externe n'est nécessaire, puisque la résistance de rappel
@@ -231,14 +219,14 @@ broche de l'ESP32 adapté à la façon dont il communique.
     lorsque le bouton est relâché et 0 lorsqu'il est enfoncé.
   \item \textbf{Servomoteur.} Son fil de signal utilise une sortie MLI, la
     broche GPIO13. Ses fils d'alimentation sont reliés directement aux
-    quatre piles AA, sans passer par l'ESP32. La borne négative des piles est
-    reliée à la masse de l'ESP32. Sans cette masse commune, le signal MLI
-    n'aurait pas de référence et le servomoteur ne pourrait pas le lire.
-  \item \textbf{Alimentation.} La pile de \qty{9}{\volt} est reliée par un
-    câble coaxial au module ELEGOO Power MB V2, qui abaisse la tension à
+    quatre piles AA, sans passer par l'ESP32. Alors, le seul lien qu'il y a entre 
+    le servomoteur et le reste du système est la connexion qui sert à envoyer
+     la commande. La borne négative des piles est
+    reliée à la masse de l'ESP32.
+  \item \textbf{Alimentation.} La pile de \qty{9}{\volt} est reliée au module ELEGOO Power MB V2, qui abaisse la tension à
     \qty{5}{\volt}. Cette sortie alimente la broche VIN de l'ESP32 et le
-    GY-521, qui possède son propre régulateur. Le régulateur intégré à
-    l'ESP32 fournit ensuite le \qty{3,3}{\volt} sur la broche 3V3, qui
+    GY-521. Le régulateur intégré à l'ESP32 fournit ensuite le 
+    \qty{3,3}{\volt} sur la broche 3V3, qui
     alimente l'écran. Toutes les masses sont reliées aux broches GND.
 \end{itemize}
 
@@ -274,53 +262,38 @@ de l'affichage, écrits en C++ et intégrés avec \textit{IO Device Builder}.
 Les deux premiers codes sont présentés ci-dessous. Le code de l'afficheur
 est présenté à l'\cref{ann:code}.
 
-\paragraph{Code du filtre anti-nervosité} Ce code existe pour rendre le
-système moins sensible. Avant son ajout, le flash bougeait constamment,
-puisque le servomoteur corrigeait rapidement chaque petite erreur causée par
-le bruit du capteur et les tremblements de la main (\cref{sec:iterations}).
-Le bloc reçoit la correction \(u\) calculée par le bloc de soustraction et
-ses sept paramètres, réglables dans le masque du bloc (\cref{tab:filtre}).
-Les variables déclarées \texttt{persistent} gardent leur valeur d'un pas de
-calcul à l'autre. Elles mémorisent les deux échantillons précédents
-(\texttt{x1}, \texttt{x2}), la sortie de chaque étape (\texttt{yf},
-\texttt{yh}, \texttt{yr}) et le compteur du recentrage (\texttt{cnt}). Au
-premier appel, elles prennent toutes la valeur de l'entrée, ce qui évite un
-saut du flash au démarrage. Le code applique ensuite les quatre étapes
-décrites à la \cref{sec:modelisation}, chacune dans un bloc \texttt{if} qui
-est sauté lorsque son paramètre vaut zéro.
+\paragraph{Code du filtre anti-nervosité} Ce code rend le système moins
+sensible au bruit du capteur et aux tremblements de la main
+(\cref{sec:iterations}). Il reçoit la correction \(u\) et les sept
+paramètres du \cref{tab:filtre}. Les variables \texttt{persistent} gardent
+leur valeur d'un pas à l'autre et prennent la valeur de l'entrée au premier
+appel, ce qui évite un saut du flash au démarrage. Chacune des quatre étapes
+(\cref{sec:modelisation}) est sautée lorsque son paramètre vaut zéro.
 
-La \cref{fig:code-median} présente la première étape, le filtre médian sur
-trois points. La valeur du milieu est obtenue avec des fonctions
-\texttt{min} et \texttt{max} (\cref{eq:median}), puis les deux échantillons
-précédents sont décalés pour le prochain pas.
+La \cref{fig:code-median} présente le filtre médian sur trois points,
+calculé avec \texttt{min} et \texttt{max} (\cref{eq:median}).
 
 \figurePoly[0.6\linewidth]{4_design_detaille/code_filtre_median}
   {Code du filtre médian sur trois points}
   {fig:code-median}
 
-La \cref{fig:code-passe-bas} présente la deuxième étape, le passe-bas. Le
-coefficient \texttt{a} est calculé à partir de \(T_e\) et de \(\tau\), puis
-la sortie \texttt{yf} avance d'une fraction de l'écart (\cref{eq:passe-bas}).
+La \cref{fig:code-passe-bas} présente le passe-bas, dont la sortie avance
+d'une fraction \texttt{a} de l'écart à chaque pas (\cref{eq:passe-bas}).
 
 \figurePoly[0.34\linewidth]{4_design_detaille/code_filtre_passe_bas}
   {Code du filtre passe-bas}
   {fig:code-passe-bas}
 
-La \cref{fig:code-angle-mort} présente la troisième étape, l'angle mort. La
-valeur maintenue \texttt{yh} n'est mise à jour que si l'écart dépasse
-\texttt{delta}. Sinon, le compteur \texttt{cnt} mesure depuis combien de pas
-un petit écart persiste, et le recentrage se fait lorsque
-\texttt{cnt*Te} atteint \texttt{t\_recal}.
+La \cref{fig:code-angle-mort} présente l'angle mort. La sortie n'est mise à
+jour que si l'écart dépasse \texttt{delta}, sauf si un petit écart persiste
+assez longtemps pour déclencher le recentrage.
 
 \figurePoly[0.95\linewidth]{4_design_detaille/code_filtre_angle_mort}
   {Code de l'angle mort avec recentrage}
   {fig:code-angle-mort}
 
-La \cref{fig:code-limiteur} présente la dernière étape, le limiteur de
-vitesse. Le pas maximal \texttt{pas} est calculé à partir de
-\texttt{v\_max}, et la variation de \texttt{yr} est bornée entre
-\texttt{-pas} et \texttt{pas} avec \texttt{min} et \texttt{max}. La sortie
-\texttt{y} du filtre est enfin la valeur \texttt{yr}.
+La \cref{fig:code-limiteur} présente le limiteur de vitesse, qui borne la
+variation de la sortie à \texttt{pas} par période.
 
 \figurePoly[0.58\linewidth]{4_design_detaille/code_filtre_limiteur}
   {Code du limiteur de vitesse}
@@ -333,39 +306,17 @@ présente le code C++ du bloc \texttt{LecteurV1}.
   {Code de lecture de l'accéléromètre (\texttt{LecteurV1.cpp})}
   {fig:code-lecteur}
 
-Ce code est la fonction \texttt{stepFunctionLecteurV1}, que le bloc créé
-avec \textit{IO Device Builder} appelle toutes les \qty{20}{\milli\second}.
-Une seconde fonction, \texttt{setupFunctionLecteurV1}, non montrée, s'exécute
-une seule fois au démarrage. Elle ouvre le bus I\textsuperscript{2}C
-\texttt{Wire1} sur les broches 21 et 22, puis écrit 0 dans le registre
-\texttt{0x6B} du MPU-6050 pour le sortir du mode veille. À chaque pas, la
-fonction de la \cref{fig:code-lecteur} indique d'abord au capteur, à
-l'adresse \texttt{0x68}, le registre de départ \texttt{0x3D}. Elle lui
-demande ensuite quatre octets, soit les octets fort et faible de \(a_y\), puis
-ceux de \(a_z\)~\cite{mpu6050}. Chaque paire d'octets est combinée en un
-entier signé de 16 bits, en décalant l'octet fort de 8 bits vers la gauche
-puis en y ajoutant l'octet faible. L'angle est enfin calculé avec la fonction
-\texttt{atan2}, puis converti en degrés, comme dans
-l'\cref{eq:angle-camera}. Il est renvoyé au modèle par la sortie
-\texttt{angle\_X}. Seuls ces deux axes sont lus, ce qui réduit la quantité de
-données échangées sur le bus à chaque pas. Les entrées \texttt{SDA} et
-\texttt{SCL} ne sont pas utilisées dans le calcul. Elles servent seulement à
-indiquer les broches du bus au bloc Simulink.
+Le bloc créé avec \textit{IO Device Builder} appelle cette fonction toutes
+les \qty{20}{\milli\second}. Au démarrage, une autre fonction ouvre le bus
+I\textsuperscript{2}C sur les broches 21 et 22 et sort le MPU-6050 du mode
+veille. À chaque pas, le code lit quatre octets à partir du registre
+\texttt{0x3D}, soit les valeurs de \(a_y\) et de \(a_z\).
+Chaque paire d'octets est combinée en un entier signé de 16 bits. L'angle est
+ensuite calculé avec \texttt{atan2}, converti en degrés
+(\cref{eq:angle-camera}) et renvoyé au modèle. Seuls ces deux axes sont lus
+pour limiter les échanges sur le bus.
 
-\paragraph{Plage de commande} Le bloc \textit{Standard Servo Write} limite
-la commande entre 0 et 180. Avec le gain de \num{0,728} et le décalage de \num{68,5} (\cref{sec:modelisation}), l'angle du flash par
-rapport à la caméra peut donc varier entre
-\begin{equation}
-  \frac{0 - 68{,}5}{0{,}728} \approx \ang{-94}
-  \qquad \text{et} \qquad
-  \frac{180 - 68{,}5}{0{,}728} \approx \ang{153} .
-  \label{eq:plage}
-\end{equation}
-Cette plage couvre les cinq angles prédéfinis du mode manuel. En mode
-automatique, une correction \(\theta_d - \theta_c\) qui sort de cette plage
-est saturée, et le flash s'arrête à sa butée.
-
-\paragraph{Couple requis} Le couple nécessaire pour maintenir le flash de
+\paragraph{Couple requis} Pour choisir le moteur, il est important de choisir un moteur assez fort pour bouger le flash. Le couple nécessaire pour maintenir le flash de
 masse \(m\), dont le centre de masse se trouve à une distance \(d\) de l'axe
 du servomoteur, est donné par la définition du moment d'une
 force~\cite{phs1101}.
@@ -376,35 +327,65 @@ force~\cite{phs1101}.
 Le DS3218 offre un couple d'environ \qty{20}{\kilo\gram\centi\metre}, soit environ
 \qty{1,96}{\newton\metre}~\cite{ds3218}.
 
-\aRemplir{Masse \(m\) du flash avec l'extrémité du câble et l'adaptateur,
-distance \(d\) entre le centre de masse et l'axe, couple calculé et marge
-par rapport à \qty{1,96}{\newton\metre}.}
+Le cas le plus exigeant se produit lorsque le flash est à l'horizontale, car
+le bras de levier est alors maximal. La masse \(m\) est estimée à
+\qty{0,4}{\kilo\gram}, ce qui comprend un flash avec ses piles, l'extrémité du
+câble TTL et l'adaptateur. Le centre de masse est estimé à
+\(d = \qty{20}{\centi\metre}\) de l'axe. Ces valeurs sont des estimations
+prudentes, puisque la masse et le centre de masse varient selon le modèle de
+flash. Avec l'\cref{eq:couple}, on obtient
+\begin{equation}
+  \tau = \qty{0,4}{\kilo\gram} \times \qty{9,81}{\metre\per\second\squared}
+  \times \qty{0,20}{\metre} \approx \qty{0,78}{\newton\metre}
+  \approx \qty{8}{\kilo\gram\centi\metre} .
+\end{equation}
+Ce couple ne suffit que pour maintenir le flash immobile. Le servomoteur
+doit aussi l'accélérer et résister aux chocs de mouvements. Un facteur de sécurité de 2 est donc appliqué, ce qui donne un
+couple requis d'environ \qty{16}{\kilo\gram\centi\metre}. Le DS3218 offre donc une marge de sécurité par rapport à ce besoin.
 
 \paragraph{Tension requise} Le DS3218 fonctionne entre \num{4,8} et
 \qty{6,8}{\volt}~\cite{ds3218}. Quatre piles AA en série donnent une tension
 nominale de \qty{6}{\volt}, et \qty{5,8}{\volt} ont été mesurés sur le
-prototype. Cette tension se situe dans la plage permise sans régulateur, ce
-qui évite les pertes d'un convertisseur sur la source qui fournit le plus
-de courant. L'ESP32 est alimenté à \qty{5}{\volt} sur sa broche VIN, et son
-régulateur interne fournit le \qty{3,3}{\volt} de la logique. Le signal MLI
-de \qty{3,3}{\volt} produit par la broche GPIO13 est reconnu par le
-servomoteur, même si celui-ci est alimenté à une tension plus élevée.
+prototype. Cette tension se situe dans la plage permise sans régulateur. L'ESP32 est alimenté à \qty{5}{\volt} sur sa broche VIN, et il fournit le \qty{3,3}{\volt}.
 
 % ---------------------------------------------------------------------
 \subsection{Réalisation du prototype}\label{sec:prototype}
 
-\guide{Test de chaque module sur breadboard, puis sur plaque de
-prototypage. Intégration mécanique (module sur la caméra, servomoteur et
-flash), modèle 3D pour relier les parties, déploiement du modèle Simulink
-sur l'ESP32.}
+%\guide{Test de chaque module sur breadboard, puis sur plaque de
+%prototypage. Intégration mécanique (module sur la caméra, servomoteur et
+%flash), modèle 3D pour relier les parties, déploiement du modèle Simulink
+%sur l'ESP32.}
 
-\paragraph{Tests sur platine d'essai} \dots
 
-\paragraph{Assemblage sur plaque de prototypage} \dots
 
-\paragraph{Modèle 3D et intégration mécanique} L'impression 3D n'est pas
-au cœur du projet, mais trois pièces ont dû être modélisées dans Autodesk
-Fusion 360, puis imprimées en PLA pour assembler le prototype. La première
+La réalisation s'est faite en trois étapes, soit des essais sur platine
+d'essai, l'assemblage sur une plaque de prototypage, puis l'intégration
+mécanique sur la caméra.
+
+\paragraph{Tests sur platine d'essai} Chaque composant a d'abord été testé
+seul avec l'ESP32 sur une platine d'essai. Le servomoteur et l'écran ont été
+essayés avec de courts programmes écrits dans Arduino IDE. Le premier envoie
+des impulsions sur
+GPIO13 pour vérifier les positions extrêmes et le centre. Le second affiche
+du texte et une petite image sur l'écran. Le servomoteur a ensuite été
+commandé à partir d'un modèle Simulink de test, ce qui a confirmé que la
+chaîne de déploiement fonctionnait avant de construire le modèle complet.
+Les modules ont ensuite été ajoutés un à un sur la même platine. C'est à
+cette étape que les problèmes d'alimentation sont apparus
+(\cref{sec:iterations}).
+
+\paragraph{Assemblage sur plaque de prototypage} Une fois le circuit
+validé, il a été soudé sur une plaque de prototypage de
+\qtyproduct{60 x 80}{\milli\metre}. Cette plaque porte l'ESP32, le GY-521,
+l'écran, les trois boutons et les connecteurs vers le servomoteur et le
+module d'alimentation. L'écran et les boutons sont placés en haut de la
+plaque pour rester visibles et accessibles une fois dans le boîtier. Le
+GY-521 est aussi sur la plaque, qui repose à plat dans le boîtier. Il reste
+ainsi aligné avec les axes de la caméra. Le port USB de l'ESP32 reste aussi
+accessible pour reprogrammer la carte sans ouvrir le boîtier.
+
+\paragraph{Modèle 3D et intégration mécanique} L'impression 3D à été nécessaire au projet. Trois pièces ont dû être modélisées dans Autodesk
+Fusion 360, puis imprimées en PLA sur une imprimante Bambu Lab X1 Carbon. La première
 est le boîtier du module fixé sous la caméra (\cref{sec:architecture}),
 présenté à la \cref{fig:impression-boitier}. Une porte coulissante donne
 accès aux piles, et le couvercle s'enlève facilement, ce qui permet de
@@ -416,9 +397,8 @@ servomoteur. Deux adaptateurs relient ensuite
 le servomoteur aux extrémités du câble TTL. Le premier fixe le corps du
 servomoteur à l'extrémité du câble insérée dans la griffe de la caméra
 (\cref{fig:impression-adaptateur-camera}). Le second relie le palonnier du
-servomoteur, soit la pièce qui tourne sur son axe, à l'extrémité du câble
-qui porte le flash (\cref{fig:impression-adaptateur-flash}). C'est donc ce
-second adaptateur qui fait pivoter le flash.
+servomoteur à l'extrémité du câble
+qui porte le flash (\cref{fig:impression-adaptateur-flash}).
 
 \figurePoly[0.6\linewidth]{4_design_detaille/impression_boitier}
   {Boîtier imprimé du module fixé sous la caméra}
@@ -439,14 +419,25 @@ présenté à la \cref{fig:prototype}.
   {Prototype final assemblé}
   {fig:prototype}
 
-\paragraph{Déploiement du modèle Simulink sur l'ESP32} \dots
+\paragraph{Déploiement du modèle Simulink sur l'ESP32} Un script
+\texttt{init\_flash.m} charge le modèle \texttt{SystemeControl} et définit
+ses paramètres, soit les broches, les angles prédéfinis et les périodes
+d'échantillonnage. Simulink génère ensuite le code C du modèle pour la cible
+« ESP32-WROOM (Arduino Compatible) », le compile avec les blocs créés par
+\textit{IO Device Builder} et le transfère. Le programme
+démarre dès que l'ESP32 est alimenté.
 
 La liste du matériel est présentée à l'\cref{ann:materiel}.
 
 % ---------------------------------------------------------------------
 \subsection{Résultats préliminaires et itérations du design}\label{sec:iterations}
 
-\guide{Pour chaque itération\,: problème, cause, solution, résultat.}
+%\guide{Pour chaque itération\,: problème, cause, solution, résultat.}
+
+Le prototype a évolué en trois itérations principales, toutes apparues
+pendant l'assemblage et les essais (\cref{sec:prototype}). Le
+\cref{tab:iterations} les résume selon le problème, sa cause, la solution
+retenue et le résultat obtenu.
 
 \begin{table}[H]
   \centering
@@ -459,12 +450,14 @@ La liste du matériel est présentée à l'\cref{ann:materiel}.
     \midrule
     1 & Redémarrages de l'ESP32 et chutes de tension
       & Courant trop élevé demandé par le servomoteur
-      & Essais de condensateurs et d'une diode & \dots \\
-    2 & \dots & \dots
-      & Alimentations séparées\,: ESP32 par pile 9 V et module ELEGOO Power MB V2 (5 V),
-        servomoteur par piles AA, masse commune & \dots \\
-    3 & \dots & \dots & Remplacement de l'écran par un plus petit & \dots \\
-    4 & Système trop sensible, le flash bouge constamment
+      & Ajout de condensateurs et d'une diode près de l'ESP32
+      & Redémarrages toujours présents \\
+    2 & Redémarrages persistants avec une seule source
+      & Le servomoteur et l'ESP32 partagent la même source
+      & Alimentations séparées. ESP32 par pile 9 V et module ELEGOO Power MB V2 (5 V),
+        servomoteur par piles AA, masse commune
+      & Plus aucun redémarrage, mais système plus lourd et encombrant \\
+    3 & Système trop sensible, le flash bouge constamment
       & Le servomoteur corrige rapidement chaque petite erreur causée par le
         bruit du capteur et les tremblements de la main
       & Ajout du filtre anti-nervosité (\cref{sec:modelisation})
@@ -474,17 +467,24 @@ La liste du matériel est présentée à l'\cref{ann:materiel}.
   \end{tabularx}
 \end{table}
 
-\paragraph{Itération 4. Ajout du filtre anti-nervosité} Une fois la boucle
-du mode automatique fonctionnelle, le système s'est révélé trop sensible.
-La correction calculée à partir de l'accéléromètre était envoyée
-directement au servomoteur, qui voulait constamment corriger rapidement la
-moindre petite erreur. Comme la mesure contient du bruit et que la main du
-photographe n'est jamais parfaitement immobile, l'angle mesuré varie sans
-arrêt légèrement. Le flash bougeait donc en
-permanence, même lorsque la caméra était tenue immobile. La solution a été d'ajouter le filtre
-anti-nervosité entre le calcul de l'erreur et la conversion en commande
-(\cref{sec:modelisation,sec:circuits}). Son angle mort de \ang{2} laisse
-le flash immobile pour les petites variations, alors que son recentrage
-corrige les petits écarts qui persistent plus d'une seconde. Avec le filtre,
-le flash reste immobile lorsque la caméra bouge à peine et suit toujours les
-vrais changements d'orientation.
+\paragraph{Itérations 1 et 2. Alimentation} Au départ, une seule source
+alimentait tout le système. Les pics de courant du DS3218 faisaient alors
+chuter la tension sous le seuil de fonctionnement de l'ESP32, qui
+redémarrait à chaque mouvement. Des condensateurs et une diode ont
+d'abord été ajoutés près de l'ESP32 et du servomoteur dans le but de stabiliser
+ la tension. Les condensateurs servent de réserve d'énergie qui fournit le
+ courant pendant les pics, alors que la diode empêche le servomoteur de
+  puiser dans la réserve de l'ESP32. Malheureusement, les redémarrages persistaient quand
+   même. La solution finale a été de séparer complètement les deux sources avec une masse commune pour que le signal
+MLI garde la même référence. L'ESP32 ne redémarre plus, mais cette solution
+est la principale cause du poids et de l'encombrement du système
+(\cref{sec:defauts}).
+
+\paragraph{Itération 3. Ajout du filtre anti-nervosité} Une fois le mode
+automatique testé, le système s'est montré trop sensible. Le
+servomoteur corrigeait la moindre erreur causée par le bruit du capteur et
+les tremblements de la main, donc le flash bougeait sans arrêt, même avec la
+caméra immobile. Le filtre anti-nervosité a donc été ajouté. Son
+angle mort de \ang{2} garde le flash immobile pour les petites variations.
+Le flash suit maintenant les vrais changements d'orientation sans réagir au
+bruit.

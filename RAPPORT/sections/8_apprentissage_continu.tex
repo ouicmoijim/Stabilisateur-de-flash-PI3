@@ -8,30 +8,83 @@
 % ---------------------------------------------------------------------
 \subsection{Identification des connaissances manquantes en début de projet}\label{sec:connaissances}
 
-\guide{Déploiement Simulink vers ESP32, alimentation d'un servomoteur de
-forte puissance, communication I\textsuperscript{2}C et écran OLED.}
+%\guide{Déploiement Simulink vers ESP32, alimentation d'un servomoteur de
+%forte puissance, communication I\textsuperscript{2}C et écran OLED.}
 
-\dots
+Au début du projet, plusieurs connaissances nécessaires à sa réalisation
+n'avaient pas été vues dans la formation.
+\begin{itemize}
+  \item \textbf{Déploiement de Simulink sur l'ESP32.} Simulink avait déjà
+    été utilisé pour simuler des systèmes, mais jamais pour générer du code
+    et le téléverser sur un microcontrôleur. L'intégration de code C++ dans
+    un modèle avec \textit{IO Device Builder} était aussi nouvelle.
+  \item \textbf{Alimentation d'un servomoteur de forte puissance.} Les pics
+    de courant du DS3218 et leurs effets sur le reste du circuit
+    n'avaient pas été prévus (\cref{sec:iterations}).
+  \item \textbf{Communication I\textsuperscript{2}C et écran OLED.} Le bus
+    I\textsuperscript{2}C avait été vu sur un autre microcontrôleur, mais
+    pas la lecture directe des registres du MPU-6050 ni la commande d'un
+    écran OLED.
+  \item \textbf{Modélisation 3D.} Le boîtier et les adaptateurs ont été les
+    premières pièces modélisées dans Fusion 360.
+  \item \textbf{Mesure par analyse vidéo.} La méthode de test image par
+    image dans Blender a dû être mise au point pour le projet
+    (\cref{sec:tests}).
+\end{itemize}
 
 % ---------------------------------------------------------------------
 \subsection{Matériel utilisé pour combler les connaissances manquantes}\label{sec:ressources}
 
-\guide{Fiches techniques (MPU-6050, DS3218, ESP32), documentation
-MATLAB/Simulink, tutoriels divers.}
+%\guide{Fiches techniques (MPU-6050, DS3218, ESP32), documentation
+%MATLAB/Simulink, tutoriels divers.}
 
+Plusieurs ressources ont permis de combler ces connaissances.
 \begin{itemize}
-  \item \textbf{Fiches techniques\,:} MPU-6050 \cite{mpu6050}, DS3218
-        \cite{ds3218}, ESP32 \cite{esp32}\,;
-  \item \textbf{Documentation MATLAB/Simulink\,:} \dots\ \cite{simulinkesp32}\,;
-  \item \textbf{Tutoriels\,:} \dots
+  \item \textbf{Fiches techniques.} Celles du MPU-6050~\cite{mpu6050}, du
+    DS3218~\cite{ds3218} et de l'ESP32~\cite{esp32} ont donné les
+    registres à lire, les tensions permises et le brochage. La note
+    d'application AN3461~\cite{an3461} a fourni le calcul de l'angle à
+    partir de l'accéléromètre.
+  \item \textbf{Documentation de MathWorks.} La documentation du
+    \textit{Simulink Support Package for Arduino Hardware}~\cite{simulinkesp32}
+    a servi pour le déploiement sur l'ESP32 et pour la création des blocs
+    avec \textit{IO Device Builder}.
+  \item \textbf{Bibliothèques et exemples d'Adafruit.} Les exemples des
+    bibliothèques d'affichage d'Adafruit ont servi de base au code de
+    l'écran.
+  \item \textbf{Notes de cours.} Les cours ELE3312~\cite{ele3312},
+    ELE2611~\cite{ele2611} et PHS1101~\cite{phs1101} ont été revus pour le
+    bus I\textsuperscript{2}C, le filtre passe-bas et le calcul du couple.
+  \item \textbf{Essais sur les composants.} De courts programmes de test
+    (\cref{sec:prototype}) ont permis de comprendre chaque composant avant
+    de l'intégrer au système.
+  \item \textbf{Intelligence artificielle.} Claude a été utilisé pour
+    expliquer certains concepts et pour aider au débogage, en plus de son
+    usage pour la rédaction mentionné en introduction.
 \end{itemize}
 
 % ---------------------------------------------------------------------
 \subsection{Utilité de l'apprentissage continu dans la carrière d'un ingénieur}\label{sec:utilite}
 
-\guide{Évolution rapide des technologies\,: changement constant du marché
-des composants électroniques (prix et accessibilité). Limites d'une
-formation en génie électrique trop générale\,: exemple du déploiement de
-Simulink vers l'ESP32 (formation reçue\,: déploiement de code C vers STM32).}
+%\guide{Évolution rapide des technologies\,: changement constant du marché
+%des composants électroniques (prix et accessibilité). Limites d'une
+%formation en génie électrique trop générale\,: exemple du déploiement de
+%Simulink vers l'ESP32 (formation reçue\,: déploiement de code C vers STM32).}
 
-\dots
+Les technologies en électronique évoluent très vite. Le marché des
+composants change constamment, autant pour les prix que pour la
+disponibilité. Un composant courant aujourd'hui peut devenir difficile à
+trouver ou être remplacé par une version moins chère et plus performante
+quelques années plus tard. Un ingénieur doit donc apprendre régulièrement
+de nouveaux composants et de nouveaux outils pour rester efficace.
+
+De plus, une formation en génie électrique reste générale. Elle donne les
+bases, mais elle ne peut pas couvrir chaque plateforme ou chaque logiciel.
+Ce projet en est un bon exemple. La formation reçue portait sur le
+déploiement de code C sur un microcontrôleur STM32, alors que le projet
+demandait de déployer un modèle Simulink sur un ESP32. Les principes étaient
+les mêmes, mais les outils étaient complètement différents. C'est la
+capacité à chercher l'information dans la documentation et à faire des
+essais qui a permis de faire le lien. Dans la carrière d'un ingénieur, cette
+capacité est essentielle, puisque chaque nouveau projet apporte des outils
+et des contraintes qui n'ont pas été vus pendant la formation.

@@ -16,19 +16,22 @@
 Quatre tests ont été réalisés pour vérifier les spécifications du
 \cref{tab:specifications}. Ils reposent tous sur la même méthode. Chaque
 essai est filmé à 30 images par seconde, puis la vidéo est analysée
-image par image dans le séquenceur vidéo du logiciel Blender. Les numéros
-des images où un mouvement commence et se termine donnent les durées, avec
-une résolution d'une image, soit \qty{33,3}{\milli\second}. Les angles sont
+image par image dans le séquenceur vidéo du logiciel Blender. Des signets sont placés dans la ligne de temps de Blender à l'image de début et à l'image de fin de chaque mouvement, ce qui permet de lire directement leurs numéros. En comptant le nombre de frames entre deux moments, donc le nombre  de pas de \qty{33,3}{\milli\second}, ont peut facilement calculer le temps pour une action. En connaissant le temps pour un mouvement, le calculs de la vitesse devient possible. Pour connaitre la précision du système, les angles sont
 mesurés directement sur les images.
 
 \subsubsection{Test 1. Précision de l'angle}
 \paragraph{But} Vérifier que l'écart entre l'angle désiré et l'angle réel du
 flash reste sous \ang{5} (S1).
 \paragraph{Procédure} En mode automatique, l'angle désiré est réglé à
-\ang{90}, soit le flash pointé vers le plafond. La caméra est tenue en
+\ang{90} de l'horizontale, soit le flash pointé vers le plafond. La caméra qui sert à filmer la scène est nivelée pour être parfaitement horizontale. La caméra photo avec le prototype est mise en
 format paysage (\ang{0}), puis en format portrait (\ang{90}). Une fois le
 flash immobile, l'angle entre le flash et l'horizontale est mesuré sur
-l'image, comme le montre la \cref{fig:test-precision}.
+l'image, comme le montre la \cref{fig:test-precision}. L'erreur est l'écart
+absolu entre l'angle mesuré du flash et l'angle désiré.
+\begin{equation}
+  |\mathit{Erreur}| = \left| \mathit{angle}_{\mathit{mesure}} - \mathit{angle}_{\mathit{des}} \right|
+  \label{eq:test-erreur}
+\end{equation}
 
 \figurePoly[0.75\linewidth]{5_validation/photo_test_precision}
   {Mesure de l'angle du flash lors du test de précision (essai 1, caméra en format portrait)}
@@ -60,13 +63,19 @@ L'erreur moyenne est de \ang{2,25} et l'erreur maximale de \ang{4}.
 \qty{90}{\degree\per\second} (S2) et que chaque appui sur un bouton déplace
 le flash de \ang{45} (S4).
 \paragraph{Procédure} En mode manuel, le bouton d'augmentation ou de
-diminution de l'angle est appuyé dix fois. Pour chaque essai, les images de
-début et de fin du mouvement du flash donnent le temps de parcours. La
-vitesse moyenne est le rapport entre l'écart d'angle de \ang{45} et ce
-temps.
+diminution de l'angle est appuyé dix fois. Pour chaque essai, la frame de
+début et de fin du mouvement du flash sont noté et donnent le temps de
+ parcours. La vitesse moyenne est le rapport entre l'écart d'angle,
+ici de \ang{45}, et ce temps. Avec \(\mathit{fps} = 30\) images par seconde,
+on obtient
+\begin{equation}
+  \text{Vitesse de rotation} = \frac{\textit{écart}\times\mathit{fps}}
+    {\mathit{frame}_{\mathit{fin-mov}} - \mathit{frame}_{\mathit{debut-mov}}} .
+  \label{eq:test-vitesse}
+\end{equation}
 
 Le \cref{tab:test-vitesse-manuel} présente les résultats. La vitesse moyenne
-est de \qty{149,3}{\degree\per\second}.
+obtenue est de \qty{149,3}{\degree\per\second}.
 
 \begin{table}[H]
   \centering
@@ -93,13 +102,14 @@ est de \qty{149,3}{\degree\per\second}.
 \end{table}
 
 \subsubsection{Test 3. Vitesse de rotation en mode automatique}
-\paragraph{But} Vérifier que, en mode automatique, le flash compense la
+\paragraph{But} Vérifier qu'en mode automatique, le flash compense la
 rotation de la caméra assez rapidement (S2 et S5).
 \paragraph{Procédure} L'utilisateur fait pivoter la caméra de \ang{90} ou
-de \ang{180}, à des vitesses variées. Pour chaque essai, les images de début
-et de fin sont relevées séparément pour le mouvement de la caméra et pour
-celui du flash, comme le montre la \cref{fig:test-vitesse-auto}. Les deux
-vitesses moyennes peuvent ainsi être comparées.
+de \ang{180}, à des vitesses relativement rapides et variées. Pour chaque essai,
+ les images de début et de fin sont relevées séparément pour le mouvement de
+  la caméra et pour celui du flash, comme le montre la \cref{fig:test-vitesse-auto}. Les deux
+vitesses moyennes sont calculées avec l'\cref{eq:test-vitesse}, où
+l'écart vaut \ang{90} ou \ang{180}, puis comparées.
 
 \figurePoly[0.75\linewidth]{5_validation/photo_test_vitesse_rotation}
   {Analyse image par image dans Blender lors du test en mode automatique (image 744, fin du mouvement du flash à l'essai 3)}
@@ -139,18 +149,25 @@ la caméra de \qty{118,2}{\degree\per\second}.
 \subsubsection{Test 4. Délai de réaction}
 \paragraph{But} Vérifier que le délai entre une commande de l'utilisateur et
 le début du mouvement du flash est d'au plus \qty{200}{\milli\second} (S3).
-\paragraph{Procédure} Un bouton est appuyé cinq fois. Une DEL s'allume
+\paragraph{Procédure} Ce test à été fait alors que le prototype était encore
+ sur la plaque d'essai pour pourvoir enlever la led du circuit final. Un bouton
+  est appuyé cinq fois. Une DEL s'allume
 dès que le bouton est enfoncé, ce qui permet de repérer l'appui sur la
 vidéo. Pour chaque essai, le délai est mesuré entre l'image où la DEL
-commence à s'allumer et la première image où le servomoteur bouge. La
+commence à s'allumer et la première image où le servomoteur bouge.
+\begin{equation}
+  \text{Délai de réaction} = \frac{\mathit{frame}_{\mathit{debut-mov}} - \mathit{frame}_{\mathit{activation}}}{\mathit{fps}}
+  \label{eq:test-delai}
+\end{equation}
+La
 \cref{fig:test-reaction} montre quatre images de l'essai 2. À l'image 89,
-la DEL est encore éteinte et le programme n'a pas encore réagi. À
+la DEL est encore éteinte. À
 l'image 90, la DEL commence à s'allumer. C'est le point de départ de la
 mesure. À l'image 91, la DEL est complètement allumée. L'ESP32 est alors
 en train de traiter la commande, par exemple en calculant la nouvelle
 consigne du servomoteur ou en effectuant une autre étape intermédiaire.
 L'image 96 est prise une image après le début réel du mouvement du
-servomoteur, à l'image 95. Elle a été choisie parce que le mouvement y est
+servomoteur à l'image 95. Elle a été choisie parce que le mouvement y est
 plus visible, et elle est donnée à titre indicatif seulement.
 
 Ce test est le moins précis des quatre. Le délai ne compte que quelques
@@ -230,11 +247,11 @@ spécification mesurée est respectée avec une marge confortable. Le
   \small
   \begin{tabularx}{\linewidth}{@{}clcLc@{}}
     \toprule
-    \ent{N\textsuperscript{o}} & \ent{Spécification} & \ent{Cible} & \ent{Résultat} & \ent{Conformité} \\
+    \ent{N\textsuperscript{o}} & \ent{Spécification} & \ent{Cible} & \ent{Résultat} & \ent{Valide} \\
     \midrule
-    S1 & Précision sur l'angle & \(\pm\)\ang{5} & \ang{2,25} en moyenne, \ang{4} au maximum (test 1) & Conforme \\
-    S2 & Vitesse de rotation   & \(\geq\)\qty{90}{\degree\per\second} & \qty{125,6}{\degree\per\second} en moyenne tous modes (\qty{149,3}{\degree\per\second} en mode manuel, \qty{101,9}{\degree\per\second} en mode automatique) & Conforme \\
-    S3 & Délai de réaction     & \(\leq\)\qty{200}{\milli\second} & \qty{160}{\milli\second} en moyenne (test 4) & Conforme \\
+    S1 & Précision sur l'angle & \(\pm\)\ang{5} & \ang{2,25} en moyenne & oui \\
+    S2 & Vitesse de rotation   & \(\geq\)\qty{90}{\degree\per\second} & \qty{125,6}{\degree\per\second} en moyenne tous modes (\qty{149,3}{\degree\per\second} en mode manuel, \qty{101,9}{\degree\per\second} en mode automatique) & oui \\
+    S3 & Délai de réaction     & \(\leq\)\qty{200}{\milli\second} & \qty{160}{\milli\second} en moyenne  & oui \\
     S4 & Angles prédéfinis     & 5 angles & Pas de \ang{45} à chaque appui (test 2) & Conforme \\
     S5 & Modes de fonctionnement & Automatique et manuel & Les deux modes utilisés (tests 1 à 3) & Conforme \\
     B4 & Compatibilité TTL     & Fonctionnel & Le signal TTL fonctionne correctement tout au long de l'utilisation du prototype & Conforme \\
@@ -284,3 +301,32 @@ sur la caméra. Le prototype est donc entièrement fonctionnel.
 
 \subsection{Défauts du prototype}\label{sec:defauts}
 
+Le prototype respecte toutes les spécifications mesurées, mais il présente
+encore des défauts qui nuisent à son utilisation réelle. Ces défauts ne
+touchent pas le fonctionnement du système. Ils touchent surtout sa taille,
+son poids et son confort d'utilisation.
+
+\paragraph{Alimentation trop encombrante} L'alimentation reste le plus
+grand défaut du système. Pour éviter les redémarrages de l'ESP32, le
+servomoteur et l'électronique ont été séparés sur deux sources, soit 4 piles
+AA pour le servomoteur et une pile 9 V avec le module ELEGOO Power MB V2 pour
+l'ESP32 (\cref{sec:iterations}). Cette solution fonctionne bien, mais elle
+demande deux types de piles et un module d'alimentation complet. Ces éléments
+occupent la plus grande partie du boîtier fixé sous la caméra et en sont la
+plus grande source de poids.
+
+\paragraph{Taille générale du système} Le circuit est soudé sur une plaque
+de prototypage, qui est beaucoup plus grande que ce que les composants
+demandent réellement. Le boîtier imprimé doit donc être assez grand pour
+contenir cette plaque en plus des piles. Le câble TTL ajoute aussi de
+l'encombrement, car son cordon spiralé de \qty{1,3}{\metre} est bien plus
+long que la distance entre la caméra et le flash.
+
+\paragraph{Manque d'ergonomie} En conséquence des deux défauts précédents, le
+système n'est pas ergonomique. Le poids et le volume ajoutés à la caméra
+rendent la prise en main moins naturelle et plus fatigante lors d'un long
+événement (\cref{sec:restrictions}). De plus, les composants ne sont pas
+fixés à l'intérieur du boîtier, ce qui demande de la prudence lors de la
+manipulation. Ces défauts sont principalement dus au fait que le système
+est un prototype. Les solutions proposées pour les corriger sont présentées
+à la \cref{sec:travaux-futurs}.

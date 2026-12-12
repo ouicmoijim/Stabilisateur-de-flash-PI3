@@ -7,10 +7,39 @@
 
 \subsection{Analyse de l'impact du projet sur la société et l'environnement}\label{sec:impact}
 
-\guide{Impact environnemental\,: piles rechargeables NiMH plutôt que
-jetables, fin de vie des piles et de l'électronique. Impact social\,:
-utilité pour les photographes, réparabilité, durée de vie du produit.}
+%\guide{Impact environnemental\,: piles rechargeables NiMH plutôt que
+%jetables, fin de vie des piles et de l'électronique. Impact social\,:
+%utilité pour les photographes, réparabilité, durée de vie du produit.}
 
-\paragraph{Impact environnemental} \dots
+Le projet n'est pas centré sur le développement durable, mais certains choix
+ont tout de même un impact sur l'environnement et sur la société.
 
-\paragraph{Impact social} \dots
+\paragraph{Impact environnemental} Les piles sont la principale source de
+déchets du système. En ce moment, les piles rechargeables sont priorisées
+plutôt que les piles alcalines jetables. Une pile AA rechargeable NiMH peut
+être rechargée plusieurs centaines de fois, ce qui remplace un grand nombre de
+piles jetables pendant la vie du produit. Dans le futur, le but est de
+remplacer les 4 piles AA et la pile 9 V par une seule batterie rechargeable
+qui alimente tout le système (\cref{sec:travaux-futurs}). Ceci réduirait le
+nombre de piles à gérer, le poids et les déchets. Une batterie au lithium
+demande toutefois une bonne gestion en fin de vie. Les piles et les batteries
+usées ne doivent pas aller aux ordures, car elles contiennent des métaux qui
+peuvent contaminer les sols. Elles doivent être rapportées à un point de
+collecte, comme ceux du programme Appel à Recycler au Québec. C'est aussi le
+cas pour l'électronique (ESP32, capteur, écran et servomoteur).
+
+Les pièces imprimées en 3D sont en PLA, un plastique fait à partir de
+ressources renouvelables comme l'amidon de maïs. Il n'est toutefois
+compostable qu'en installation industrielle. La quantité de plastique reste
+faible et les pièces sont petites, donc une nouvelle itération ne demande pas
+beaucoup de matière.
+
+\paragraph{Impact social} Le système permet de garder un flash existant dont
+la tête ne pivote pas horizontalement, plutôt que d'en acheter un nouveau. Ceci
+prolonge la vie d'un équipement déjà fabriqué. Les composants ne sont pas
+soudés de façon permanente au boitier, donc le prototype se répare facilement
+et une pièce défectueuse se remplace sans jeter le reste
+(\cref{sec:restrictions}). Les composants choisis sont courants et peu
+coûteux, ce qui rend la solution accessible à des photographes amateurs.
+Enfin, le système fonctionne à basse tension, ce qui limite les risques pour
+l'utilisateur.

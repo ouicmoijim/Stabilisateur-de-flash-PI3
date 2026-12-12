@@ -63,17 +63,17 @@
 \contentsline {paragraph}{Types de broches utilisées}{19}{paragraph*.54}%
 \contentsline {paragraph}{Programmes}{20}{paragraph*.56}%
 \contentsline {paragraph}{Code du filtre anti-nervosité}{20}{paragraph*.57}%
-\contentsline {paragraph}{Code de lecture de l'accéléromètre}{22}{paragraph*.62}%
-\contentsline {paragraph}{Plage de commande}{23}{paragraph*.64}%
-\contentsline {paragraph}{Couple requis}{23}{paragraph*.65}%
-\contentsline {paragraph}{Tension requise}{23}{paragraph*.66}%
+\contentsline {paragraph}{Code de lecture de l'accéléromètre}{21}{paragraph*.62}%
+\contentsline {paragraph}{Couple requis}{22}{paragraph*.64}%
+\contentsline {paragraph}{Tension requise}{23}{paragraph*.65}%
 \contentsline {subsection}{\numberline {4.3}Réalisation du prototype}{23}{subsection.4.3}%
-\contentsline {paragraph}{Tests sur platine d'essai}{23}{paragraph*.67}%
-\contentsline {paragraph}{Assemblage sur plaque de prototypage}{23}{paragraph*.68}%
-\contentsline {paragraph}{Modèle 3D et intégration mécanique}{23}{paragraph*.69}%
-\contentsline {paragraph}{Déploiement du modèle Simulink sur l'ESP32}{24}{paragraph*.74}%
-\contentsline {subsection}{\numberline {4.4}Résultats préliminaires et itérations du design}{25}{subsection.4.4}%
-\contentsline {paragraph}{Itération 4. Ajout du filtre anti-nervosité}{25}{paragraph*.76}%
+\contentsline {paragraph}{Tests sur platine d'essai}{23}{paragraph*.66}%
+\contentsline {paragraph}{Assemblage sur plaque de prototypage}{23}{paragraph*.67}%
+\contentsline {paragraph}{Modèle 3D et intégration mécanique}{23}{paragraph*.68}%
+\contentsline {paragraph}{Déploiement du modèle Simulink sur l'ESP32}{24}{paragraph*.73}%
+\contentsline {subsection}{\numberline {4.4}Résultats préliminaires et itérations du design}{24}{subsection.4.4}%
+\contentsline {paragraph}{Itérations 1 et 2. Alimentation}{25}{paragraph*.75}%
+\contentsline {paragraph}{Itération 3. Ajout du filtre anti-nervosité}{25}{paragraph*.76}%
 \contentsline {section}{\numberline {5}Validation}{26}{section.5}%
 \contentsline {subsection}{\numberline {5.1}Procédures de test et résultats des tests}{26}{subsection.5.1}%
 \contentsline {subsubsection}{\numberline {5.1.1}Test 1. Précision de l'angle}{26}{subsubsection.5.1.1}%
@@ -84,31 +84,37 @@
 \contentsline {paragraph}{Procédure}{27}{paragraph*.82}%
 \contentsline {subsubsection}{\numberline {5.1.3}Test 3. Vitesse de rotation en mode automatique}{27}{subsubsection.5.1.3}%
 \contentsline {paragraph}{But}{27}{paragraph*.84}%
-\contentsline {paragraph}{Procédure}{27}{paragraph*.85}%
-\contentsline {subsubsection}{\numberline {5.1.4}Test 4. Délai de réaction}{28}{subsubsection.5.1.4}%
-\contentsline {paragraph}{But}{28}{paragraph*.88}%
+\contentsline {paragraph}{Procédure}{28}{paragraph*.85}%
+\contentsline {subsubsection}{\numberline {5.1.4}Test 4. Délai de réaction}{29}{subsubsection.5.1.4}%
+\contentsline {paragraph}{But}{29}{paragraph*.88}%
 \contentsline {paragraph}{Procédure}{29}{paragraph*.89}%
-\contentsline {subsection}{\numberline {5.2}Analyse des résultats en fonction des spécifications fonctionnelles}{30}{subsection.5.2}%
-\contentsline {paragraph}{Précision (S1)}{30}{paragraph*.93}%
-\contentsline {paragraph}{Vitesse de rotation (S2)}{30}{paragraph*.94}%
+\contentsline {subsection}{\numberline {5.2}Analyse des résultats en fonction des spécifications fonctionnelles}{31}{subsection.5.2}%
+\contentsline {paragraph}{Précision (S1)}{31}{paragraph*.93}%
+\contentsline {paragraph}{Vitesse de rotation (S2)}{31}{paragraph*.94}%
 \contentsline {paragraph}{Délai de réaction (S3)}{31}{paragraph*.95}%
 \contentsline {paragraph}{Angles prédéfinis et modes (S4 et S5)}{31}{paragraph*.96}%
 \contentsline {paragraph}{Compatibilité TTL (B4)}{31}{paragraph*.97}%
-\contentsline {subsection}{\numberline {5.3}Défauts du prototype}{31}{subsection.5.3}%
-\contentsline {section}{\numberline {6}Développement durable}{32}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Analyse de l'impact du projet sur la société et l'environnement}{32}{subsection.6.1}%
-\contentsline {paragraph}{Impact environnemental}{32}{paragraph*.98}%
-\contentsline {paragraph}{Impact social}{32}{paragraph*.99}%
-\contentsline {section}{\numberline {7}Conclusion}{33}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Évaluation des limites et des incertitudes}{33}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Proposition de travaux subséquents}{33}{subsection.7.2}%
-\contentsline {section}{\numberline {8}Apprentissage continu}{34}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Identification des connaissances manquantes en début de projet}{34}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Matériel utilisé pour combler les connaissances manquantes}{34}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}Utilité de l'apprentissage continu dans la carrière d'un ingénieur}{34}{subsection.8.3}%
-\contentsline {section}{Références}{35}{subsection.8.3}%
+\contentsline {subsection}{\numberline {5.3}Défauts du prototype}{32}{subsection.5.3}%
+\contentsline {paragraph}{Alimentation trop encombrante}{32}{paragraph*.98}%
+\contentsline {paragraph}{Taille générale du système}{32}{paragraph*.99}%
+\contentsline {paragraph}{Manque d'ergonomie}{32}{paragraph*.100}%
+\contentsline {section}{\numberline {6}Développement durable}{33}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Analyse de l'impact du projet sur la société et l'environnement}{33}{subsection.6.1}%
+\contentsline {paragraph}{Impact environnemental}{33}{paragraph*.101}%
+\contentsline {paragraph}{Impact social}{33}{paragraph*.102}%
+\contentsline {section}{\numberline {7}Conclusion}{34}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Évaluation des limites et des incertitudes}{34}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Proposition de travaux subséquents}{35}{subsection.7.2}%
+\contentsline {paragraph}{Batterie personnalisée}{35}{paragraph*.104}%
+\contentsline {paragraph}{Miniaturisation sur un circuit imprimé}{35}{paragraph*.105}%
+\contentsline {paragraph}{Nouveau module pour la connexion TTL}{35}{paragraph*.106}%
+\contentsline {section}{\numberline {8}Apprentissage continu}{36}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Identification des connaissances manquantes en début de projet}{36}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Matériel utilisé pour combler les connaissances manquantes}{36}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Utilité de l'apprentissage continu dans la carrière d'un ingénieur}{36}{subsection.8.3}%
+\contentsline {section}{Références}{38}{subsection.8.3}%
 \tocSeparateur {Annexes}
-\contentsline {section}{\numberline {A}Matériel et caractéristiques des composants}{36}{section.A}%
-\contentsline {section}{\numberline {B}Modèle Simulink et code}{37}{section.B}%
-\contentsline {paragraph}{Code de l'afficheur}{37}{paragraph*.103}%
+\contentsline {section}{\numberline {A}Matériel et caractéristiques des composants}{39}{section.A}%
+\contentsline {section}{\numberline {B}Modèle Simulink et code}{40}{section.B}%
+\contentsline {paragraph}{Code de l'afficheur}{40}{paragraph*.109}%
 \contentsfinish 
