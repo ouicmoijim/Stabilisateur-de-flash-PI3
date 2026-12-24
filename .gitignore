@@ -1,0 +1,50 @@
+# Simulink / MATLAB
+slprj/
+*.slxc
+*.autosave
+*.asv
+*.mexw64
+*_ert_rtw/
+*_grt_rtw/
+codegen/
+
+# Arduino / build
+build/
+*.elf
+*.bin
+
+*.map
+/moduleAfficheur/**/partitions.csv
+/moduleLecteur/**/partitions.csv
+
+# Divers
+.DS_Store
+Thumbs.db
+secrets.h
+
+# Vidéos et sauvegardes Blender
+*.MOV
+*.mov
+*.blend1
+
+# Fichiers de travail gardés en local seulement
+/REMISES/
+/MODELISATION 3D/
+/tests de composants/
+/TESTS/Photos des tests/
+/TESTS/blender/
+/TESTS/test_vitesse_reaction/
+/TESTS/*.jpg
+/PRESENTATION/index.html
+/PRESENTATION/*.png
+/PRESENTATION/*.jpg
+/COMPENSATEUR/ajouter_filtre_calme.m
+/COMPENSATEUR/*.png
+/biblio/
+/moduleAfficheur/biblio/
+/moduleLecteur/LecteurV1/Dependencies/
+*_model.slx
+
+# Rapport : seulement le PDF final
+/RAPPORT/*
+!/RAPPORT/main.pdf
