@@ -102,3 +102,7 @@ Le bloc « Filtre anti-nervosité » est déjà dans le modèle. Son code de ré
 ## Photos et schémas
 
 La photo du montage, le schéma du circuit et le modèle Simulink se trouvent dans la section 4 du rapport (`RAPPORT/main.pdf`).
+
+## Site web
+
+Une simulation interactive du stabilisateur se trouve sur [mon site](https://jimtrepaniermartel.ocmj.workers.dev/projets/electronique/#stabilisateur-de-flash), avec mes autres projets.
